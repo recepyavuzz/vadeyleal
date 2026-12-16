@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İlan Ver – vadeyleal.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.wiz{max-width:760px;margin:0 auto}
+.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 22px;padding:0;list-style:none}
+.prog li{font-size:12.5px;font-weight:600;color:var(--metin-3);border-top:4px solid var(--cizgi);padding-top:8px}
+.prog li.on{color:var(--mavi);border-color:var(--mavi)}
+.prog li.done{color:var(--lacivert);border-color:var(--lacivert)}
+.step h2{font-size:22px;margin-bottom:4px}
+.step>.note{margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{display:flex;flex-direction:column;gap:4px;border:1px solid var(--cizgi-koyu);border-radius:12px;padding:14px;cursor:pointer;font-weight:600;background:#fff}
+.opt small{font-weight:400;color:var(--metin-3);font-size:13px}
+.opt input{position:absolute;opacity:0}
+.opt:has(input:checked){border-color:var(--mavi);background:var(--acik-mavi);color:var(--mavi)}
+.opt:has(input:focus-visible){outline:2px solid var(--mavi);outline-offset:2px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--zemin);border-radius:12px;padding:14px;margin-top:14px}
+.calc small{display:block;font-size:12.5px;color:var(--metin-3)}
+.calc strong{font-size:18px}
+.warn{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:#FFF6E0;color:#6B4E00;font-size:14px}
+.warn.show{display:block}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.thumbs div{width:110px;height:80px;border-radius:10px;overflow:hidden;position:relative;background:var(--acik-mavi)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.drop{border:2px dashed var(--cizgi-koyu);border-radius:14px;padding:24px;text-align:center;color:var(--metin-2);background:#fff}
+.nav-btns{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.stack{display:flex;flex-direction:column;gap:14px}
+</style>
+</head>
+<body data-page="ilanver">
+<header id="site-header"></header>
+<main class="page">
+<div class="wiz">
+<div class="sec-head"><div><h1>İlan Ver</h1><p>Sadece vadeli satışlar yayınlanır. Yaklaşık 5 dakika sürer.</p></div></div>
+<ol class="prog" id="prog"><li>Satıcı</li><li>Mülk</li><li>Ödeme planı</li><li>Fotoğraf ve belge</li><li>Önizleme</li></ol>
+<form id="wf" class="card pad" novalidate>
+
+<section class="step" data-step="0">
+<h2>Satıcı tipi</h2><p class="note">İlanı kimin adına veriyorsun?</p>
+<div class="opts" id="sopts"></div>
+<div class="check-wrap field" style="margin-top:10px"><span class="err-msg">Bir satıcı tipi seç.</span></div>
+</section>
+
+<section class="step stack" data-step="1" hidden>
+<div><h2>Mülk bilgileri</h2><p class="note" style="margin:0">Alıcının ilk göreceği bilgiler.</p></div>
+<fieldset style="border:0;margin:0;padding:0"><legend class="field" style="margin-bottom:6px">Mülk tipi</legend>
+<div class="opts"><label class="opt"><input type="radio" name="type" value="konut" checked>Konut</label><label class="opt"><input type="radio" name="type" value="isyeri">İşyeri</label><label class="opt"><input type="radio" name="type" value="arsa">Arsa</label></div></fieldset>
+<label class="field">İlan başlığı<input class="input" name="title" maxlength="60" placeholder="Örn. 3+1 Daire, 130 m²" data-req><span class="err-msg">Bir başlık yaz.</span></label>
+<div class="grid-2">
+<label class="field">İl<select class="select" name="city" id="city" data-req></select><span class="err-msg">İl seç.</span></label>
+<label class="field">İlçe<input class="input" name="district" data-req><span class="err-msg">İlçe yaz.</span></label>
+</div>
+<div class="grid-2">
+<label class="field">Alan (m²)<input class="input" name="m2" inputmode="numeric" data-money data-req="num"><span class="err-msg">Alanı yaz.</span></label>
+<label class="field">Oda sayısı <span class="hint">(konut için)</span><input class="input" name="rooms" placeholder="Örn. 3+1"></label>
+</div>
+<label class="field">Teslim durumu<select class="select" name="delivery"><option>Hemen teslim</option><option>Teslim 2026 sonu</option><option>Teslim 2027</option><option>Teslim 2028</option></select></label>
+<label class="field">Açıklama<textarea class="textarea" name="desc" maxlength="1500" placeholder="Konum, özellikler, tapu durumu..." data-req></textarea><span class="err-msg">Kısa bir açıklama yaz.</span></label>
+</section>
+
+<section class="step stack" data-step="2" hidden>
+<div><h2>Ödeme planı</h2><p class="note" style="margin:0">Alıcılar ilanı aylık taksite göre bulur. Rakamları satış sözleşmesindeki gibi yaz.</p></div>
+<div class="grid-2">
+<label class="field">Peşin satış fiyatı<input class="input" name="cash" inputmode="numeric" data-money data-req="num" placeholder="₺"><span class="err-msg">Peşin fiyatı yaz.</span></label>
+<label class="field">Peşinat<input class="input" name="down" inputmode="numeric" data-money data-req="num" placeholder="₺"><span class="err-msg">Peşinatı yaz.</span></label>
+</div>
+<div class="grid-2">
+<label class="field">Vade (ay)<input class="input" name="months" inputmode="numeric" data-money data-req="num" placeholder="Örn. 60"><span class="err-msg">Vadeyi ay olarak yaz.</span></label>
+<label class="field">Aylık taksit<input class="input is-key" name="monthly" inputmode="numeric" data-money data-req="num" placeholder="₺"><span class="err-msg">Aylık taksiti yaz.</span></label>
+</div>
+<div class="calc" aria-live="polite"><div><small>Kalan tutar</small><strong id="c-rest">–</strong></div><div><small>Vadeli toplam</small><strong id="c-total">–</strong></div><div><small>Vade farkı</small><strong id="c-diff">–</strong></div></div>
+<div class="warn" id="c-warn"></div>
+<label class="field">Finansman şekli<select class="select" name="finance"><option>Satıcıdan doğrudan vadeli</option><option>Katılım bankası finansmanıyla</option><option>Banka finansmanıyla</option></select></label>
+</section>
+
+<section class="step stack" data-step="3" hidden>
+<div><h2>Fotoğraf ve doğrulama</h2><p class="note" style="margin:0">Fotoğraflı ilanlar çok daha fazla başvuru alır.</p></div>
+<div class="drop"><label class="btn btn-line" for="photos">Fotoğraf seç</label><input type="file" id="photos" accept="image/*" multiple class="sr"><p class="note" style="margin:10px 0 0">En fazla 10 fotoğraf. İlk fotoğraf kapak olur.</p><div class="thumbs" id="thumbs"></div></div>
+<div class="check-wrap field" style="gap:4px"><label class="check"><input type="checkbox" name="eids" data-req><span>İlanın e-Devlet ilan doğrulama sistemi (EİDS) ile doğrulanmasını kabul ediyorum. İlanı mülkün sahibi ya da yetkili kişi olarak veriyorum.</span></label><span class="err-msg">Yayına almak için doğrulama onayı gerekli.</span></div>
+<label class="field" id="ruhsat-f">Yapı ruhsatı numarası <span class="hint">(projeden satışta zorunlu)</span><input class="input" name="ruhsat"><span class="err-msg">Projeden satışta ruhsat numarası gerekli.</span></label>
+</section>
+
+<section class="step" data-step="4" hidden>
+<h2>Önizleme</h2><p class="note">İlanın alıcılara böyle görünecek. Doğrulama sonrası yayına alınır.</p>
+<div style="max-width:340px" id="preview"></div>
+</section>
+
+<div class="nav-btns"><button type="button" class="btn btn-line" id="back" hidden>Geri</button><span></span><button type="submit" class="btn btn-primary" id="next">Devam</button></div>
+</form>
+
+<div class="card pad success" id="done" hidden>
+<div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<h2>İlanın incelemeye alındı</h2><p>e-Devlet doğrulaması tamamlanınca yayına girecek. Durumunu Hesabım sayfasından takip edebilirsin.</p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="hesabim.html#ilanlarim">İlanlarıma git</a><a class="btn btn-line" href="ilan-ver.html">Yeni ilan ver</a></div>
+</div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/iller.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  if(!VY.requireLogin('ilan-ver.html')) return;
+  var u=VY.user(), wf=document.getElementById('wf'), step=0, photos=[];
+  var sopts=document.getElementById('sopts');
+  sopts.innerHTML=Object.keys(VY_SELLERS).map(function(k,i){
+    var def=(u.tip==='kurumsal'?k==='insaat':k==='devren');
+    return '<label class="opt"><input type="radio" name="seller" value="'+k+'"'+(def?' checked':'')+'>'+VY_SELLERS[k].name+'<small>'+VY_SELLERS[k].desc+'</small></label>';
+  }).join('');
+  VY_fillIller(document.getElementById('city'));
+  document.getElementById('city').options[0].textContent='İl seç';
+  var steps=wf.querySelectorAll('.step'), prog=document.querySelectorAll('#prog li');
+  function show(n){
+    step=n; steps.forEach(function(s,i){s.hidden=i!==n;});
+    prog.forEach(function(li,i){li.className=i<n?'done':(i===n?'on':'');});
+    document.getElementById('back').hidden=n===0;
+    document.getElementById('next').textContent=n===4?'Yayına gönder':'Devam';
+    if(n===4) preview();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function vals(){ return {cash:VY.num(wf.cash.value),down:VY.num(wf.down.value),months:VY.num(wf.months.value),monthly:VY.num(wf.monthly.value)}; }
+  function calc(){
+    var v=vals(), w=document.getElementById('c-warn');
+    var rest=v.cash-v.down, total=v.down+v.months*v.monthly, diff=total-v.cash;
+    document.getElementById('c-rest').textContent=v.cash&&v.down?VY.tl(rest):'–';
+    document.getElementById('c-total').textContent=v.months&&v.monthly?VY.tl(total):'–';
+    document.getElementById('c-diff').textContent=v.cash&&v.months&&v.monthly?VY.tl(diff)+' ('+VY.pct(diff/v.cash*100)+')':'–';
+    var msg='';
+    if(v.cash&&v.down>=v.cash) msg='Peşinat, peşin fiyattan küçük olmalı.';
+    else if(v.cash&&v.months&&v.monthly&&total<v.cash) msg='Vadeli toplam peşin fiyattan düşük görünüyor. Rakamları kontrol et.';
+    else if(v.months>240) msg='Vade 240 aydan uzun olamaz.';
+    w.textContent=msg; w.classList.toggle('show',!!msg); return !msg;
+  }
+  wf.addEventListener('input',function(e){ if(['cash','down','months','monthly'].indexOf(e.target.name)>-1) calc(); });
+  document.getElementById('photos').addEventListener('change',function(){
+    var files=[].slice.call(this.files).slice(0,10-photos.length), t=document.getElementById('thumbs');
+    files.forEach(function(file){
+      var r=new FileReader(); r.onload=function(){
+        var img=new Image(); img.onload=function(){
+          var c=document.createElement('canvas'), s=Math.min(1,600/img.width); c.width=img.width*s; c.height=img.height*s;
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height); var d=c.toDataURL('image/jpeg',.7); photos.push(d);
+          var div=document.createElement('div'); div.innerHTML='<img src="'+d+'" alt="Yüklenen fotoğraf">'; t.appendChild(div);
+        }; img.src=r.result; }; r.readAsDataURL(file);
+    });
+    this.value='';
+  });
+  function build(){
+    var v=vals();
+    return {id:Date.now(),title:wf.title.value.trim(),type:wf.type.value,city:wf.city.value,district:wf.district.value.trim(),seller:wf.seller.value,
+      sellerName:u.firma||u.name,verified:false,cash:v.cash,down:v.down,months:v.months,monthly:v.monthly,delivery:wf.delivery.value,
+      project:wf.delivery.value!=='Hemen teslim',img:photos.slice(0,1),m2:VY.num(wf.m2.value),rooms:wf.rooms.value||'—',desc:wf.desc.value.trim(),
+      finance:wf.finance.value,status:'İncelemede',date:new Date().toISOString()};
+  }
+  function preview(){ document.getElementById('preview').innerHTML=VY.card(build()).replace(/href="ilan\.html[^"]*"/g,'href="#" onclick="return false"'); }
+  function check(n){
+    var s=steps[n], ok=VY.validate(s);
+    if(n===0){ var c=!!wf.querySelector('[name=seller]:checked'); s.querySelector('.check-wrap').classList.toggle('err',!c); ok=ok&&c; }
+    if(n===2) ok=ok&&calc();
+    if(n===3){ var rf=document.getElementById('ruhsat-f'), need=wf.delivery.value!=='Hemen teslim'&&!wf.ruhsat.value.trim(); rf.classList.toggle('err',need); if(need&&ok)wf.ruhsat.focus(); ok=ok&&!need; }
+    return ok;
+  }
+  wf.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(step<4){ if(check(step)) show(step+1); return; }
+    var mine=VY.store.get('myListings',[]); mine.unshift(build());
+    try{ VY.store.set('myListings',mine); }catch(err){}
+    wf.hidden=true; document.getElementById('prog').hidden=true; document.getElementById('done').hidden=false; window.scrollTo(0,0);
+  });
+  document.getElementById('back').addEventListener('click',function(){show(step-1);});
+  show(0);
+})();
+</script>
+</body>
+</html>

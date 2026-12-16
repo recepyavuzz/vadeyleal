@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vadeli ilanlar – vadeyleal.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.layout{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start}
+.filters{background:#fff;border:1px solid var(--cizgi);border-radius:16px;position:sticky;top:16px}
+.filters summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;font-weight:700;font-size:17px;cursor:pointer;min-height:48px}
+.filters summary::-webkit-details-marker{display:none}
+.fbody{padding:0 18px 18px;display:flex;flex-direction:column;gap:18px}
+.fgroup{display:flex;flex-direction:column;gap:8px}
+.fgroup>span{font-size:13px;font-weight:700;color:var(--metin-2)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--cizgi-koyu);background:#fff;font-size:14px;cursor:pointer}
+.pill[aria-pressed="true"]{border-color:var(--mavi);background:var(--acik-mavi);color:var(--mavi);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.bar .count{font-size:15px;color:var(--metin-2)}
+.bar .count b{color:var(--metin)}
+.bar-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:999px;background:var(--acik-mavi);color:var(--mavi);font-size:13px;font-weight:600;border:0;cursor:pointer}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.filters{position:static}}
+</style>
+</head>
+<body data-page="ara">
+<header id="site-header"></header>
+<main class="page">
+<div class="crumbs"><a href="index.html">Ana sayfa</a> › <span id="crumb">Vadeli ilanlar</span></div>
+<div class="sec-head"><div><h1 id="title">Vadeli ilanlar</h1><p>Aylık taksitine ve peşinatına göre filtrele.</p></div></div>
+<div class="layout">
+<details class="filters" id="filters" open>
+<summary>Filtrele <span id="fcount" style="font-size:13px;font-weight:600;color:var(--mavi)"></span></summary>
+<form class="fbody" id="fform">
+<div class="fgroup"><span>Mülk tipi</span><div class="pills" data-group="tip">
+<button type="button" class="pill" data-v="">Tümü</button><button type="button" class="pill" data-v="konut">Konut</button><button type="button" class="pill" data-v="isyeri">İşyeri</button><button type="button" class="pill" data-v="arsa">Arsa</button></div></div>
+<label class="field">Aylık en fazla taksit<input class="input is-key" name="aylik" inputmode="numeric" placeholder="₺ 40.000" data-money></label>
+<label class="field">En fazla peşinat<input class="input" name="pesinat" inputmode="numeric" placeholder="₺ 750.000" data-money></label>
+<label class="field">İl<select class="select" name="il" id="il"></select></label>
+<label class="field">Vade<select class="select" name="vade"><option value="">Hepsi</option><option value="24">24 aya kadar</option><option value="60">60 aya kadar</option><option value="61">60 ay üstü</option></select></label>
+<div class="fgroup"><span>Satıcı</span>
+<label class="check"><input type="checkbox" name="satici" value="katilim">Katılım bankası</label>
+<label class="check"><input type="checkbox" name="satici" value="banka">Banka</label>
+<label class="check"><input type="checkbox" name="satici" value="gyo">GYO</label>
+<label class="check"><input type="checkbox" name="satici" value="insaat">İnşaat şirketi</label>
+<label class="check"><input type="checkbox" name="satici" value="toki">TOKİ</label>
+<label class="check"><input type="checkbox" name="satici" value="devren">Devren (malik)</label>
+</div>
+<div class="fgroup"><span>Teslim</span><div class="pills" data-group="teslim">
+<button type="button" class="pill" data-v="">Hepsi</button><button type="button" class="pill" data-v="hemen">Hemen teslim</button><button type="button" class="pill" data-v="proje">Proje</button></div></div>
+<label class="check"><input type="checkbox" name="onayli" value="1">Sadece onaylı satıcılar</label>
+<button type="button" class="btn btn-line" id="reset">Filtreleri temizle</button>
+</form>
+</details>
+<section aria-label="Sonuçlar">
+<div class="bar">
+<div class="count" id="count" role="status"></div>
+<div class="bar-r">
+<label class="sr" for="sira">Sırala</label>
+<select class="select" id="sira" style="height:40px;width:auto;font-size:14px"><option value="aylik">En düşük aylık taksit</option><option value="fark">En düşük vade farkı</option><option value="pesinat">En düşük peşinat</option><option value="vade">En uzun vade</option></select>
+<button type="button" class="btn btn-line btn-sm" id="save" style="min-height:40px">Aramayı kaydet</button>
+</div>
+</div>
+<div class="chips" id="chips"></div>
+<div class="listing-grid" id="list"></div>
+</section>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/iller.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var f=document.getElementById('fform'), P=new URLSearchParams(location.search);
+  var state={tip:P.get('tip')||'',teslim:P.get('teslim')||''};
+  VY_fillIller(document.getElementById('il'),P.get('il')||'');
+  if(P.get('aylik')) f.aylik.value=(+P.get('aylik')).toLocaleString('tr-TR');
+  if(P.get('pesinat')) f.pesinat.value=(+P.get('pesinat')).toLocaleString('tr-TR');
+  f.vade.value=P.get('vade')||'';
+  var sat=(P.get('satici')||'').split(',').filter(Boolean);
+  f.querySelectorAll('[name=satici]').forEach(function(c){c.checked=sat.indexOf(c.value)>-1;});
+  f.onayli.checked=P.get('onayli')==='1';
+  document.getElementById('sira').value=P.get('sira')||'aylik';
+  if(window.matchMedia('(max-width:900px)').matches) document.getElementById('filters').removeAttribute('open');
+
+  function pills(){
+    document.querySelectorAll('.pills').forEach(function(g){
+      var k=g.getAttribute('data-group');
+      g.querySelectorAll('.pill').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===state[k]?'true':'false');});
+    });
+  }
+  document.querySelectorAll('.pills').forEach(function(g){
+    g.addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b)return;state[g.getAttribute('data-group')]=b.getAttribute('data-v');run();});
+  });
+  function read(){
+    return {tip:state.tip,teslim:state.teslim,aylik:VY.num(f.aylik.value),pesinat:VY.num(f.pesinat.value),il:f.il.value,vade:f.vade.value,
+      satici:[].slice.call(f.querySelectorAll('[name=satici]:checked')).map(function(c){return c.value;}),onayli:f.onayli.checked,sira:document.getElementById('sira').value};
+  }
+  function toParams(q){
+    var p=new URLSearchParams();
+    if(q.tip)p.set('tip',q.tip); if(q.aylik)p.set('aylik',q.aylik); if(q.pesinat)p.set('pesinat',q.pesinat); if(q.il)p.set('il',q.il);
+    if(q.vade)p.set('vade',q.vade); if(q.satici.length)p.set('satici',q.satici.join(',')); if(q.teslim)p.set('teslim',q.teslim);
+    if(q.onayli)p.set('onayli','1'); if(q.sira&&q.sira!=='aylik')p.set('sira',q.sira); return p;
+  }
+  function label(q){
+    var a=[]; if(q.tip)a.push(VY_TYPES[q.tip]); if(q.il)a.push(q.il); if(q.aylik)a.push('aylık ≤ '+VY.tl(q.aylik));
+    if(q.pesinat)a.push('peşinat ≤ '+VY.tl(q.pesinat)); if(q.vade)a.push(q.vade==='61'?'60 ay üstü':q.vade+' aya kadar');
+    q.satici.forEach(function(s){a.push(VY.sellerName(s));}); if(q.teslim)a.push(q.teslim==='proje'?'Proje':'Hemen teslim'); if(q.onayli)a.push('Onaylı');
+    return a;
+  }
+  function run(){
+    pills(); var q=read();
+    var r=VY.all().filter(function(l){
+      if(q.tip&&l.type!==q.tip)return false; if(q.il&&l.city!==q.il)return false;
+      if(q.aylik&&l.monthly>q.aylik)return false; if(q.pesinat&&l.down>q.pesinat)return false;
+      if(q.vade==='24'&&l.months>24)return false; if(q.vade==='60'&&l.months>60)return false; if(q.vade==='61'&&l.months<=60)return false;
+      if(q.satici.length&&q.satici.indexOf(l.seller)<0)return false;
+      if(q.teslim==='proje'&&!l.project)return false; if(q.teslim==='hemen'&&l.project)return false;
+      if(q.onayli&&!l.verified)return false; return true;
+    });
+    var key={aylik:function(l){return l.monthly;},fark:function(l){return VY.calc(l).pct;},pesinat:function(l){return l.down;},vade:function(l){return -l.months;}}[q.sira];
+    r.sort(function(a,b){return key(a)-key(b);});
+    document.getElementById('list').innerHTML=r.length?r.map(VY.card).join(''):
+      '<div class="empty card" style="grid-column:1/-1"><h2>Bu filtrelere uyan ilan yok</h2><p>Aylık taksit ya da peşinat sınırını biraz artırmayı dene.</p><button type="button" class="btn btn-primary" id="reset2">Filtreleri temizle</button></div>';
+    document.getElementById('count').innerHTML='<b>'+r.length+'</b> vadeli ilan';
+    var lb=label(q);
+    document.getElementById('chips').innerHTML=lb.map(function(t){return '<span class="chip" style="cursor:default">'+VY.esc(t)+'</span>';}).join('');
+    document.getElementById('fcount').textContent=lb.length?'('+lb.length+')':'';
+    var t=q.tip?VY_TYPES[q.tip]+' ilanları':(q.satici.length===1?VY_SELLERS[q.satici[0]].plural+' ilanları':(q.teslim==='proje'?'Proje ilanları':'Vadeli ilanlar'));
+    document.getElementById('title').textContent=t; document.getElementById('crumb').textContent=t; document.title=t+' – vadeyleal.com';
+    var p=toParams(q).toString(); history.replaceState(null,'','ilanlar.html'+(p?'?'+p:''));
+  }
+  f.addEventListener('input',function(e){ if(e.target.name==='aylik'||e.target.name==='pesinat'){clearTimeout(f._t);f._t=setTimeout(run,300);} });
+  f.addEventListener('change',run);
+  f.addEventListener('submit',function(e){e.preventDefault();run();});
+  document.getElementById('sira').addEventListener('change',run);
+  function reset(){ f.reset(); state.tip='';state.teslim=''; f.il.value=''; run(); }
+  document.getElementById('reset').addEventListener('click',reset);
+  document.addEventListener('click',function(e){ if(e.target.id==='reset2') reset(); });
+  document.addEventListener('vy:favs',function(){});
+  document.getElementById('save').addEventListener('click',function(){
+    var q=read(), lb=label(q), s=VY.store.get('searches',[]), p=toParams(q).toString();
+    if(s.some(function(x){return x.params===p;})){VY.toast('Bu arama zaten kayıtlı');return;}
+    s.unshift({params:p,label:lb.length?lb.join(' · '):'Tüm vadeli ilanlar',date:new Date().toISOString()});
+    VY.store.set('searches',s); VY.toast('Arama kaydedildi. Aramalarım’dan açabilirsin.');
+  });
+  run();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>vadeyleal.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.doc{max-width:760px}
+.doc h1{font-size:30px;letter-spacing:-.5px;margin-bottom:16px}
+.doc h2{font-size:19px;margin:22px 0 8px}
+.doc p,.doc li{color:var(--metin-2);line-height:1.65;font-size:16px}
+.doc ul{padding-left:20px}
+.ph{background:#FFF6E0;color:#6B4E00;padding:2px 6px;border-radius:6px}
+.side-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.side-links a{min-height:38px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--cizgi-koyu);background:#fff;color:var(--metin);font-size:14px}
+.side-links a[aria-current]{border-color:var(--mavi);background:var(--acik-mavi);color:var(--mavi);font-weight:600}
+</style>
+</head>
+<body data-page="">
+<header id="site-header"></header>
+<main class="page">
+<nav class="side-links" aria-label="Bilgi sayfaları" id="links"></nav>
+<article class="doc card pad" id="doc"></article>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var P={
+    hakkimizda:['Hakkımızda',
+      '<p>vadeyleal.com, sadece vadeli satılan konut, işyeri ve arsaların yer aldığı bir ilan platformudur. Bankaların, katılım bankalarının, GYO’ların, inşaat şirketlerinin ve mülk sahiplerinin taksitli satış ilanlarını tek yerde toplar.</p>'+
+      '<h2>Nasıl farklıyız?</h2><ul><li>Toplam fiyata değil, aylık taksite göre arama.</li><li>Her ilanda peşin fiyat, peşinat, vadeli toplam ve vade farkı açıkça yazılı.</li><li>Alıcıdan ücret ve satıştan komisyon alınmaz.</li></ul>'+
+      '<h2>Biz ne değiliz?</h2><p>vadeyleal.com bir banka ya da finansman şirketi değildir; para toplamaz, kredi vermez ve satışa taraf olmaz. Ödeme planını her zaman satıcı belirler.</p>'],
+    dogrulama:['Doğrulama kuralları',
+      '<p>Alıcıların güvenle karar verebilmesi için her ilan yayından önce kontrol edilir.</p>'+
+      '<h2>e-Devlet ilan doğrulaması (EİDS)</h2><p>Satılık ve kiralık ilanlar, Ticaret Bakanlığı’nın e-Devlet ilan doğrulama sistemiyle doğrulanır. İlanı mülkün sahibi, yakını ya da yetki belgeli emlak işletmesi verebilir.</p>'+
+      '<h2>Projeden (ön ödemeli) satışlar</h2><p>Henüz tamamlanmamış projelerde yapı ruhsatı numarası ve tamamlama teminatı bilgisi istenir.</p>'+
+      '<h2>Kurumsal satıcılar</h2><p>Banka, GYO ve şirket hesapları vergi numarası ve ticaret sicil bilgileriyle doğrulanır. Doğrulanan satıcılar “Onaylı satıcı” rozetiyle gösterilir.</p>'+
+      '<h2>Özel durumlar</h2><ul><li>TOKİ sosyal konutlarında borç bitmeden devir yapılamaz.</li><li>Kooperatif hissesi devri, kooperatif yönetim kuruluna bildirimle yapılır.</li></ul>'],
+    kvkk:['KVKK aydınlatma metni',
+      '<p><span class="ph">[Bu metin yayından önce bir hukukçu tarafından hazırlanacaktır.]</span></p>'+
+      '<p>Metinde; veri sorumlusunun kimliği, hangi kişisel verilerin hangi amaçla işlendiği, kimlere aktarıldığı (örneğin başvuru yapılan satıcı), toplama yöntemi ve hukuki sebebi ile ilgili kişinin hakları yer alacaktır.</p>'],
+    iletisim:['İletişim',
+      '<p>Soruların, önerilerin ya da kurumsal iş birliği için bize yaz.</p>'+
+      '<p>E-posta: <span class="ph">[e-posta adresi]</span><br>Telefon: <span class="ph">[telefon]</span><br>Adres: <span class="ph">[adres]</span></p>'+
+      '<form id="cf" novalidate style="display:flex;flex-direction:column;gap:14px;margin-top:18px">'+
+      '<div class="grid-2"><label class="field">Ad soyad<input class="input" name="ad" autocomplete="name" data-req><span class="err-msg">Adını yaz.</span></label>'+
+      '<label class="field">E-posta<input class="input" name="eposta" type="email" autocomplete="email" data-req="email"><span class="err-msg">Geçerli bir e-posta yaz.</span></label></div>'+
+      '<label class="field">Konu<select class="select" name="konu"><option>Genel soru</option><option>İlanım hakkında</option><option>Kurumsal üyelik</option><option>Hata bildirimi</option></select></label>'+
+      '<label class="field">Mesaj<textarea class="textarea" name="mesaj" data-req></textarea><span class="err-msg">Mesajını yaz.</span></label>'+
+      '<button type="submit" class="btn btn-primary" style="align-self:flex-start">Gönder</button></form>']
+  };
+  var s=VY.qs('s'); if(!P[s]) s='hakkimizda';
+  document.title=P[s][0]+' – vadeyleal.com';
+  document.getElementById('links').innerHTML=Object.keys(P).map(function(k){return '<a href="sayfa.html?s='+k+'"'+(k===s?' aria-current="page"':'')+'>'+P[k][0]+'</a>';}).join('');
+  document.getElementById('doc').innerHTML='<h1>'+P[s][0]+'</h1>'+P[s][1];
+  var cf=document.getElementById('cf');
+  if(cf) cf.addEventListener('submit',function(e){e.preventDefault(); if(!VY.validate(cf)) return; cf.outerHTML='<div class="success"><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div><h2>Mesajın alındı</h2><p>En kısa sürede dönüş yapacağız.</p></div>';});
+})();
+</script>
+</body>
+</html>

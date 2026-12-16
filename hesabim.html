@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hesabım – vadeyleal.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.prof{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.prof .av{width:56px;height:56px;border-radius:50%;background:var(--acik-mavi);color:var(--mavi);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #EEF2F8}
+.row:last-child{border-bottom:0}
+.row .t{font-weight:600}
+.status{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#FFF6E0;color:#6B4E00}
+.status.g{background:var(--yesil-zemin);color:var(--yesil)}
+.thumb{width:72px;height:54px;border-radius:8px;background:var(--acik-mavi);object-fit:cover;flex:none}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0 24px}
+.quick a{background:#fff;border:1px solid var(--cizgi);border-radius:14px;padding:16px;color:var(--metin);font-weight:600;display:flex;flex-direction:column;gap:4px}
+.quick a span{font-size:26px;font-weight:800;color:var(--mavi)}
+</style>
+</head>
+<body data-page="hesap">
+<header id="site-header"></header>
+<main class="page" id="main"></main>
+<footer id="site-footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  if(!VY.requireLogin('hesabim.html')) return;
+  var u=VY.user(), e=VY.esc, m=document.getElementById('main');
+  function d(s){ try{return new Date(s).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});}catch(x){return '';} }
+  function render(tab){
+    var mine=VY.store.get('myListings',[]), apps=VY.store.get('applications',[]), favs=VY.favs(), srch=VY.store.get('searches',[]);
+    m.innerHTML=
+      '<div class="card pad prof"><div style="display:flex;gap:14px;align-items:center"><span class="av">'+e(u.name.charAt(0).toUpperCase())+'</span><div><h1 style="font-size:22px">'+e(u.name)+'</h1><div class="note">'+e(u.email)+(u.firma?' · '+e(u.firma):'')+' · '+(u.tip==='kurumsal'?'Kurumsal üye':'Bireysel üye')+'</div></div></div>'+
+      '<button type="button" class="btn btn-line btn-sm" id="out">Çıkış yap</button></div>'+
+      '<div class="quick"><a href="#ilanlarim" data-t="ilanlarim"><span>'+mine.length+'</span>İlanlarım</a><a href="#basvurular" data-t="basvurular"><span>'+apps.length+'</span>Başvurularım</a>'+
+      '<a href="favoriler.html"><span>'+favs.length+'</span>Favorilerim</a><a href="aramalar.html"><span>'+srch.length+'</span>Kayıtlı aramalar</a></div>'+
+      '<div class="tabs" role="tablist"><button class="tab" role="tab" data-t="ilanlarim" aria-selected="'+(tab==='ilanlarim')+'">İlanlarım</button><button class="tab" role="tab" data-t="basvurular" aria-selected="'+(tab==='basvurular')+'">Başvurularım</button>'+
+      (u.tip==='kurumsal'?'<button class="tab" role="tab" data-t="gelen" aria-selected="'+(tab==='gelen')+'">Gelen başvurular</button>':'')+'</div>'+
+      '<div class="card pad" id="panel"></div>';
+    var p=document.getElementById('panel');
+    if(tab==='ilanlarim'){
+      p.innerHTML=mine.length?mine.map(function(l,i){
+        return '<div class="row"><div style="display:flex;gap:12px;align-items:center">'+(l.img&&l.img[0]?'<img class="thumb" src="'+l.img[0]+'" alt="">':'<span class="thumb"></span>')+
+          '<div><div class="t">'+e(l.title)+'</div><div class="note">'+e(l.city+', '+l.district)+' · '+VY.tl(l.monthly)+' / ay · '+l.months+' ay</div></div></div>'+
+          '<div style="display:flex;gap:8px;align-items:center"><span class="status">'+e(l.status)+'</span><button type="button" class="btn btn-line btn-sm" data-del="'+i+'">Sil</button></div></div>';
+      }).join(''):'<div class="empty"><h2>Henüz ilanın yok</h2><p>Vadeli satış yapıyorsan ilk ilanını birkaç dakikada verebilirsin.</p><a class="btn btn-primary" href="ilan-ver.html">İlan Ver</a></div>';
+    } else if(tab==='basvurular'){
+      p.innerHTML=apps.length?apps.map(function(a){
+        return '<div class="row"><div><a class="t" href="ilan.html?id='+a.id+'">'+e(a.title)+'</a><div class="note">'+e(a.place)+' · '+e(a.seller)+' · '+d(a.date)+'</div></div><span class="status g">'+e(a.status)+'</span></div>';
+      }).join(''):'<div class="empty"><h2>Henüz başvurun yok</h2><p>Beğendiğin ilanda “Detaylı bilgi talep et” düğmesine bastığında burada görünür.</p><a class="btn btn-primary" href="ilanlar.html">İlanlara göz at</a></div>';
+    } else {
+      p.innerHTML='<div class="empty"><h2>Gelen başvurular burada listelenecek</h2><p>İlanların yayına girdikten sonra alıcıların adı, telefonu, bütçesi ve peşinatı bu ekrana düşer.</p></div>';
+    }
+    m.querySelectorAll('[data-t]').forEach(function(b){ b.addEventListener('click',function(ev){ev.preventDefault(); location.hash=b.getAttribute('data-t'); render(b.getAttribute('data-t'));}); });
+    m.querySelectorAll('[data-del]').forEach(function(b){ b.addEventListener('click',function(){
+      if(!confirmDel(b)) return; var l=VY.store.get('myListings',[]); l.splice(+b.getAttribute('data-del'),1); VY.store.set('myListings',l); VY.toast('İlan silindi'); render('ilanlarim');
+    }); });
+    document.getElementById('out').addEventListener('click',function(){ VY.store.set('user',null); location.href='index.html'; });
+  }
+  function confirmDel(b){ if(b.dataset.sure) return true; b.dataset.sure='1'; b.textContent='Emin misin? Sil'; b.classList.add('btn-dark'); return false; }
+  var h=location.hash.replace('#',''); render(['ilanlarim','basvurular','gelen'].indexOf(h)>-1?h:'ilanlarim');
+})();
+</script>
+</body>
+</html>

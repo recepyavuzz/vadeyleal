@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İlan – vadeyleal.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.det{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+.gal{border-radius:18px;overflow:hidden;background:var(--acik-mavi);aspect-ratio:16/10;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .badge{top:16px;left:16px}
+.head-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start;margin:20px 0 6px}
+.head-row h1{font-size:28px;letter-spacing:-.5px}
+.head-acts{display:flex;gap:8px}
+.place{color:var(--metin-3);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:18px}
+.facts div{background:#fff;border:1px solid var(--cizgi);border-radius:12px;padding:12px 14px}
+.facts small{display:block;font-size:12.5px;color:var(--metin-3)}
+.facts strong{font-size:15.5px}
+.box{margin-top:22px}
+.box h2{font-size:20px;margin-bottom:12px}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.feat li{background:var(--acik-mavi);color:var(--lacivert);font-size:14px;padding:7px 12px;border-radius:999px}
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+.plan .big{font-size:34px;font-weight:800;color:var(--mavi);letter-spacing:-.8px}
+.plan table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.plan th{text-align:left;font-weight:400;color:var(--metin-2);padding:9px 0;border-bottom:1px solid #EEF2F8}
+.plan td{text-align:right;font-weight:600;padding:9px 0;border-bottom:1px solid #EEF2F8}
+.plan tr:last-child th,.plan tr:last-child td{border-bottom:0}
+.fit{margin-top:4px;padding:12px 14px;border-radius:12px;font-size:14.5px;display:none}
+.fit.ok{display:block;background:var(--yesil-zemin);color:var(--yesil)}
+.fit.no{display:block;background:var(--kirmizi-zemin);color:var(--kirmizi)}
+.sched{width:100%;border-collapse:collapse;font-size:14px}
+.sched th,.sched td{padding:8px 6px;border-bottom:1px solid #EEF2F8;text-align:right}
+.sched th:first-child,.sched td:first-child{text-align:left}
+.sched thead th{color:var(--metin-3);font-weight:600;font-size:12.5px}
+.seller{display:flex;gap:12px;align-items:center}
+.seller .av{width:48px;height:48px;border-radius:12px;background:var(--lacivert);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.note{font-size:13px;color:var(--metin-3);line-height:1.5}
+.mob-cta{display:none}
+@media (max-width:960px){.det{grid-template-columns:1fr}.side{position:static}}
+@media (max-width:760px){
+  .head-row h1{font-size:23px}
+  .mob-cta{display:flex;position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:39;background:#fff;border-top:1px solid var(--cizgi);padding:10px 16px;gap:10px;align-items:center;justify-content:space-between}
+  .mob-cta b{font-size:20px;color:var(--mavi)}
+  body{padding-bottom:140px}
+}
+</style>
+</head>
+<body data-page="ara">
+<header id="site-header"></header>
+<main class="page" id="main"></main>
+
+<div class="modal" id="m-basvuru" role="dialog" aria-modal="true" aria-labelledby="mb-t" aria-hidden="true">
+<div class="modal-box">
+<div class="modal-head"><div><h2 id="mb-t">Detaylı bilgi talep et</h2><p class="note" id="mb-sub" style="margin:4px 0 0"></p></div><button type="button" class="icon-btn" data-close aria-label="Kapat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<form id="bform" novalidate style="display:flex;flex-direction:column;gap:14px">
+<label class="field">Ad soyad<input class="input" name="ad" autocomplete="name" data-req><span class="err-msg">Adını ve soyadını yaz.</span></label>
+<div class="grid-2">
+<label class="field">Telefon<input class="input" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" data-req="tel"><span class="err-msg">Geçerli bir telefon numarası yaz.</span></label>
+<label class="field">E-posta <span class="hint">(isteğe bağlı)</span><input class="input" name="eposta" type="email" autocomplete="email"></label>
+</div>
+<div class="grid-2">
+<label class="field">Aylık ödeyebileceğin tutar<input class="input" name="butce" inputmode="numeric" data-money placeholder="₺"></label>
+<label class="field">Hazır peşinatın<input class="input" name="pesinat" inputmode="numeric" data-money placeholder="₺"></label>
+</div>
+<label class="field">Mesajın <span class="hint">(isteğe bağlı)</span><textarea class="textarea" name="mesaj" placeholder="Görmek istediğin gün, sorman gerekenler..."></textarea></label>
+<div class="check-wrap field" style="gap:4px"><label class="check"><input type="checkbox" name="kvkk" data-req>Bilgilerimin bu ilan için satıcıyla paylaşılmasını kabul ediyorum. <a href="sayfa.html?s=kvkk" target="_blank">KVKK metni</a></label><span class="err-msg">Devam etmek için onay vermelisin.</span></div>
+<button type="submit" class="btn btn-primary btn-block">Talebi gönder</button>
+<p class="note" style="margin:0">Talebin satıcıya iletilir, satıcı seni arar. Platform alıcıdan ücret almaz.</p>
+</form>
+<div class="success" id="bdone" hidden>
+<div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<h2>Talebin iletildi</h2><p id="bdone-t"></p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-line" href="hesabim.html#basvurular">Başvurularım</a><button type="button" class="btn btn-primary" data-close>Tamam</button></div>
+</div>
+</div>
+</div>
+
+<footer id="site-footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var l=VY.byId(VY.qs('id')), m=document.getElementById('main');
+  if(!l){ m.innerHTML='<div class="empty card"><h2>İlan bulunamadı</h2><p>İlan yayından kalkmış olabilir.</p><a class="btn btn-primary" href="ilanlar.html">Tüm ilanlara dön</a></div>'; return; }
+  var c=VY.calc(l), e=VY.esc, tl=VY.tl, f=VY.isFav(l.id), I=VY.I, ico=VY.ico;
+  document.title=l.title+' – '+l.city+' – vadeyleal.com';
+  var rows=[]; for(var i=1;i<=Math.min(l.months,12);i++) rows.push('<tr><td>'+i+'. ay</td><td>'+tl(l.monthly)+'</td><td>'+tl(l.cash-l.down-0)+'</td></tr>');
+  var sim=VY.all().filter(function(x){return x.id!==l.id&&(x.type===l.type||x.city===l.city);}).slice(0,3);
+  m.innerHTML=
+  '<div class="crumbs"><a href="index.html">Ana sayfa</a> › <a href="ilanlar.html?tip='+l.type+'">'+VY_TYPES[l.type]+'</a> › '+e(l.city)+'</div>'+
+  '<div class="det"><div>'+
+    '<div class="gal">'+(l.img&&l.img[0]?'<img src="'+e(l.img[0])+'" alt="'+e(l.title)+'">':'')+'<span class="badge">'+e(VY.sellerName(l.seller))+'</span></div>'+
+    '<div class="head-row"><div><h1>'+e(l.title)+'</h1><div class="place">'+e(l.city+', '+l.district)+' · İlan no '+l.id+'</div></div>'+
+      '<div class="head-acts"><button type="button" class="btn btn-line btn-sm" data-fav="'+l.id+'" aria-pressed="'+f+'" aria-label="'+(f?'Favorilerden çıkar':'Favorilere ekle')+'" style="min-height:40px">'+ico(I.heart,18)+'<span>Favori</span></button>'+
+      '<button type="button" class="btn btn-line btn-sm" id="share" style="min-height:40px">Paylaş</button></div></div>'+
+    (l.verified?'<span class="verified">'+ico(I.check,13,3)+'Onaylı satıcı · e-Devlet ilan doğrulaması yapıldı</span>':'<span class="verified" style="background:#FFF6E0;color:#6B4E00">Satıcı doğrulaması devam ediyor</span>')+
+    '<div class="facts">'+
+      [['Mülk tipi',VY_TYPES[l.type]],['Alan',l.m2.toLocaleString('tr-TR')+' m²'],['Oda',l.rooms],['Kat',l.floor],['Bina yaşı',l.age],['Isınma',l.heating],['Teslim',l.delivery]]
+      .map(function(x){return '<div><small>'+x[0]+'</small><strong>'+e(x[1])+'</strong></div>';}).join('')+'</div>'+
+    '<div class="box"><h2>Açıklama</h2><p style="margin:0;line-height:1.6;color:var(--metin-2)">'+e(l.desc)+'</p></div>'+
+    '<div class="box"><h2>Özellikler</h2><ul class="feat">'+l.features.map(function(x){return '<li>'+e(x)+'</li>';}).join('')+'</ul></div>'+
+    '<div class="box card pad"><h2>Ödeme takvimi</h2><p class="note" style="margin:-4px 0 10px">Peşinat: '+tl(l.down)+' (ilk ödeme). Sonrasında '+l.months+' ay boyunca eşit taksit.</p>'+
+      '<table class="sched"><thead><tr><th>Ay</th><th>Taksit</th><th>Toplam ödenen</th></tr></thead><tbody id="sched"></tbody></table>'+
+      (l.months>12?'<button type="button" class="btn btn-line btn-sm" id="more" style="margin-top:12px">Tüm '+l.months+' ayı göster</button>':'')+'</div>'+
+  '</div>'+
+  '<aside class="side">'+
+    '<div class="card pad plan"><div class="note">Aylık taksit</div><div class="big">'+tl(l.monthly)+'</div><div class="note">'+l.months+' ay boyunca</div>'+
+      '<table><tr><th>Peşin fiyat</th><td>'+tl(l.cash)+'</td></tr><tr><th>Peşinat</th><td>'+tl(l.down)+'</td></tr><tr><th>Vade</th><td>'+l.months+' ay</td></tr>'+
+      '<tr><th>Vadeli toplam</th><td>'+tl(c.total)+'</td></tr><tr><th>Vade farkı</th><td style="color:#9A5A0B">'+tl(c.diff)+' ('+VY.pct(c.pct)+')</td></tr></table>'+
+      '<button type="button" class="btn btn-primary btn-block" id="ask" style="margin-top:16px">Detaylı bilgi talep et</button></div>'+
+    '<div class="card pad"><h2 style="font-size:17px;margin-bottom:10px">Bütçeme uyar mı?</h2><label class="field">Aylık ödeyebileceğin tutar<input class="input" id="fitin" inputmode="numeric" data-money placeholder="₺ 40.000"></label><div class="fit" id="fit" role="status"></div></div>'+
+    '<div class="card pad"><div class="seller"><span class="av">'+e(l.sellerName.charAt(0))+'</span><div><strong>'+e(l.sellerName)+'</strong><div class="note">'+e(VY.sellerName(l.seller))+'</div></div></div>'+
+      '<a class="btn btn-line btn-block btn-sm" style="margin-top:14px" href="ilanlar.html?satici='+l.seller+'">Bu satıcı tipinin diğer ilanları</a></div>'+
+    '<p class="note">Ödeme planını satıcı belirler. Sözleşme imzalamadan önce tapu, ruhsat ve teminat belgelerini mutlaka kontrol et.</p>'+
+  '</aside></div>'+
+  (sim.length?'<section style="margin-top:36px"><div class="sec-head"><h2>Benzer ilanlar</h2></div><div class="listing-grid">'+sim.map(VY.card).join('')+'</div></section>':'')+
+  '<div class="mob-cta"><div><b>'+tl(l.monthly)+'</b> <span class="note">/ ay</span></div><button type="button" class="btn btn-primary" id="ask2">Bilgi talep et</button></div>';
+
+  function sched(all){
+    var n=all?l.months:Math.min(l.months,12), h='';
+    for(var i=1;i<=n;i++) h+='<tr><td>'+i+'. ay</td><td>'+tl(l.monthly)+'</td><td>'+tl(l.down+i*l.monthly)+'</td></tr>';
+    document.getElementById('sched').innerHTML=h;
+  }
+  sched(false);
+  var more=document.getElementById('more'); if(more) more.addEventListener('click',function(){sched(true);more.remove();});
+  document.getElementById('fitin').addEventListener('input',function(){
+    var v=VY.num(this.value), o=document.getElementById('fit');
+    if(!v){o.className='fit';return;}
+    if(v>=l.monthly){o.className='fit ok';o.textContent='Uyar. Aylık taksit '+tl(l.monthly)+', bütçende '+tl(v-l.monthly)+' pay kalıyor.';}
+    else{o.className='fit no';o.textContent='Aylık '+tl(l.monthly-v)+' eksik kalıyor. Daha uzun vadeli ya da daha düşük taksitli ilanlara bakabilirsin.';}
+  });
+  document.getElementById('share').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.share){navigator.share({title:l.title,url:url}).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){VY.toast('Bağlantı kopyalandı');},function(){VY.toast(url);});}
+    else VY.toast(url);
+  });
+  document.getElementById('mb-sub').textContent=l.title+' · '+l.city+', '+l.district;
+  var u=VY.user(), bf=document.getElementById('bform');
+  if(u){bf.ad.value=u.name||''; bf.eposta.value=u.email||''; if(u.tel) bf.tel.value=u.tel;}
+  function ask(){ bf.hidden=false; document.getElementById('bdone').hidden=true; VY.openModal('m-basvuru'); }
+  document.getElementById('ask').addEventListener('click',ask);
+  document.getElementById('ask2').addEventListener('click',ask);
+  if(location.hash==='#basvuru') setTimeout(ask,300);
+  bf.addEventListener('submit',function(ev){
+    ev.preventDefault(); if(!VY.validate(bf)) return;
+    var a=VY.store.get('applications',[]);
+    a.unshift({id:l.id,title:l.title,place:l.city+', '+l.district,seller:l.sellerName,ad:bf.ad.value.trim(),tel:bf.tel.value.trim(),
+      butce:VY.num(bf.butce.value),pesinat:VY.num(bf.pesinat.value),mesaj:bf.mesaj.value.trim(),date:new Date().toISOString(),status:'Satıcıya iletildi'});
+    VY.store.set('applications',a);
+    bf.hidden=true; document.getElementById('bdone').hidden=false;
+    document.getElementById('bdone-t').textContent=l.sellerName+' en kısa sürede '+bf.tel.value.trim()+' numarasından seni arayacak.';
+    bf.reset();
+  });
+})();
+</script>
+</body>
+</html>

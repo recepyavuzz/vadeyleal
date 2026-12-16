@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kayıtlı aramalarım – vadeyleal.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.srow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #EEF2F8}
+.srow:last-child{border-bottom:0}
+.srow .t{font-weight:600}
+</style>
+</head>
+<body data-page="aramalar">
+<header id="site-header"></header>
+<main class="page">
+<div class="sec-head"><div><h1>Kayıtlı aramalarım</h1><p>Filtrelerini kaydet, tek dokunuşla yeniden ara.</p></div></div>
+<div class="card pad" id="list"></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  function count(params){
+    var q=new URLSearchParams(params), sat=(q.get('satici')||'').split(',').filter(Boolean);
+    return VY.all().filter(function(l){
+      if(q.get('tip')&&l.type!==q.get('tip'))return false; if(q.get('il')&&l.city!==q.get('il'))return false;
+      if(q.get('aylik')&&l.monthly>+q.get('aylik'))return false; if(q.get('pesinat')&&l.down>+q.get('pesinat'))return false;
+      var v=q.get('vade'); if(v==='24'&&l.months>24)return false; if(v==='60'&&l.months>60)return false; if(v==='61'&&l.months<=60)return false;
+      if(sat.length&&sat.indexOf(l.seller)<0)return false; if(q.get('teslim')==='proje'&&!l.project)return false; if(q.get('teslim')==='hemen'&&l.project)return false;
+      if(q.get('onayli')&&!l.verified)return false; return true;
+    }).length;
+  }
+  function render(){
+    var s=VY.store.get('searches',[]), el=document.getElementById('list');
+    el.innerHTML=s.length?s.map(function(x,i){
+      return '<div class="srow"><div><div class="t">'+VY.esc(x.label)+'</div><div class="note">'+count(x.params)+' ilan eşleşiyor</div></div>'+
+        '<div style="display:flex;gap:8px"><a class="btn btn-primary btn-sm" href="ilanlar.html'+(x.params?'?'+x.params:'')+'">Aç</a><button type="button" class="btn btn-line btn-sm" data-del="'+i+'">Sil</button></div></div>';
+    }).join(''):'<div class="empty"><h2>Kayıtlı araman yok</h2><p>İlan listesinde filtreleri seçip “Aramayı kaydet” düğmesine bas.</p><a class="btn btn-primary" href="ilanlar.html">İlan ara</a></div>';
+    el.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){var s=VY.store.get('searches',[]);s.splice(+b.getAttribute('data-del'),1);VY.store.set('searches',s);VY.toast('Arama silindi');render();});});
+  }
+  render();
+})();
+</script>
+</body>
+</html>

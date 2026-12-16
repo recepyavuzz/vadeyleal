@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kurumsal üyelik ve paketler – vadeyleal.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.k-hero{background:var(--lacivert);color:#fff;border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:12px}
+.k-hero h1{font-size:32px;letter-spacing:-.5px}
+.k-hero p{margin:0;color:#C5D2E8;font-size:17px;max-width:720px;line-height:1.55}
+.launch{display:inline-flex;align-self:flex-start;background:var(--mavi);color:#fff;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.plan{background:#fff;border:1px solid var(--cizgi);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.plan.pop{border:2px solid var(--mavi)}
+.plan h2{font-size:20px}
+.plan .price{font-size:30px;font-weight:800;color:var(--lacivert)}
+.plan .price small{font-size:15px;font-weight:500;color:var(--metin-3)}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--metin-2);flex:1}
+.plan li{display:flex;gap:8px}
+.plan li::before{content:"✓";color:var(--yesil);font-weight:700}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+</style>
+</head>
+<body data-page="">
+<header id="site-header"></header>
+<main class="page">
+<section class="k-hero">
+<span class="launch">Lansman dönemi: ilk 3 ay ücretsiz</span>
+<h1>Vadeli satışlarınızı, bütçesi uyan alıcıyla buluşturun.</h1>
+<p>Banka, GYO, inşaat şirketi ve yetkili emlak işletmeleri için kurumsal mağaza, proje sayfası ve doğrudan alıcı başvurusu. Satıştan komisyon alınmaz.</p>
+</section>
+
+<div class="plans">
+<div class="plan"><h2>Başlangıç</h2><div class="price">₺2.500 <small>/ ay</small></div><ul><li>10 aktif ilan</li><li>Firma mağaza sayfası</li><li>Başvuru bildirimleri</li></ul><a class="btn btn-line btn-block" href="#basvuru" data-plan="Başlangıç">Seç</a></div>
+<div class="plan pop"><h2>Profesyonel</h2><div class="price">₺7.500 <small>/ ay</small></div><ul><li>40 aktif ilan</li><li>Proje sayfaları</li><li>Ayda 3 öne çıkarma</li><li>Aylık başvuru raporu</li></ul><a class="btn btn-primary btn-block" href="#basvuru" data-plan="Profesyonel">Seç</a></div>
+<div class="plan"><h2>Kurumsal</h2><div class="price">₺20.000 <small>/ ay</small></div><ul><li>Sınırsız ilan</li><li>Ana sayfa vitrini</li><li>Detaylı raporlama</li><li>Öncelikli destek</li></ul><a class="btn btn-line btn-block" href="#basvuru" data-plan="Kurumsal">Seç</a></div>
+<div class="plan"><h2>Bankalar</h2><div class="price">Özel <small>yıllık sözleşme</small></div><ul><li>Sınırsız ilan</li><li>Toplu ilan aktarımı</li><li>Finansman yönlendirme</li></ul><a class="btn btn-line btn-block" href="#basvuru" data-plan="Banka (özel)">Görüşme iste</a></div>
+</div>
+<div class="extra">
+<div class="card pad"><h2 style="font-size:18px;margin-bottom:6px">Öne çıkarma</h2><p class="note" style="font-size:15px;margin:0">İlanınızı haftalık olarak listede üst sıraya, şehir vitrinine ya da ana sayfa vitrinine taşıyın.</p></div>
+<div class="card pad"><h2 style="font-size:18px;margin-bottom:6px">Başvuru başına ödeme</h2><p class="note" style="font-size:15px;margin:0">Paket yerine sadece gelen onaylı başvuru için ödeme yapmayı da seçebilirsiniz.</p></div>
+<div class="card pad"><h2 style="font-size:18px;margin-bottom:6px">Kurucu üye avantajı</h2><p class="note" style="font-size:15px;margin:0">İlk 20 firmaya paketlerde kalıcı %50 indirim.</p></div>
+</div>
+<p class="note" style="margin-top:12px">Fiyatlara KDV dahil değildir. Fiyatlar taslaktır, değişebilir.</p>
+
+<section id="basvuru" class="card pad" style="margin-top:28px;max-width:760px">
+<h2 style="font-size:24px;margin-bottom:4px">Kurumsal başvuru</h2>
+<p class="note" style="margin:0 0 18px;font-size:15px">Formu doldurun, 1 iş günü içinde sizi arayalım.</p>
+<form id="kf" novalidate style="display:flex;flex-direction:column;gap:14px">
+<div class="grid-2">
+<label class="field">Firma adı<input class="input" name="firma" autocomplete="organization" data-req><span class="err-msg">Firma adını yazın.</span></label>
+<label class="field">Firma tipi<select class="select" name="tip" data-req><option value="">Seçin</option><option>Banka</option><option>Katılım bankası</option><option>GYO</option><option>İnşaat şirketi</option><option>Yetkili emlak işletmesi</option></select><span class="err-msg">Firma tipini seçin.</span></label>
+</div>
+<div class="grid-2">
+<label class="field">Yetkili ad soyad<input class="input" name="ad" autocomplete="name" data-req><span class="err-msg">Yetkili adını yazın.</span></label>
+<label class="field">Telefon<input class="input" name="tel" type="tel" inputmode="tel" autocomplete="tel" data-req="tel"><span class="err-msg">Geçerli bir telefon yazın.</span></label>
+</div>
+<div class="grid-2">
+<label class="field">E-posta<input class="input" name="eposta" type="email" autocomplete="email" data-req="email"><span class="err-msg">Geçerli bir e-posta yazın.</span></label>
+<label class="field">İl<select class="select" name="il" id="il"></select></label>
+</div>
+<div class="grid-2">
+<label class="field">Vadeli satıştaki mülk sayısı<select class="select" name="adet"><option>1–10</option><option>11–40</option><option>41–100</option><option>100+</option></select></label>
+<label class="field">İlgilendiğiniz paket<select class="select" name="paket" id="paket"><option>Henüz karar vermedim</option><option>Başlangıç</option><option>Profesyonel</option><option>Kurumsal</option><option>Banka (özel)</option><option>Başvuru başına ödeme</option></select></label>
+</div>
+<label class="field">Not <span class="hint">(isteğe bağlı)</span><textarea class="textarea" name="not"></textarea></label>
+<div class="check-wrap field" style="gap:4px"><label class="check"><input type="checkbox" name="kvkk" data-req><span><a href="sayfa.html?s=kvkk" target="_blank">KVKK aydınlatma metnini</a> okudum.</span></label><span class="err-msg">Devam etmek için onay verin.</span></div>
+<button type="submit" class="btn btn-primary">Başvuruyu gönder</button>
+</form>
+<div class="success" id="kdone" hidden><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div><h2>Başvurunuz alındı</h2><p>1 iş günü içinde sizi arayacağız.</p><a class="btn btn-line" href="index.html">Ana sayfaya dön</a></div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/iller.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  VY_fillIller(document.getElementById('il'));
+  document.querySelectorAll('[data-plan]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('paket').value=a.getAttribute('data-plan');});});
+  var kf=document.getElementById('kf');
+  kf.addEventListener('submit',function(e){
+    e.preventDefault(); if(!VY.validate(kf)) return;
+    var a=VY.store.get('corpApps',[]); a.unshift({firma:kf.firma.value,tip:kf.tip.value,paket:kf.paket.value,date:new Date().toISOString()}); VY.store.set('corpApps',a);
+    kf.hidden=true; document.getElementById('kdone').hidden=false;
+  });
+})();
+</script>
+</body>
+</html>

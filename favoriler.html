@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Favorilerim – vadeyleal.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="favoriler">
+<header id="site-header"></header>
+<main class="page">
+<div class="sec-head"><div><h1>Favorilerim</h1><p>Kalp işaretiyle kaydettiğin ilanlar.</p></div></div>
+<div class="listing-grid" id="list"></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  function render(){
+    var f=VY.favs(), l=f.map(VY.byId).filter(Boolean);
+    document.getElementById('list').innerHTML=l.length?l.map(VY.card).join(''):
+      '<div class="empty card" style="grid-column:1/-1"><h2>Henüz favorin yok</h2><p>İlanlardaki kalp işaretine dokunarak beğendiklerini burada topla.</p><a class="btn btn-primary" href="ilanlar.html">İlanlara göz at</a></div>';
+  }
+  document.addEventListener('vy:favs',render); render();
+})();
+</script>
+</body>
+</html>
