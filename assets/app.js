@@ -200,7 +200,7 @@
         return '<a class="tb" href="' + href + '"' + (page === key ? ' aria-current="page"' : '') + '>' + ico(icon, 24) + '<span>' + label + '</span></a>';
       }
       tb.innerHTML = (/[?&]firsat=1/.test(location.search) ? t('x', 'ilanlar.html', 'İlan Ara', I.search) : t('ara', 'ilanlar.html', 'İlan Ara', I.search)) + t('favoriler', 'favoriler.html', 'Favorilerim', I.heart) +
-        '<a class="tb tb-v" href="ilanlar.html?firsat=1&amp;sira=fark"' + (/[?&]firsat=1/.test(location.search) ? ' aria-current="page"' : '') + '><span class="tb-plus" aria-hidden="true"><svg viewBox="0 0 56 56" width="56" height="56"><path d="M7 9h13.5L28 31.5 35.5 9H49L35.5 47h-15z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span><span>Son fırsatlar</span></a>' +
+        '<a class="tb tb-v" href="ilanlar.html?firsat=1&amp;sira=fark"' + (/[?&]firsat=1/.test(location.search) ? ' aria-current="page"' : '') + '><span class="tb-plus" aria-hidden="true"><svg viewBox="0 0 56 56" width="50" height="50"><circle cx="28" cy="28" r="28" fill="#0A60D5"/><path d="M240 0Q225 0 218.0 8.0Q211 16 206 25L15 489Q14 493 14 497Q14 506 21.0 513.0Q28 520 37 520H179Q193 520 200.0 512.5Q207 505 210 498L306 227L403 498Q406 505 413.0 512.5Q420 520 434 520H575Q585 520 591.5 513.0Q598 506 598 497Q598 493 597 489L407 25Q403 16 395.5 8.0Q388 0 373 0Z" fill="#fff" transform="translate(28,31) scale(0.06,-0.06) translate(-306,-260)"/></svg></span><span>Son fırsatlar</span></a>' +
         t('aramalar', 'aramalar.html', 'Aramalarım', I.bookmark) + t('hesap', u ? 'hesabim.html' : 'giris.html', 'Hesabım', I.user);
       document.body.appendChild(tb);
 

@@ -161,7 +161,7 @@ body.menu-open .overlay{opacity:1;pointer-events:auto}
 
 .note{font-size:13px;color:var(--metin-3);line-height:1.5}
 
-/* orta "Son fırsatlar" düğmesi: getir mantığında büyük "v" */
-.tb-v .tb-plus{background:linear-gradient(150deg,#1F74EA 0%,#0A60D5 55%,#0848A8 100%);overflow:hidden;position:relative;border:3px solid #fff;box-shadow:0 6px 16px rgba(10,96,213,.35)}
-.tb-v .tb-plus svg{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px)}
+/* orta "Son fırsatlar" düğmesi: Rubik "v" */
+.tb-v .tb-plus{overflow:hidden;border:3px solid #fff;box-shadow:0 5px 14px rgba(10,31,68,.22)}
+.tb-v .tb-plus svg{display:block;width:100%;height:100%}
 .tb-v[aria-current]{box-shadow:none;color:var(--mavi)}
