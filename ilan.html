@@ -99,10 +99,16 @@ img.slogo{width:auto;max-width:120px;padding:5px}
 .acc button.sum{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 18px;min-height:48px;cursor:pointer;font-weight:600}
 .acc button.sum:focus-visible{outline:2px solid var(--mavi);outline-offset:-2px;border-radius:18px}
 /* lightbox */
-.lb{position:fixed;inset:0;background:rgba(5,12,28,.94);z-index:85;display:none;align-items:center;justify-content:center}
+.lb{position:fixed;inset:0;background:#050C1C;z-index:85;display:none;align-items:center;justify-content:center}
 .lb.open{display:flex}
-.lb img{max-width:92vw;max-height:84vh;border-radius:8px}
-.lb .x{position:absolute;top:14px;right:14px;color:#fff}
+.lbs{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lbs::-webkit-scrollbar{display:none}
+.lbs figure{margin:0;flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:56px 12px}
+.lbs img{max-width:100%;max-height:100%;border-radius:8px;object-fit:contain}
+.lbc{position:absolute;top:22px;left:50%;transform:translateX(-50%);color:#fff;font-weight:600;font-size:14px}
+.lb .gnav{z-index:2}
+@media (max-width:760px){.lb .gnav{display:none}}
+.lb .x{position:absolute;top:14px;right:14px;color:#fff;z-index:2}
 .lb .gnav{background:rgba(255,255,255,.9)}
 .gtop,.gnext,.mtop,.mact{display:none}
 .gtop .sp{flex:1}
@@ -173,7 +179,7 @@ img.slogo{width:auto;max-width:120px;padding:5px}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotoğraflar">
 <button type="button" class="icon-btn x" id="lbx" aria-label="Kapat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 <button type="button" class="gnav prev" id="lbp" aria-label="Önceki fotoğraf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
-<img id="lbimg" alt="">
+<div class="lbs" id="lbs"></div><span class="lbc" id="lbc" aria-live="polite"></span>
 <button type="button" class="gnav next" id="lbn" aria-label="Sonraki fotoğraf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
 </div>
 
@@ -319,15 +325,18 @@ img.slogo{width:auto;max-width:120px;padding:5px}
     m.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>go(cur+Number(b.getAttribute('data-g')))));
     m.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>go(Number(b.getAttribute('data-t')))));
     slides.addEventListener('keydown',ev=>{ if(ev.key==='ArrowRight'){go(cur+1);ev.preventDefault();} if(ev.key==='ArrowLeft'){go(cur-1);ev.preventDefault();} });
-    const lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg');
-    function lbShow(i){ cur=(i+imgs.length)%imgs.length; lbimg.src=imgs[cur]; lbimg.alt=l.title+' fotoğraf '+(cur+1); lb.classList.add('open'); document.getElementById('lbx').focus(); }
+    const lb=document.getElementById('lb'), lbs=document.getElementById('lbs'), lbc=document.getElementById('lbc');
+    lbs.innerHTML=imgs.map((src,i)=>'<figure><img src="'+e(src)+'" alt="'+e(l.title)+' fotoğraf '+(i+1)+'" loading="lazy"></figure>').join('');
+    lbs.addEventListener('scroll',()=>{ const i=Math.round(lbs.scrollLeft/lbs.clientWidth); cur=Math.max(0,Math.min(imgs.length-1,i)); lbc.textContent=(cur+1)+' / '+imgs.length; },{passive:true});
+    function lbShow(i,smooth){ cur=(i+imgs.length)%imgs.length; const was=lb.classList.contains('open'); lb.classList.add('open');
+      lbs.scrollTo({left:lbs.clientWidth*cur,behavior:(was&&smooth!==false)?'smooth':'instant'}); lbc.textContent=(cur+1)+' / '+imgs.length; if(!was) document.getElementById('lbx').focus(); }
     function lbClose(){ lb.classList.remove('open'); go(cur); }
     slides.addEventListener('click',ev=>{ const im=ev.target.closest('img'); if(im) lbShow(Number(im.getAttribute('data-i'))); });
     document.getElementById('gbig').addEventListener('click',()=>lbShow(cur));
     document.getElementById('lbx').addEventListener('click',lbClose);
     document.getElementById('lbp').addEventListener('click',()=>lbShow(cur-1));
     document.getElementById('lbn').addEventListener('click',()=>lbShow(cur+1));
-    lb.addEventListener('click',ev=>{ if(ev.target===lb) lbClose(); });
+    lb.addEventListener('click',ev=>{ if(ev.target===lb||ev.target.tagName==='FIGURE') lbClose(); });
     document.addEventListener('keydown',ev=>{ if(!lb.classList.contains('open'))return; if(ev.key==='Escape')lbClose(); if(ev.key==='ArrowRight')lbShow(cur+1); if(ev.key==='ArrowLeft')lbShow(cur-1); });
     if(imgs.length<2){ document.getElementById('gcount').hidden=true; }
 
