@@ -94,7 +94,7 @@
         '<div class="lc-price"><b>' + tl(l.monthly) + '</b><span>/ ay · ' + l.months + ' ay</span></div>' +
         '<div class="lc-facts"><div><small>Peşinat</small><strong>' + tl(l.down) + '</strong></div><div><small>Vadeli toplam</small><strong>' + tl(c.total) + '</strong></div></div>' +
         '<div class="lc-fin">' + esc(l.delivery) + ' · Vade farkı ' + pct(c.pct) + '</div>' +
-        '<a class="btn btn-line btn-block" href="ilan.html?id=' + l.id + '#basvuru">Detaylı bilgi talep et</a>' +
+        '<a class="btn btn-line btn-block" href="ilan.html?id=' + l.id + '">Detaylı incele</a>' +
       '</div></article>';
   }
 
