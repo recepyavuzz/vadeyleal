@@ -71,3 +71,6 @@ window.VY_LISTINGS = [
     features: ['Uzun vade', 'Düşük peşinat', 'Site içinde'],
     desc: 'Nestup360 aracılığıyla, müteahhidin vadeli satışa sunduğu projede 2+1 daire. Ödeme planı satıcı tarafından belirlenmiştir.' }
 ];
+
+/* bireysel ilan ücreti: tek seferlik, otomatik yenilenmez (örnek tutar) */
+window.VY_FEE = { sure: '1 ay', gun: 30, tutar: 299 };

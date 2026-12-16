@@ -174,8 +174,18 @@
           }).join('') + '</nav>' +
           '<span class="hd-spacer" aria-hidden="true"></span>' +
           '<div class="hd-act">' +
-            (u ? '<a class="hd-user" href="hesabim.html"><span class="av">' + esc(u.name.charAt(0).toUpperCase()) + '</span>' + esc(u.name.split(' ')[0]) + '</a>'
-               : '<a class="btn btn-ghost" href="giris.html">Giriş yap</a>') +
+            '<div class="acct">' +
+              '<button type="button" class="acct-btn" aria-expanded="false" aria-controls="acct-menu">' +
+                (u ? '<span class="av">' + esc(u.name.charAt(0).toUpperCase()) + '</span><span class="acct-t"><b>' + esc(u.name.split(' ')[0]) + '</b><small>' + (u.tip === 'kurumsal' ? 'Kurumsal hesap' : 'Hesabım') + '</small></span>'
+                   : '<span class="acct-t"><small>Giriş yap</small><b>veya <em>Üye ol</em></b></span>' + ico(I.user, 22)) +
+              '</button>' +
+              '<div class="acct-menu" id="acct-menu" hidden>' +
+                (u ? '<a href="hesabim.html#ilanlarim">İlanlarım</a><a href="hesabim.html#basvurular">Başvurularım</a>' + (u.tip === 'kurumsal' ? '<a href="hesabim.html#gelen">Gelen başvurular</a><a href="hesabim.html#paketler">Paketlerim</a>' : '') +
+                     '<a href="favoriler.html">Favorilerim</a><a href="aramalar.html">Kayıtlı aramalarım</a><hr><button type="button" class="js-logout">Çıkış yap</button>'
+                   : '<a class="btn btn-primary btn-block" href="giris.html">Üye Girişi</a><a class="acct-reg" href="uye-ol.html">vadeyleal’a Üye Ol</a><hr>' +
+                     '<a href="giris.html?next=aramalar.html">Kayıtlı aramalarım</a><a href="giris.html?next=favoriler.html">Favorilerim</a><a href="giris.html?next=hesabim.html%23basvurular">Başvurularım</a><a href="giris.html?next=hesabim.html%23ilanlarim">İlanlarım</a>') +
+              '</div>' +
+            '</div>' +
             '<a class="btn btn-primary" href="ilan-ver.html">' + ico(I.plus, 18, 2.2) + 'İlan Ver</a>' +
           '</div>' +
         '</div>';
@@ -185,11 +195,11 @@
         '<div class="drawer-top"><a href="index.html" class="logo sm" aria-label="Ana sayfa">' + logo(true) + '</a>' +
         '<button type="button" class="icon-btn" data-menu-close aria-label="Menüyü kapat">' + ico(I.close, 24, 2.2) + '</button></div>' +
         NAV.map(function (n) { return '<a class="dl" href="' + n[1] + '">' + n[0] + '</a>'; }).join('') +
-        '<a class="dl" href="kurumsal.html">Kurumsal üyelik ve paketler</a>' +
+        '<a class="dl" href="kurumsal.html">Kurumsal üyelik</a>' +
         '<div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">' +
           (u ? '<a class="btn btn-line btn-block" href="hesabim.html">Hesabım (' + esc(u.name.split(' ')[0]) + ')</a>'
-             : '<a class="btn btn-line btn-block" href="giris.html">Giriş yap</a>') +
-          '<a class="btn btn-primary btn-block" href="ilan-ver.html">' + ico(I.plus, 18, 2.2) + 'İlan Ver</a>' +
+             : '<a class="btn btn-line btn-block" href="giris.html">Üye Girişi</a><a class="btn btn-line btn-block" href="uye-ol.html">Üye Ol</a>') +
+'<a class="btn btn-primary btn-block" href="ilan-ver.html">' + ico(I.plus, 18, 2.2) + 'İlan Ver</a>' +
         '</div>';
       var ov = document.createElement('div'); ov.className = 'overlay'; ov.setAttribute('data-menu-close', '');
       hd.after(drawer); drawer.after(ov);
@@ -204,6 +214,12 @@
         t('aramalar', 'aramalar.html', 'Aramalarım', I.bookmark) + t('hesap', u ? 'hesabim.html' : 'giris.html', 'Hesabım', I.user);
       document.body.appendChild(tb);
 
+      var ab = hd.querySelector('.acct-btn'), am = hd.querySelector('.acct-menu');
+      function acct(open) { am.hidden = !open; ab.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+      ab.addEventListener('click', function (e) { e.stopPropagation(); acct(am.hidden); });
+      document.addEventListener('click', function (e) { if (!am.hidden && !e.target.closest('.acct')) acct(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !am.hidden) { acct(false); ab.focus(); } });
+      document.addEventListener('click', function (e) { if (e.target.closest('.js-logout')) { store.set('user', null); location.href = 'index.html'; } });
       var burger = hd.querySelector('.burger');
       burger.addEventListener('click', function () { document.body.classList.add('menu-open'); burger.setAttribute('aria-expanded', 'true'); drawer.querySelector('a').focus(); });
       document.addEventListener('click', function (e) {
