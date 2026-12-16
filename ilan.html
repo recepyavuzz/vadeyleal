@@ -156,8 +156,13 @@ img.slogo{width:auto;max-width:120px;padding:5px}
   .mtop.show{transform:none}
   .mtop b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mtop .ov{box-shadow:none;background:var(--zemin)}
-  .mact{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--cizgi);box-shadow:0 -4px 16px rgba(10,31,68,.06);padding:10px 12px max(10px,env(safe-area-inset-bottom))}
-  .mact .btn{min-height:46px;padding:0 10px}
+  .mact{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--cizgi);box-shadow:0 -4px 16px rgba(10,31,68,.06);padding:10px 12px max(10px,env(safe-area-inset-bottom))}
+  .mact .btn{min-height:46px;padding:0 12px;white-space:nowrap}
+  .mact .btn-primary{font-size:14.5px;white-space:normal;line-height:1.15;min-width:0}
+}
+@media (max-width:380px){
+  .mact .btn{padding:0 10px}
+  .mact .btn-line svg{display:none}
 }
 </style>
 </head>
@@ -247,7 +252,7 @@ img.slogo{width:auto;max-width:120px;padding:5px}
         imgs.map((s,i)=>'<figure><img src="'+e(s)+'" alt="'+e(l.title)+' fotoğraf '+(i+1)+'" data-i="'+i+'"'+(i?' loading="lazy"':'')+'></figure>').join('')+'</div>'+
         '<span class="badge">'+e(VY.sellerName(l.seller))+'</span>'+
         (imgs.length>1?'<button type="button" class="gnav prev" data-g="-1" aria-label="Önceki fotoğraf">'+svg('M15 5l-7 7 7 7',22)+'</button><button type="button" class="gnav next" data-g="1" aria-label="Sonraki fotoğraf">'+svg('M9 5l7 7-7 7',22)+'</button>':'')+
-        '<span class="gcount" id="gcount">1/'+imgs.length+'</span><button type="button" class="gbig" id="gbig">Büyük fotoğraf</button>'+OVER+'<a class="gnext" href="ilan.html?id='+nextId+'">Sonraki ilan '+svg('M5 12h14M13 6l6 6-6 6',15)+'</a></div>'+
+        '<span class="gcount" id="gcount">1/'+imgs.length+'</span><button type="button" class="gbig" id="gbig">Büyük fotoğraf</button>'+OVER+'</div>'+
         (imgs.length>1?'<div class="thumbs" id="thumbs">'+imgs.map((s,i)=>'<button type="button" data-t="'+i+'" aria-label="Fotoğraf '+(i+1)+'"'+(i?'':' aria-current="true"')+'><img src="'+e(s)+'" alt="" loading="lazy"></button>').join('')+'</div>':'')+
       '</div>'+
       '<div class="tcard"><div class="trow"><div><h1>'+e(l.title)+'</h1><a class="tseller" href="#satici">'+e(l.sellerName)+'</a></div><div class="tprice"><b>'+tl(l.monthly)+' / ay</b><small>Peşin fiyat '+tl(l.cash)+'</small></div></div>'+
@@ -257,7 +262,7 @@ img.slogo{width:auto;max-width:120px;padding:5px}
       '</div>'+
       '<div class="paybar"><span class="lg" aria-hidden="true"><span>vadeyle</span><span>al</span></span>'+
         '<div class="paymid"><small>PEŞİNAT '+tl(l.down)+'</small><b>'+tl(l.monthly)+' × '+l.months+' AY <em>TAKSİTLE</em></b></div>'+
-        '<button type="button" class="btn btn-primary" data-ask>Başvur</button></div>'+
+        '<button type="button" class="btn btn-primary" data-ask>Detaylı bilgi talep et</button></div>'+
       '<nav class="jump" aria-label="İlan bölümleri"><a href="#bilgi">İlan bilgileri</a><a href="#odeme">Ödeme planı</a><a href="#aciklama">Açıklama</a><a href="#konum">Konum</a><a href="#ozellik">Özellikler</a><a href="#satici">İlan sahibi</a></nav>'+
       '<section class="sec" id="bilgi"><h2>İlan bilgileri</h2><div class="kv">'+
         [['İlan no',l.id],['İlan tarihi',dt],['Mülk tipi',VY_TYPES[l.type]],['Satıcı tipi',VY.sellerName(l.seller)],['Alan',l.m2.toLocaleString('tr-TR')+' m²'],['Oda sayısı',l.rooms],['Bulunduğu kat',l.floor],['Bina yaşı',l.age],['Isınma',l.heating],['Teslim',l.delivery],['Vade',l.months+' ay'],['Doğrulama',l.verified?'Onaylı satıcı':'Doğrulama sürüyor']]
@@ -300,7 +305,7 @@ img.slogo{width:auto;max-width:120px;padding:5px}
 
     const sim=VY.all().filter(x=>x.id!==l.id&&(x.type===l.type||x.city===l.city)).slice(0,3);
     if(sim.length) m.insertAdjacentHTML('beforeend','<section style="margin-top:36px"><div class="sec-head"><h2>Benzer ilanlar</h2></div><div class="listing-grid">'+sim.map(VY.card).join('')+'</div></section>');
-    m.insertAdjacentHTML('beforeend','<div class="mact"><button type="button" class="btn btn-line js-call">'+svg('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',18)+'Ara</button><button type="button" class="btn btn-line" data-ask="msg">'+svg('M4 5h16v11H8l-4 4z',18)+'Mesaj</button><button type="button" class="btn btn-primary" data-ask>Başvur</button></div>');
+    m.insertAdjacentHTML('beforeend','<div class="mact"><button type="button" class="btn btn-line js-call">'+svg('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',18)+'Ara</button><button type="button" class="btn btn-line" data-ask="msg">'+svg('M4 5h16v11H8l-4 4z',18)+'Mesaj</button><button type="button" class="btn btn-primary" data-ask>Detaylı bilgi talep et</button></div>');
     document.body.insertAdjacentHTML('afterbegin','<div class="mtop" id="mtop" aria-hidden="true"><button type="button" class="ov js-back" aria-label="Geri" tabindex="-1">'+svg(BACK,20)+'</button><b>'+e(l.title)+'</b><button type="button" class="ov" data-fav="'+l.id+'" aria-pressed="'+fav+'" aria-label="'+(fav?'Favorilerden çıkar':'Favorilere ekle')+'" tabindex="-1">'+ico(I.heart,20)+'</button><button type="button" class="ov js-share" aria-label="Paylaş" tabindex="-1">'+svg(SHARE,19)+'</button></div>');
 
     // galeri
