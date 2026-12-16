@@ -1,0 +1,228 @@
+/* vadeyleal.com – ortak betikler (prototip) */
+(function () {
+  'use strict';
+
+  /* ---------- kayıt (tarayıcıda, sadece bu cihazda) ---------- */
+  var mem = {};
+  var store = {
+    get: function (k, d) {
+      try { var v = localStorage.getItem('vy_' + k); return v ? JSON.parse(v) : (k in mem ? mem[k] : d); }
+      catch (e) { return k in mem ? mem[k] : d; }
+    },
+    set: function (k, v) {
+      mem[k] = v;
+      try { localStorage.setItem('vy_' + k, JSON.stringify(v)); } catch (e) {}
+    }
+  };
+
+  /* ---------- yardımcılar ---------- */
+  function tl(n) { return '₺' + Math.round(n).toLocaleString('tr-TR'); }
+  function num(s) { var d = String(s == null ? '' : s).replace(/[^\d]/g, ''); return d ? parseInt(d, 10) : 0; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function qs(name) { return new URLSearchParams(location.search).get(name); }
+  function calc(l) {
+    var total = l.down + l.months * l.monthly;
+    var diff = total - l.cash;
+    return { total: total, diff: diff, pct: l.cash ? diff / l.cash * 100 : 0, rest: l.cash - l.down };
+  }
+  function pct(p) { return '%' + (Math.round(p * 10) / 10).toLocaleString('tr-TR'); }
+  function allListings() { return window.VY_LISTINGS || []; }
+  function byId(id) { id = Number(id); return allListings().filter(function (l) { return l.id === id; })[0]; }
+  function sellerName(k) { return (window.VY_SELLERS[k] || {}).name || k; }
+
+  /* ---------- ikonlar ---------- */
+  var I = {
+    search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5',
+    heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+    plus: 'M12 5v14M5 12h14',
+    bookmark: 'M6 3h12v18l-6-4-6 4z',
+    user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6',
+    menu: 'M4 7h16M4 12h16M4 17h16',
+    close: 'M6 6l12 12M18 6L6 18',
+    check: 'M5 12l5 5 9-10',
+    house: 'M8 30L32 10l24 20M14 26v28h36V26M27 38h10v16H27z'
+  };
+  function ico(p, size, sw) {
+    return '<svg width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + p + '"></path></svg>';
+  }
+  function logo(sm) {
+    return '<span class="logo-word"><span>vadeyle</span><span>al</span></span>' + (sm ? '' : '<span class="logo-com">.com</span>');
+  }
+
+  /* ---------- kullanıcı ---------- */
+  function user() { return store.get('user', null); }
+  function requireLogin(next) {
+    if (user()) return true;
+    location.href = 'giris.html?next=' + encodeURIComponent(next || (location.pathname.split('/').pop() + location.search));
+    return false;
+  }
+
+  /* ---------- favoriler ---------- */
+  function favs() { return store.get('favs', []); }
+  function isFav(id) { return favs().indexOf(Number(id)) > -1; }
+  function toggleFav(id) {
+    id = Number(id); var f = favs(); var i = f.indexOf(id);
+    if (i > -1) { f.splice(i, 1); toast('Favorilerden çıkarıldı'); } else { f.push(id); toast('Favorilere eklendi'); }
+    store.set('favs', f); return i === -1;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fav]');
+    if (!b) return;
+    e.preventDefault();
+    var on = toggleFav(b.getAttribute('data-fav'));
+    document.querySelectorAll('[data-fav="' + b.getAttribute('data-fav') + '"]').forEach(function (x) {
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      x.setAttribute('aria-label', on ? 'Favorilerden çıkar' : 'Favorilere ekle');
+    });
+    document.dispatchEvent(new CustomEvent('vy:favs'));
+  });
+
+  /* ---------- ilan kartı ---------- */
+  function card(l) {
+    var c = calc(l), f = isFav(l.id);
+    var img = l.img && l.img[0]
+      ? '<img src="' + esc(l.img[0]) + '" alt="" loading="lazy">'
+      : '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#9DB8E3" stroke-width="2" aria-hidden="true"><path d="' + I.house + '"></path></svg>';
+    return '<article class="lc">' +
+      '<div class="lc-img">' + img +
+        '<span class="badge">' + esc(sellerName(l.seller)) + '</span>' +
+        (l.verified ? '<span class="verified">' + ico(I.check, 13, 3) + 'Onaylı satıcı</span>' : '') +
+        '<button type="button" class="fav" data-fav="' + l.id + '" aria-pressed="' + f + '" aria-label="' + (f ? 'Favorilerden çıkar' : 'Favorilere ekle') + '">' + ico(I.heart, 20) + '</button>' +
+      '</div>' +
+      '<div class="lc-body">' +
+        '<div><a class="lc-title" href="ilan.html?id=' + l.id + '">' + esc(l.title) + '</a><div class="lc-place">' + esc(l.city + ', ' + l.district) + '</div></div>' +
+        '<div class="lc-price"><b>' + tl(l.monthly) + '</b><span>/ ay · ' + l.months + ' ay</span></div>' +
+        '<div class="lc-facts"><div><small>Peşinat</small><strong>' + tl(l.down) + '</strong></div><div><small>Vadeli toplam</small><strong>' + tl(c.total) + '</strong></div></div>' +
+        '<div class="lc-fin">' + esc(l.delivery) + ' · Vade farkı ' + pct(c.pct) + '</div>' +
+        '<a class="btn btn-line btn-block" href="ilan.html?id=' + l.id + '#basvuru">Detaylı bilgi talep et</a>' +
+      '</div></article>';
+  }
+
+  /* ---------- toast ---------- */
+  var tEl, tTimer;
+  function toast(msg) {
+    if (!tEl) { tEl = document.createElement('div'); tEl.className = 'toast'; tEl.setAttribute('role', 'status'); document.body.appendChild(tEl); }
+    tEl.textContent = msg; tEl.classList.add('show');
+    clearTimeout(tTimer); tTimer = setTimeout(function () { tEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- modal ---------- */
+  function openModal(id) {
+    var m = document.getElementById(id); if (!m) return;
+    m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+    var f = m.querySelector('input,select,textarea,button'); if (f) setTimeout(function () { f.focus(); }, 50);
+  }
+  function closeModal(m) { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-close]');
+    if (c) { closeModal(c.closest('.modal')); return; }
+    if (e.target.classList && e.target.classList.contains('modal')) closeModal(e.target);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.modal.open').forEach(closeModal);
+    document.body.classList.remove('menu-open');
+  });
+
+  /* ---------- form doğrulama ---------- */
+  function validate(form) {
+    var ok = true, first = null;
+    form.querySelectorAll('[data-req]').forEach(function (el) {
+      var wrap = el.closest('.field') || el.closest('.check-wrap');
+      var v = el.type === 'checkbox' ? el.checked : el.value.trim();
+      var rule = el.getAttribute('data-req');
+      var bad = !v;
+      if (!bad && rule === 'email') bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if (!bad && rule === 'tel') bad = num(v).toString().length < 10;
+      if (!bad && rule === 'num') bad = num(v) <= 0;
+      if (wrap) wrap.classList.toggle('err', bad);
+      if (bad) { ok = false; if (!first) first = el; }
+    });
+    if (first) first.focus();
+    return ok;
+  }
+  // Para alanlarında yazarken binlik ayırıcı
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el.matches || !el.matches('[data-money]')) return;
+    var n = num(el.value);
+    el.value = n ? n.toLocaleString('tr-TR') : '';
+  });
+
+  /* ---------- üst menü, yan menü, alt çubuk, alt bilgi ---------- */
+  var NAV = [
+    ['Konut', 'ilanlar.html?tip=konut', 'konut'],
+    ['İşyeri', 'ilanlar.html?tip=isyeri', 'isyeri'],
+    ['Arsa', 'ilanlar.html?tip=arsa', 'arsa'],
+    ['Projeler', 'ilanlar.html?teslim=proje', 'proje'],
+    ['Bankalardan', 'ilanlar.html?satici=banka,katilim', 'banka'],
+    ['Devren satış', 'ilanlar.html?satici=devren', 'devren']
+  ];
+  function renderChrome() {
+    var page = document.body.getAttribute('data-page') || '';
+    var navKey = document.body.getAttribute('data-nav') || '';
+    var u = user();
+    var hd = document.getElementById('site-header');
+    if (hd) {
+      hd.className = 'site-header';
+      hd.innerHTML =
+        '<div class="hd">' +
+          '<button type="button" class="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="drawer">' + ico(I.menu, 26, 2.2) + '</button>' +
+          '<a href="index.html" class="logo" aria-label="vadeyleal.com ana sayfa">' + logo() + '</a>' +
+          '<nav class="hd-nav" aria-label="Ana menü">' + NAV.map(function (n) {
+            return '<a href="' + n[1] + '"' + (navKey === n[2] ? ' aria-current="page"' : '') + '>' + n[0] + '</a>';
+          }).join('') + '</nav>' +
+          '<span class="hd-spacer" aria-hidden="true"></span>' +
+          '<div class="hd-act">' +
+            (u ? '<a class="hd-user" href="hesabim.html"><span class="av">' + esc(u.name.charAt(0).toUpperCase()) + '</span>' + esc(u.name.split(' ')[0]) + '</a>'
+               : '<a class="btn btn-ghost" href="giris.html">Giriş yap</a>') +
+            '<a class="btn btn-primary" href="ilan-ver.html">' + ico(I.plus, 18, 2.2) + 'İlan Ver</a>' +
+          '</div>' +
+        '</div>';
+      var drawer = document.createElement('nav');
+      drawer.className = 'drawer'; drawer.id = 'drawer'; drawer.setAttribute('aria-label', 'Mobil menü');
+      drawer.innerHTML =
+        '<div class="drawer-top"><a href="index.html" class="logo sm" aria-label="Ana sayfa">' + logo(true) + '</a>' +
+        '<button type="button" class="icon-btn" data-menu-close aria-label="Menüyü kapat">' + ico(I.close, 24, 2.2) + '</button></div>' +
+        NAV.map(function (n) { return '<a class="dl" href="' + n[1] + '">' + n[0] + '</a>'; }).join('') +
+        '<a class="dl" href="kurumsal.html">Kurumsal üyelik ve paketler</a>' +
+        '<div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">' +
+          (u ? '<a class="btn btn-line btn-block" href="hesabim.html">Hesabım (' + esc(u.name.split(' ')[0]) + ')</a>'
+             : '<a class="btn btn-line btn-block" href="giris.html">Giriş yap</a>') +
+          '<a class="btn btn-primary btn-block" href="ilan-ver.html">' + ico(I.plus, 18, 2.2) + 'İlan Ver</a>' +
+        '</div>';
+      var ov = document.createElement('div'); ov.className = 'overlay'; ov.setAttribute('data-menu-close', '');
+      hd.after(drawer); drawer.after(ov);
+
+      var tb = document.createElement('nav');
+      tb.className = 'tabbar'; tb.setAttribute('aria-label', 'Hızlı menü');
+      function t(key, href, label, icon) {
+        return '<a class="tb" href="' + href + '"' + (page === key ? ' aria-current="page"' : '') + '>' + ico(icon, 24) + '<span>' + label + '</span></a>';
+      }
+      tb.innerHTML = t('ara', 'ilanlar.html', 'İlan Ara', I.search) + t('favoriler', 'favoriler.html', 'Favorilerim', I.heart) +
+        '<a class="tb" href="ilan-ver.html"' + (page === 'ilanver' ? ' aria-current="page"' : '') + '><span class="tb-plus">' + ico(I.plus, 28, 2.6) + '</span><span>İlan Ver</span></a>' +
+        t('aramalar', 'aramalar.html', 'Aramalarım', I.bookmark) + t('hesap', u ? 'hesabim.html' : 'giris.html', 'Hesabım', I.user);
+      document.body.appendChild(tb);
+
+      var burger = hd.querySelector('.burger');
+      burger.addEventListener('click', function () { document.body.classList.add('menu-open'); burger.setAttribute('aria-expanded', 'true'); drawer.querySelector('a').focus(); });
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-menu-close]')) { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); }
+      });
+    }
+    var ft = document.getElementById('site-footer');
+    if (ft) {
+      ft.className = 'site-footer';
+      ft.innerHTML =
+        '<div class="ft"><span style="display:flex;align-items:center;gap:14px"><a href="index.html" class="logo sm" aria-label="Ana sayfa">' + logo(true) + '</a><span>© 2026</span></span>' +
+        '<nav aria-label="Alt menü"><a href="sayfa.html?s=hakkimizda">Hakkımızda</a><a href="kurumsal.html">Satıcılar için</a><a href="sayfa.html?s=dogrulama">Doğrulama kuralları</a><a href="sayfa.html?s=kvkk">KVKK</a><a href="sayfa.html?s=iletisim">İletişim</a></nav></div>' +
+        '<div class="proto-note">Bu bir prototiptir: ilanlar ve satıcılar örnektir, girilen bilgiler sadece bu cihazda tutulur.</div>';
+    }
+  }
+
+  window.VY = { store: store, tl: tl, num: num, esc: esc, qs: qs, calc: calc, pct: pct, all: allListings, byId: byId,
+    sellerName: sellerName, card: card, ico: ico, I: I, user: user, requireLogin: requireLogin, favs: favs, isFav: isFav,
+    toast: toast, openModal: openModal, closeModal: closeModal, validate: validate };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderChrome); else renderChrome();
+})();
