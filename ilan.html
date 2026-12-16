@@ -81,6 +81,7 @@
 /* satıcı kartı */
 .scard{background:#fff;border:1px solid var(--cizgi);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .shead{display:flex;gap:12px;align-items:center}
+img.slogo{width:auto;max-width:120px;padding:5px}
 .slogo{width:52px;height:52px;border-radius:12px;background:var(--lacivert);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
 .sname{font-weight:700;display:flex;align-items:center;gap:6px}
 .sname svg{color:var(--mavi)}
@@ -245,7 +246,7 @@
       '</div></section>'+
     '</div>'+
     '<aside class="det-side" aria-label="Satıcı">'+
-      '<div class="scard"><div class="shead"><span class="slogo">'+e(l.sellerName.charAt(0))+'</span><div><div class="sname">'+e(l.sellerName)+(l.verified?'<span title="Onaylı satıcı">'+svg('M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3zM8.5 12l2.5 2.5 4.5-5',18)+'</span>':'')+'</div>'+
+      '<div class="scard"><div class="shead">'+(l.sellerLogo?'<img class="slogo" src="'+e(l.sellerLogo)+'" alt="" style="object-fit:contain;background:#fff;border:1px solid var(--cizgi)">':'<span class="slogo">'+e(l.sellerName.charAt(0))+'</span>')+'<div><div class="sname">'+e(l.sellerName)+(l.verified?'<span title="Onaylı satıcı">'+svg('M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3zM8.5 12l2.5 2.5 4.5-5',18)+'</span>':'')+'</div>'+
         '<div class="smeta">'+e(VY.sellerName(l.seller))+' · '+sellerSince+'’ten beri üye</div></div></div>'+
         (isCorp?'<a class="slink" href="ilanlar.html?firma='+encodeURIComponent(l.sellerName)+'">Satıcının diğer ilanları →</a>':'')+
         '<button type="button" class="btn btn-primary btn-block" id="phone">'+svg('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',18)+'Telefonu göster</button>'+
@@ -254,7 +255,7 @@
         '<button type="button" class="btn btn-block btn-wa" id="wa">'+svg('M4 20l1.3-4A8 8 0 1 1 8 18.7z',18)+'WhatsApp</button>'+
         '<button type="button" class="btn btn-line btn-block" data-ask style="border-color:var(--mavi);color:var(--mavi)">Detaylı bilgi talep et</button>'+
         '<div class="sinfo"><span><b>e-Devlet ilan doğrulaması:</b> '+(l.verified?'Yapıldı':'Bekleniyor')+'</span>'+
-          (isCorp?'<span><b>Kurumsal doğrulama:</b> Vergi no ve ticaret sicili kontrol edildi</span>':'<span><b>Satıcı:</b> Malik (tapu sahibi)</span>')+'</div>'+
+          (l.seller==='emlak'?'<span><b>Taşınmaz ticareti yetki belgesi:</b> Doğrulandı</span>':isCorp?'<span><b>Kurumsal doğrulama:</b> Vergi no ve ticaret sicili kontrol edildi</span>':'<span><b>Satıcı:</b> Mülk sahibi (bireysel)</span>')+'</div>'+
       '</div>'+
       '<details class="acc"><summary>Güvenlik hatırlatmaları <span class="chev">'+svg('M9 5l7 7-7 7',18)+'</span></summary><ul>'+
         '<li>Ödeme yapmadan önce tapu kaydını e-Devlet’ten kontrol et.</li><li>Projeden alımda yapı ruhsatını ve tamamlama teminatını gör.</li><li>Ödemeyi sadece satıcı adına kayıtlı hesaba, sözleşmeyle yap.</li><li>Kapora istemeleri hâlinde yazılı belge al.</li></ul></details>'+
