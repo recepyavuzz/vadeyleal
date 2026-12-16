@@ -170,6 +170,13 @@ img.slogo{width:auto;max-width:120px;padding:5px}
   .mact .btn{padding:0 10px}
   .mact .btn-line svg{display:none}
 }
+.share-box{max-width:440px}
+.shgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;margin-bottom:18px}
+.shbtn{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--metin);text-decoration:none;background:none;border:0;padding:4px 0;cursor:pointer;font-family:inherit}
+.shic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;transition:transform .15s}
+.shbtn:hover .shic,.shbtn:focus-visible .shic{transform:scale(1.07)}
+.shlink{display:flex;gap:8px}.shlink .btn{height:46px}.shlink .input{flex:1;min-width:0;font-size:13px;color:#5a6b85}
+@media (max-width:760px){.share-box{padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body data-page="ara" class="detail">
@@ -209,6 +216,13 @@ img.slogo{width:auto;max-width:120px;padding:5px}
 </div>
 </div>
 
+<div class="modal" id="m-share" role="dialog" aria-modal="true" aria-labelledby="ms-t" aria-hidden="true">
+<div class="modal-box share-box">
+<div class="modal-head"><h2 id="ms-t">İlanı paylaş</h2><button type="button" class="icon-btn" data-close aria-label="Kapat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="shgrid" id="shgrid"></div>
+<div class="shlink"><input class="input" id="shurl" readonly aria-label="İlan bağlantısı"><button type="button" class="btn btn-primary btn-sm" id="shcopy">Kopyala</button></div>
+</div>
+</div>
 <div class="modal" id="m-bildir" role="dialog" aria-modal="true" aria-labelledby="mr-t" aria-hidden="true">
 <div class="modal-box">
 <div class="modal-head"><h2 id="mr-t">Hatalı ilan bildir</h2><button type="button" class="icon-btn" data-close aria-label="Kapat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
@@ -354,10 +368,29 @@ img.slogo{width:auto;max-width:120px;padding:5px}
     // satıcı
     document.getElementById('phone').addEventListener('click',function(){ document.getElementById('phonebox').hidden=false; this.hidden=true; });
     document.getElementById('wa').addEventListener('click',()=>VY.toast('Gerçek sitede satıcının WhatsApp hattı açılır.'));
-    document.querySelectorAll('.js-share').forEach(b=>b.addEventListener('click',()=>{
-      const url=location.href;
-      if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>VY.toast('Bağlantı kopyalandı'),()=>VY.toast('Bağlantı: '+url));} else VY.toast('Bağlantı: '+url);
-    }));
+    // paylaş: alttan açılan menü
+    const shUrl=location.href, shText=l.title+' – '+tl(l.monthly)+' x '+l.months+' ay taksitle | vadeyleal.com';
+    const enc=encodeURIComponent, SH=[
+      ['WhatsApp','#25D366','https://wa.me/?text='+enc(shText+' '+shUrl),'<path fill="#fff" d="M12 3.2a8.7 8.7 0 0 0-7.5 13.2L3.3 20.8l4.5-1.2A8.7 8.7 0 1 0 12 3.2zm4.4 12.3c-.2.5-1.1 1-1.6 1-.4.1-.9.1-1.5-.1-3-1-4.9-4-5-4.2-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/>'],
+      ['Telegram','#229ED9','https://t.me/share/url?url='+enc(shUrl)+'&text='+enc(shText),'<path fill="#fff" d="M19.6 5.3 3.9 11.4c-1 .4-1 1 0 1.3l4 1.2 1.5 4.7c.2.5.4.6.8.6.3 0 .5-.1.7-.3l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.7-12.6c.3-1.1-.4-1.6-1.6-1.4zM9.7 13.6l7.6-4.8c.4-.2.7-.1.4.2l-6.2 5.6-.3 2.9-1.5-3.9z"/>'],
+      ['Facebook','#1877F2','https://www.facebook.com/sharer/sharer.php?u='+enc(shUrl),'<path fill="#fff" d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21z"/>'],
+      ['X','#000','https://twitter.com/intent/tweet?text='+enc(shText)+'&url='+enc(shUrl),'<path fill="#fff" d="M17.8 3.5h3l-6.6 7.6 7.8 10.4h-6.1l-4.8-6.3-5.5 6.3h-3l7.1-8.1L2.2 3.5h6.2l4.3 5.7zm-1 16.2h1.7L7.3 5.2H5.5z"/>'],
+      ['E-posta','#0A1F44','mailto:?subject='+enc(l.title)+'&body='+enc(shText+'\n'+shUrl),'<path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M4 6h16v12H4zM4 7l8 6 8-6"/>'],
+      ['SMS','#0A60D5','sms:?&body='+enc(shText+' '+shUrl),'<path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H8l-4 4z"/>']
+    ];
+    let shHtml=SH.map(x=>'<a class="shbtn" href="'+e(x[2])+'"'+(x[2].startsWith('http')?' target="_blank" rel="noopener"':'')+'><span class="shic" style="background:'+x[1]+'"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">'+x[3]+'</svg></span>'+x[0]+'</a>').join('');
+    if(navigator.share) shHtml+='<button type="button" class="shbtn" id="shmore"><span class="shic" style="background:#E7ECF4"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><g fill="#0A1F44"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></svg></span>Diğer</button>';
+    document.getElementById('shgrid').innerHTML=shHtml;
+    document.getElementById('shurl').value=shUrl;
+    document.getElementById('shgrid').addEventListener('click',ev=>{ if(ev.target.closest('a.shbtn')) VY.closeModal(document.getElementById('m-share')); });
+    const shMore=document.getElementById('shmore');
+    if(shMore) shMore.addEventListener('click',()=>{ navigator.share({title:l.title,text:shText,url:shUrl}).catch(()=>{}); });
+    document.getElementById('shcopy').addEventListener('click',()=>{
+      const inp=document.getElementById('shurl');
+      const done=()=>{VY.toast('Bağlantı kopyalandı');VY.closeModal(document.getElementById('m-share'));};
+      if(navigator.clipboard) navigator.clipboard.writeText(shUrl).then(done,()=>{inp.select();try{document.execCommand('copy');done();}catch(_){}}); else {inp.select();try{document.execCommand('copy');done();}catch(_){}}
+    });
+    document.querySelectorAll('.js-share').forEach(b=>b.addEventListener('click',()=>VY.openModal('m-share')));
     document.querySelectorAll('.js-back').forEach(b=>b.addEventListener('click',()=>{
       if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1) history.back(); else location.href='ilanlar.html';
     }));
