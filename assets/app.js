@@ -199,8 +199,8 @@
       function t(key, href, label, icon) {
         return '<a class="tb" href="' + href + '"' + (page === key ? ' aria-current="page"' : '') + '>' + ico(icon, 24) + '<span>' + label + '</span></a>';
       }
-      tb.innerHTML = t('ara', 'ilanlar.html', 'İlan Ara', I.search) + t('favoriler', 'favoriler.html', 'Favorilerim', I.heart) +
-        '<a class="tb" href="ilan-ver.html"' + (page === 'ilanver' ? ' aria-current="page"' : '') + '><span class="tb-plus">' + ico(I.plus, 28, 2.6) + '</span><span>İlan Ver</span></a>' +
+      tb.innerHTML = (/[?&]firsat=1/.test(location.search) ? t('x', 'ilanlar.html', 'İlan Ara', I.search) : t('ara', 'ilanlar.html', 'İlan Ara', I.search)) + t('favoriler', 'favoriler.html', 'Favorilerim', I.heart) +
+        '<a class="tb tb-v" href="ilanlar.html?firsat=1&amp;sira=fark"' + (/[?&]firsat=1/.test(location.search) ? ' aria-current="page"' : '') + '><span class="tb-plus" aria-hidden="true"><svg viewBox="0 0 56 56" width="56" height="56"><path d="M7 9h13.5L28 31.5 35.5 9H49L35.5 47h-15z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span><span>Son fırsatlar</span></a>' +
         t('aramalar', 'aramalar.html', 'Aramalarım', I.bookmark) + t('hesap', u ? 'hesabim.html' : 'giris.html', 'Hesabım', I.user);
       document.body.appendChild(tb);
 
