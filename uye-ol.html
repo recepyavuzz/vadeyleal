@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Üye Ol – vadeyleal.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261216d">
+</head>
+<body data-page="hesap" class="auth-page">
+<header id="site-header"></header>
+<main class="page auth-shell">
+<div class="auth-box">
+<div class="utabs" role="tablist" aria-label="Üyelik tipi">
+<button type="button" role="tab" id="t-b" aria-controls="p-b" aria-selected="true">Bireysel Üyelik</button>
+<button type="button" role="tab" id="t-k" aria-controls="p-k" aria-selected="false">Kurumsal Üyelik</button>
+<span class="sp"></span><span class="have">Zaten üye misin? <a href="giris.html" class="js-login">Giriş yap</a></span>
+</div>
+
+<div id="otpwrap" hidden style="max-width:420px;margin:10px auto 0"><h1 style="font-size:22px;text-align:center;margin-bottom:14px">Telefonunu doğrula</h1><div id="otpbox"></div></div>
+
+<!-- BİREYSEL -->
+<div class="ugrid" id="p-b" role="tabpanel" aria-labelledby="t-b">
+<form id="fb" novalidate>
+<div class="grid-2">
+<label class="field">Ad<input class="input" name="ad" autocomplete="given-name" data-req><span class="err-msg">Adını yaz.</span></label>
+<label class="field">Soyad<input class="input" name="soyad" autocomplete="family-name" data-req><span class="err-msg">Soyadını yaz.</span></label>
+</div>
+<div class="field js-tel"><span id="bt">Cep telefonu</span>
+<div class="telrow"><span class="cc" aria-hidden="true"><i></i>+90</span><input class="input" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="5xx xxx xx xx" aria-labelledby="bt"></div>
+<span class="err-msg">Geçerli bir cep telefonu yaz.</span></div>
+<label class="field">E-posta <span class="hint">(isteğe bağlı)</span><input class="input" name="eposta" type="email" autocomplete="email"><span class="err-msg">Geçerli bir e-posta yaz.</span></label>
+<div class="check-wrap field" style="gap:4px"><label class="check sm"><input type="checkbox" name="kvkk" data-req><span>Kişisel verilerimin <a href="sayfa.html?s=kvkk" target="_blank">Aydınlatma Metni</a> kapsamında işlenmesini kabul ediyorum, <a href="sayfa.html?s=kvkk" target="_blank">Üyelik Sözleşmesi</a>’ni okudum.</span></label><span class="err-msg">Devam etmek için onay vermelisin.</span></div>
+<label class="check sm"><input type="checkbox" name="ileti"><span>Bütçeme uyan yeni ilanlar ve kampanyalar için bana ileti gönderilmesine izin veriyorum. <span class="hint">(isteğe bağlı)</span></span></label>
+<button type="submit" class="btn btn-primary btn-block">Üyeliği Tamamla</button>
+</form>
+<div class="why">
+<h2>vadeyleal.com’a neden<br>üye olmalıyım?</h2>
+<ul>
+<li><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><span><b>Aramalarını kaydet</b>, bütçene uyan yeni bir ilan çıktığında haberin olsun.</span></li>
+<li><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span>Beğendiğin ilanları <b>favorilerine ekle</b>, ödeme planlarını yan yana karşılaştır.</span></li>
+<li><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span>Satıcıdan <b>doğrudan detaylı bilgi iste</b>, aracı olmadan görüş.</span></li>
+<li><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M6 21V11l6-5 6 5v10M10 21v-5h4v5"/></svg></span><span>Kendi mülkünü vadeli mi satıyorsun? <b>Tek seferlik ücretle</b> ilanını ver.</span></li>
+</ul>
+</div>
+</div>
+
+<!-- KURUMSAL -->
+<div class="ugrid" id="p-k" role="tabpanel" aria-labelledby="t-k" hidden>
+<form id="fk" novalidate>
+<fieldset style="border:0;margin:0;padding:0" class="field js-kt"><legend class="sr">Kurum tipi</legend>
+<div class="ktypes">
+<label><input type="radio" name="kurum" value="katilim">Katılım bankası</label>
+<label><input type="radio" name="kurum" value="banka">Banka</label>
+<label><input type="radio" name="kurum" value="gyo">GYO</label>
+<label><input type="radio" name="kurum" value="insaat">İnşaat şirketi</label>
+<label><input type="radio" name="kurum" value="emlak">Emlak ofisi</label>
+</div><span class="err-msg">Kurum tipini seç.</span></fieldset>
+<div class="glbl">Giriş bilgileri</div>
+<div class="field js-tel"><span id="kt">Cep telefonu</span>
+<div class="telrow"><span class="cc" aria-hidden="true"><i></i>+90</span><input class="input" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="5xx xxx xx xx" aria-labelledby="kt"></div>
+<span class="err-msg">Geçerli bir cep telefonu yaz.</span></div>
+<label class="field">E-posta adresi<input class="input" name="eposta" type="email" autocomplete="email" data-req="email"><span class="err-msg">Geçerli bir e-posta yaz.</span></label>
+<div class="glbl">Şirket yetkilisi bilgileri</div>
+<div class="grid-2">
+<label class="field">Ad<input class="input" name="ad" autocomplete="given-name" data-req><span class="err-msg">Adı yaz.</span></label>
+<label class="field">Soyad<input class="input" name="soyad" autocomplete="family-name" data-req><span class="err-msg">Soyadı yaz.</span></label>
+</div>
+<div class="glbl">Şirket / ilan verme bilgileri</div>
+<label class="field">Şirket kısa adı <span class="hint">(ilanlarda görünür)</span><input class="input" name="firma" autocomplete="organization" placeholder="Örn. Nestup360" data-req><span class="err-msg">Şirket kısa adını yaz.</span></label>
+<label class="field">Şirket resmi unvanı<input class="input" name="unvan" placeholder="Örn. ... Gayrimenkul A.Ş." data-req><span class="err-msg">Resmi unvanı yaz.</span></label>
+<div class="grid-2">
+<label class="field">Vergi dairesi<input class="input" name="vd" data-req><span class="err-msg">Vergi dairesini yaz.</span></label>
+<label class="field">Vergi numarası<input class="input" name="vno" inputmode="numeric" maxlength="10" placeholder="10 hane"><span class="err-msg">10 haneli vergi numarasını yaz.</span></label>
+</div>
+<div class="grid-2">
+<label class="field">Sabit hat <span class="hint">(isteğe bağlı)</span><input class="input" name="sabit" type="tel" inputmode="tel" placeholder="0 (212) xxx xx xx"></label>
+<label class="field">Dahili <span class="hint">(isteğe bağlı)</span><input class="input" name="dahili" inputmode="numeric"></label>
+</div>
+<label class="field" id="yetki-f" hidden>Taşınmaz ticareti yetki belgesi no<input class="input" name="yetki"><span class="err-msg">Emlak ofisleri için yetki belgesi numarası gerekli.</span></label>
+<label class="field">İl<select class="select" name="il" id="kil" data-req></select><span class="err-msg">İl seç.</span></label>
+<label class="field">Adres<textarea class="textarea" name="adres" style="min-height:80px" placeholder="Mahalle, cadde/sokak, no, ilçe" data-req></textarea><span class="err-msg">Adresi yaz.</span></label>
+<div class="check-wrap field" style="gap:4px"><label class="check sm"><input type="checkbox" name="kvkk" data-req><span>Kişisel verilerin <a href="sayfa.html?s=kvkk" target="_blank">Aydınlatma Metni</a> kapsamında işlenmesini kabul ediyorum, <a href="sayfa.html?s=kvkk" target="_blank">Kurumsal Üyelik Sözleşmesi</a>’ni okudum.</span></label><span class="err-msg">Devam etmek için onay verin.</span></div>
+<label class="check sm"><input type="checkbox" name="ileti"><span>Kampanya ve duyurular için ileti gönderilmesine izin veriyorum. <span class="hint">(isteğe bağlı)</span></span></label>
+<button type="submit" class="btn btn-primary btn-block">Üyeliği Tamamla</button>
+<p class="note" style="margin:0;font-size:13px">Üyeliğiniz, belgeleriniz kontrol edildikten sonra “Onaylı satıcı” olarak açılır. Paket bilgileri onay sonrası kurumsal panelinizde görünür.</p>
+</form>
+<div class="why">
+<h2>Kurumsal üyeler neden<br>vadeyleal.com’da?</h2>
+<ul>
+<li><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg></span><span>Size sadece <b>bütçesi uyan alıcılar</b> ulaşır: aylık taksiti ve peşinatı belli başvurular.</span></li>
+<li><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9h14v12M9 9V5h6v4"/></svg></span><span><b>Kurumsal mağaza sayfası</b> ve proje sayfalarıyla tüm vadeli portföyünüz tek yerde.</span></li>
+<li><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Onaylı satıcı</b> rozetiyle alıcının güvenini baştan kazanın.</span></li>
+<li><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16" transform="rotate(45 12 12)"/></svg></span><span>Satıştan <b>komisyon alınmaz</b>.</span></li>
+</ul>
+<p class="foot">Sadece vadeli satış arayan alıcılar burada, çünkü bu site sadece vadeli satış için.</p>
+</div>
+</div>
+</div>
+
+<div class="help">
+<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0A60D5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Temiz ilan hattı<b>0 (850) ___ __ __</b></div>
+<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0A60D5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3z"/></svg>Müşteri hizmetleri<b>0 (850) ___ __ __</b></div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/data.js?v=20261216d"></script>
+<script src="assets/iller.js?v=20261216d"></script>
+<script src="assets/app.js?v=20261216d"></script>
+<script src="assets/auth.js?v=20261216d"></script>
+<script>
+(function(){
+  var tb=document.getElementById('t-b'), tk=document.getElementById('t-k'), pb=document.getElementById('p-b'), pk=document.getElementById('p-k');
+  var fb=document.getElementById('fb'), fk=document.getElementById('fk'), ow=document.getElementById('otpwrap');
+  if(VY.qs('next')) document.querySelector('.js-login').href='giris.html?next='+encodeURIComponent(VY.qs('next'));
+  function tab(k){ tb.setAttribute('aria-selected',!k); tk.setAttribute('aria-selected',k); pb.hidden=k; pk.hidden=!k; ow.hidden=true; }
+  tb.onclick=function(){tab(false);}; tk.onclick=function(){tab(true);};
+  if(VY.qs('tip')==='kurumsal') tab(true);
+  if(VY.qs('tel')){ fb.tel.value=VY.qs('tel'); fk.tel.value=VY.qs('tel'); }
+  VY_fillIller(document.getElementById('kil')); document.getElementById('kil').options[0].textContent='İl seç'; document.getElementById('kil').options[0].value='';
+  var yf=document.getElementById('yetki-f');
+  fk.querySelectorAll('[name=kurum]').forEach(function(r){ r.addEventListener('change',function(){ yf.hidden=fk.kurum.value!=='emlak'; fk.querySelector('.js-kt').classList.remove('err'); }); });
+  document.querySelectorAll('.js-tel input').forEach(function(i){ i.addEventListener('input',function(){ i.closest('.field').classList.remove('err'); }); });
+  function telOk(f){
+    var fld=f.querySelector('.js-tel'), em=fld.querySelector('.err-msg'), t=f.tel.value;
+    if(!VYA.validTel(t)){ em.textContent='Geçerli bir cep telefonu yaz (5 ile başlayan 10 hane).'; fld.classList.add('err'); return false; }
+    if(VYA.byTel(t)){ em.innerHTML='Bu numara zaten kayıtlı. <a href="giris.html">Giriş yap</a>'; fld.classList.add('err'); return false; }
+    return true;
+  }
+  function verify(u){
+    pb.hidden=true; pk.hidden=true; ow.hidden=false; window.scrollTo({top:0,behavior:'smooth'});
+    VYA.otp(document.getElementById('otpbox'),u.tel,function(){ VYA.save(u); VYA.login(u,'Üyeliğin tamamlandı. Hoş geldin, '+u.name.split(' ')[0]+'!'); },function(){ tab(u.tip==='kurumsal'); });
+  }
+  fb.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=VY.validate(fb), em=fb.eposta.value.trim(), ef=fb.eposta.closest('.field');
+    if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ ef.classList.add('err'); ok=false; } else ef.classList.remove('err');
+    ok=telOk(fb)&&ok; if(!ok){ var x=fb.querySelector('.err input'); if(x)x.focus(); return; }
+    verify({name:fb.ad.value.trim()+' '+fb.soyad.value.trim(),tel:VYA.digits(fb.tel.value),email:em,tip:'bireysel',ileti:fb.ileti.checked});
+  });
+  fk.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=VY.validate(fk), kt=fk.querySelector('.js-kt');
+    if(!fk.querySelector('[name=kurum]:checked')){ kt.classList.add('err'); ok=false; }
+    var vf=fk.vno.closest('.field'); if(!/^\d{10}$/.test(fk.vno.value.trim())){ vf.classList.add('err'); ok=false; } else vf.classList.remove('err');
+    if(fk.kurum.value==='emlak'&&!fk.yetki.value.trim()){ yf.classList.add('err'); ok=false; } else yf.classList.remove('err');
+    ok=telOk(fk)&&ok; if(!ok){ var x=fk.querySelector('.err input, .err select, .err textarea'); if(x)x.focus(); return; }
+    verify({name:fk.ad.value.trim()+' '+fk.soyad.value.trim(),tel:VYA.digits(fk.tel.value),email:fk.eposta.value.trim(),tip:'kurumsal',kurum:fk.kurum.value,
+      firma:fk.firma.value.trim(),unvan:fk.unvan.value.trim(),il:fk.il.value,onay:'bekliyor',paket:'Lansman',ileti:fk.ileti.checked});
+  });
+})();
+</script>
+</body>
+</html>

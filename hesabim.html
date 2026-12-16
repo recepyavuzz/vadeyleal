@@ -6,7 +6,7 @@
 <title>Hesabım – vadeyleal.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261216c">
+<link rel="stylesheet" href="assets/site.css?v=20261216d">
 <style>
 .prof{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .prof .av{width:56px;height:56px;border-radius:50%;background:var(--acik-mavi);color:var(--mavi);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
@@ -19,40 +19,72 @@
 .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0 24px}
 .quick a{background:#fff;border:1px solid var(--cizgi);border-radius:14px;padding:16px;color:var(--metin);font-weight:600;display:flex;flex-direction:column;gap:4px}
 .quick a span{font-size:26px;font-weight:800;color:var(--mavi)}
+.pend{display:flex;gap:12px;align-items:flex-start;background:#FFF6E0;color:#6B4E00;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14.5px;line-height:1.5}
+.pend.ok{background:var(--yesil-zemin);color:var(--yesil)}
+.cur{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;background:var(--acik-mavi);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.cur b{color:var(--lacivert)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.plan{border:1px solid var(--cizgi);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.plan.pop{border:2px solid var(--mavi)}
+.plan h3{font-size:18px;margin:0}
+.plan .price{font-size:26px;font-weight:800;color:var(--lacivert)}
+.plan .price small{font-size:14px;font-weight:500;color:var(--metin-3)}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:14.5px;color:var(--metin-2);flex:1}
+.plan li{display:flex;gap:8px}
+.plan li::before{content:"✓";color:var(--yesil);font-weight:700}
+.tabs{overflow-x:auto}
 </style>
 </head>
 <body data-page="hesap">
 <header id="site-header"></header>
 <main class="page" id="main"></main>
 <footer id="site-footer"></footer>
-<script src="assets/data.js?v=20261216c"></script>
-<script src="assets/app.js?v=20261216c"></script>
+<script src="assets/data.js?v=20261216d"></script>
+<script src="assets/app.js?v=20261216d"></script>
 <script>
 (function(){
   if(!VY.requireLogin('hesabim.html')) return;
   var u=VY.user(), e=VY.esc, m=document.getElementById('main');
   function d(s){ try{return new Date(s).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});}catch(x){return '';} }
+
+  var PLANS=[['Başlangıç','₺2.500','/ ay',['10 aktif ilan','Firma mağaza sayfası','Başvuru bildirimleri']],
+    ['Profesyonel','₺7.500','/ ay',['40 aktif ilan','Proje sayfaları','Ayda 3 öne çıkarma','Aylık başvuru raporu'],1],
+    ['Kurumsal','₺20.000','/ ay',['Sınırsız ilan','Ana sayfa vitrini','Detaylı raporlama','Öncelikli destek']],
+    ['Bankalar','Özel','yıllık sözleşme',['Sınırsız ilan','Toplu ilan aktarımı','Finansman yönlendirme']]];
+  function paketler(){
+    return '<div class="cur"><span>Mevcut paketiniz: <b>'+e(u.paket||'Lansman')+'</b>'+((u.paket||'Lansman')==='Lansman'?' · lansman döneminde ücretsiz':'')+'</span>'+(u.talep?'<span class="status">'+e(u.talep)+' paketi talep edildi</span>':'')+'</div>'+
+      '<div class="plans">'+PLANS.map(function(p){
+        return '<div class="plan'+(p[4]?' pop':'')+'"><h3>'+p[0]+'</h3><div class="price">'+p[1]+' <small>'+p[2]+'</small></div><ul>'+p[3].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+
+          '<button type="button" class="btn '+(p[4]?'btn-primary':'btn-line')+' btn-block" data-plan="'+p[0]+'">'+(u.talep===p[0]?'Talep edildi':(p[1]==='Özel'?'Görüşme iste':'Bu paketi seç'))+'</button></div>';
+      }).join('')+'</div><p class="note" style="margin:14px 0 0">Fiyatlara KDV dahil değildir. Fiyatlar taslaktır, değişebilir. Paket seçtiğinizde müşteri temsilciniz sizi arayıp sözleşmeyi tamamlar.</p>';
+  }
+  function saveU(){ VY.store.set('user',u); if(u.tel) VY.store.set('prof_'+u.tel,u); }
   function render(tab){
     var mine=VY.store.get('myListings',[]), apps=VY.store.get('applications',[]), favs=VY.favs(), srch=VY.store.get('searches',[]);
     m.innerHTML=
       '<div class="card pad prof"><div style="display:flex;gap:14px;align-items:center"><span class="av">'+e(u.name.charAt(0).toUpperCase())+'</span><div><h1 style="font-size:22px">'+e(u.name)+'</h1><div class="note">'+e(u.email)+(u.firma?' · '+e(u.firma):'')+' · '+(u.tip==='kurumsal'?'Kurumsal üye':'Bireysel üye')+'</div></div></div>'+
       '<button type="button" class="btn btn-line btn-sm" id="out">Çıkış yap</button></div>'+
+      (u.tip==='kurumsal'?(u.onay==='ok'?'<div class="pend ok"><b>Onaylı satıcı.</b> İlanlarınız onay rozetiyle yayınlanıyor.</div>':
+        '<div class="pend"><span><b>Belgeleriniz inceleniyor.</b> Vergi ve yetki bilgileriniz kontrol edildikten sonra hesabınız “Onaylı satıcı” olarak açılır. Bu sırada paketinizi seçebilir, ilanlarınızı hazırlayabilirsiniz.</span><button type="button" class="btn btn-line btn-sm" id="demo-onay" style="flex:none">Prototip: onayla</button></div>'):'')+
       '<div class="quick"><a href="#ilanlarim" data-t="ilanlarim"><span>'+mine.length+'</span>İlanlarım</a><a href="#basvurular" data-t="basvurular"><span>'+apps.length+'</span>Başvurularım</a>'+
       '<a href="favoriler.html"><span>'+favs.length+'</span>Favorilerim</a><a href="aramalar.html"><span>'+srch.length+'</span>Kayıtlı aramalar</a></div>'+
       '<div class="tabs" role="tablist"><button class="tab" role="tab" data-t="ilanlarim" aria-selected="'+(tab==='ilanlarim')+'">İlanlarım</button><button class="tab" role="tab" data-t="basvurular" aria-selected="'+(tab==='basvurular')+'">Başvurularım</button>'+
-      (u.tip==='kurumsal'?'<button class="tab" role="tab" data-t="gelen" aria-selected="'+(tab==='gelen')+'">Gelen başvurular</button>':'')+'</div>'+
+      (u.tip==='kurumsal'?'<button class="tab" role="tab" data-t="gelen" aria-selected="'+(tab==='gelen')+'">Gelen başvurular</button><button class="tab" role="tab" data-t="paketler" aria-selected="'+(tab==='paketler')+'">Paketler</button>':'')+'</div>'+
       '<div class="card pad" id="panel"></div>';
     var p=document.getElementById('panel');
     if(tab==='ilanlarim'){
       p.innerHTML=mine.length?mine.map(function(l,i){
         return '<div class="row"><div style="display:flex;gap:12px;align-items:center">'+(l.img&&l.img[0]?'<img class="thumb" src="'+l.img[0]+'" alt="">':'<span class="thumb"></span>')+
-          '<div><div class="t">'+e(l.title)+'</div><div class="note">'+e(l.city+', '+l.district)+' · '+VY.tl(l.monthly)+' / ay · '+l.months+' ay</div></div></div>'+
+          '<div><div class="t">'+e(l.title)+'</div><div class="note">'+e(l.city+', '+l.district)+' · '+VY.tl(l.monthly)+' / ay · '+l.months+' ay</div>'+(l.fee?'<div class="note">Yayın süresi '+e(l.fee.sure)+' · '+VY.tl(l.fee.tutar)+' tek seferlik ödendi</div>':'')+'</div></div>'+
           '<div style="display:flex;gap:8px;align-items:center"><span class="status">'+e(l.status)+'</span><button type="button" class="btn btn-line btn-sm" data-del="'+i+'">Sil</button></div></div>';
       }).join(''):'<div class="empty"><h2>Henüz ilanın yok</h2><p>Vadeli satış yapıyorsan ilk ilanını birkaç dakikada verebilirsin.</p><a class="btn btn-primary" href="ilan-ver.html">İlan Ver</a></div>';
     } else if(tab==='basvurular'){
       p.innerHTML=apps.length?apps.map(function(a){
         return '<div class="row"><div><a class="t" href="ilan.html?id='+a.id+'">'+e(a.title)+'</a><div class="note">'+e(a.place)+' · '+e(a.seller)+' · '+d(a.date)+'</div></div><span class="status g">'+e(a.status)+'</span></div>';
       }).join(''):'<div class="empty"><h2>Henüz başvurun yok</h2><p>Beğendiğin ilanda “Detaylı bilgi talep et” düğmesine bastığında burada görünür.</p><a class="btn btn-primary" href="ilanlar.html">İlanlara göz at</a></div>';
+    } else if(tab==='paketler'&&u.tip==='kurumsal'){
+      p.innerHTML=paketler();
+      p.querySelectorAll('[data-plan]').forEach(function(b){ b.addEventListener('click',function(){ u.talep=b.getAttribute('data-plan'); saveU(); VY.toast('Talebiniz alındı. Müşteri temsilciniz sizi arayacak.'); render('paketler'); }); });
     } else {
       p.innerHTML='<div class="empty"><h2>Gelen başvurular burada listelenecek</h2><p>İlanların yayına girdikten sonra alıcıların adı, telefonu, bütçesi ve peşinatı bu ekrana düşer.</p></div>';
     }
@@ -60,10 +92,12 @@
     m.querySelectorAll('[data-del]').forEach(function(b){ b.addEventListener('click',function(){
       if(!confirmDel(b)) return; var l=VY.store.get('myListings',[]); l.splice(+b.getAttribute('data-del'),1); VY.store.set('myListings',l); VY.toast('İlan silindi'); render('ilanlarim');
     }); });
+    var dn=document.getElementById('demo-onay'); if(dn) dn.addEventListener('click',function(){ u.onay='ok'; saveU(); VY.toast('Hesabınız onaylandı (prototip)'); render(tab); });
     document.getElementById('out').addEventListener('click',function(){ VY.store.set('user',null); location.href='index.html'; });
   }
   function confirmDel(b){ if(b.dataset.sure) return true; b.dataset.sure='1'; b.textContent='Emin misin? Sil'; b.classList.add('btn-dark'); return false; }
-  var h=location.hash.replace('#',''); render(['ilanlarim','basvurular','gelen'].indexOf(h)>-1?h:'ilanlarim');
+  addEventListener('hashchange',function(){ var x=location.hash.replace('#',''); if(['ilanlarim','basvurular','gelen','paketler'].indexOf(x)>-1) render(x); });
+  var h=location.hash.replace('#',''); render(['ilanlarim','basvurular','gelen','paketler'].indexOf(h)>-1?h:'ilanlarim');
 })();
 </script>
 </body>

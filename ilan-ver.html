@@ -6,7 +6,7 @@
 <title>İlan Ver – vadeyleal.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261216c">
+<link rel="stylesheet" href="assets/site.css?v=20261216d">
 <style>
 .wiz{max-width:760px;margin:0 auto}
 .prog{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 22px;padding:0;list-style:none}
@@ -32,6 +32,15 @@
 .drop{border:2px dashed var(--cizgi-koyu);border-radius:14px;padding:24px;text-align:center;color:var(--metin-2);background:#fff}
 .nav-btns{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
 .stack{display:flex;flex-direction:column;gap:14px}
+.prog.six{grid-template-columns:repeat(6,1fr)}
+.fee{border:2px solid var(--mavi);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;background:#fff}
+.fee-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.fee-top b{font-size:18px;color:var(--lacivert)}
+.fee-top .amt{font-size:30px;font-weight:800;color:var(--lacivert)}
+.fee ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--metin-2)}
+.fee li{display:flex;gap:8px}.fee li::before{content:"✓";color:var(--yesil);font-weight:700}
+.tag1{display:inline-block;font-size:12.5px;font-weight:700;color:var(--mavi);background:var(--acik-mavi);border-radius:999px;padding:4px 10px}
+@media (max-width:760px){.prog li{font-size:11px}}
 </style>
 </head>
 <body data-page="ilanver">
@@ -40,6 +49,7 @@
 <div class="wiz">
 <div class="sec-head"><div><h1>İlan Ver</h1><p>Sadece vadeli satışlar yayınlanır. Yaklaşık 5 dakika sürer.</p></div></div>
 <ol class="prog" id="prog"><li>Satıcı</li><li>Mülk</li><li>Ödeme planı</li><li>Fotoğraf ve belge</li><li>Önizleme</li></ol>
+<div class="card pad" id="limit" hidden></div>
 <form id="wf" class="card pad" novalidate>
 
 <section class="step" data-step="0">
@@ -88,8 +98,18 @@
 </section>
 
 <section class="step" data-step="4" hidden>
-<h2>Önizleme</h2><p class="note">İlanın alıcılara böyle görünecek. Doğrulama sonrası yayına alınır.</p>
+<h2>Önizleme</h2><p class="note" id="pv-note">İlanın alıcılara böyle görünecek. Doğrulama sonrası yayına alınır.</p>
 <div style="max-width:340px" id="preview"></div>
+</section>
+
+<section class="step stack" data-step="5" hidden id="paystep">
+<div><h2>Yayın ve ödeme</h2><p class="note" style="margin:0">Bireysel ilanlar için tek seferlik yayın ücreti alınır.</p></div>
+<div class="fee">
+<div class="fee-top"><div><span class="tag1">Tek seferlik</span><br><b id="fee-sure"></b></div><div class="amt" id="fee-amt"></div></div>
+<ul><li id="fee-gun"></li><li>Otomatik yenilenmez, kartından tekrar çekim yapılmaz.</li><li>Süre bitince ilan kendiliğinden yayından kalkar. İstersen yeniden yayına alabilirsin.</li></ul>
+</div>
+<div class="check-wrap field" style="gap:4px"><label class="check"><input type="checkbox" name="sozlesme" data-req><span><a href="sayfa.html?s=kvkk" target="_blank">Ön bilgilendirme formu</a> ve <a href="sayfa.html?s=kvkk" target="_blank">mesafeli hizmet sözleşmesi</a>ni okudum, kabul ediyorum.</span></label><span class="err-msg">Ödemeye geçmek için onay gerekli.</span></div>
+<p class="note" style="margin:0;font-size:13px">Prototip: ödeme alınmaz. Gerçek sitede güvenli ödeme sayfası açılır, kart bilgilerin vadeyleal.com’da saklanmaz.</p>
 </section>
 
 <div class="nav-btns"><button type="button" class="btn btn-line" id="back" hidden>Geri</button><span></span><button type="submit" class="btn btn-primary" id="next">Devam</button></div>
@@ -97,24 +117,43 @@
 
 <div class="card pad success" id="done" hidden>
 <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
-<h2>İlanın incelemeye alındı</h2><p>e-Devlet doğrulaması tamamlanınca yayına girecek. Durumunu Hesabım sayfasından takip edebilirsin.</p>
-<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="hesabim.html#ilanlarim">İlanlarıma git</a><a class="btn btn-line" href="ilan-ver.html">Yeni ilan ver</a></div>
+<h2 id="done-h">İlanın incelemeye alındı</h2><p>e-Devlet doğrulaması tamamlanınca yayına girecek. Durumunu Hesabım sayfasından takip edebilirsin.</p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="hesabim.html#ilanlarim">İlanlarıma git</a><a class="btn btn-line" href="ilan-ver.html" id="again">Yeni ilan ver</a></div>
 </div>
 </div>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/data.js?v=20261216c"></script>
-<script src="assets/iller.js?v=20261216c"></script>
-<script src="assets/app.js?v=20261216c"></script>
+<script src="assets/data.js?v=20261216d"></script>
+<script src="assets/iller.js?v=20261216d"></script>
+<script src="assets/app.js?v=20261216d"></script>
 <script>
 (function(){
   if(!VY.requireLogin('ilan-ver.html')) return;
-  var u=VY.user(), wf=document.getElementById('wf'), step=0, photos=[];
+  var u=VY.user(), wf=document.getElementById('wf'), step=0, photos=[], bir=u.tip!=='kurumsal', LAST=bir?5:4, F=window.VY_FEE;
+  var mine0=VY.store.get('myListings',[]);
+  if(bir&&mine0.length){
+    var lim=document.getElementById('limit'); lim.hidden=false; wf.hidden=true; document.getElementById('prog').hidden=true;
+    lim.innerHTML='<h2 style="font-size:22px;margin-bottom:6px">Zaten yayında bir ilanın var</h2><p class="note" style="margin:0 0 16px;font-size:15px">Bireysel üyeler aynı anda 1 ilan verebilir. Yeni ilan için önce mevcut ilanını kaldırman gerekir.</p>'+
+      '<div class="row" style="padding:12px 0;border-top:1px solid #EEF2F8;border-bottom:1px solid #EEF2F8;margin-bottom:16px"><b>'+VY.esc(mine0[0].title)+'</b> <span class="note">· '+VY.esc(mine0[0].status)+'</span></div>'+
+      '<a class="btn btn-primary" href="hesabim.html#ilanlarim">İlanıma git</a>';
+    return;
+  }
   var sopts=document.getElementById('sopts');
-  sopts.innerHTML=Object.keys(VY_SELLERS).map(function(k,i){
-    var def=(u.tip==='kurumsal'?k==='insaat':k==='devren');
+  var keys=Object.keys(VY_SELLERS).filter(function(k){return bir?k==='devren':k!=='devren';});
+  sopts.innerHTML=keys.map(function(k){
+    var def=bir?true:(u.kurum?k===u.kurum:k==='insaat');
     return '<label class="opt"><input type="radio" name="seller" value="'+k+'"'+(def?' checked':'')+'>'+VY_SELLERS[k].name+'<small>'+VY_SELLERS[k].desc+'</small></label>';
   }).join('');
+  if(bir){
+    document.querySelector('#sopts').insertAdjacentHTML('afterend','<p class="note" style="margin:12px 0 0;font-size:14px">Bireysel üyeler kendi mülkleri için 1 ilan verebilir. Banka, GYO, inşaat şirketi ya da emlak ofisiysen <a href="uye-ol.html?tip=kurumsal">kurumsal üye ol</a>.</p>');
+    var pg=document.getElementById('prog'); pg.classList.add('six'); pg.insertAdjacentHTML('beforeend','<li>Ödeme</li>');
+    document.getElementById('fee-sure').textContent=F.sure+'lık yayın'; document.getElementById('fee-amt').textContent=VY.tl(F.tutar);
+    document.getElementById('fee-gun').textContent='İlanın '+F.gun+' gün boyunca yayında kalır.';
+    document.getElementById('pv-note').textContent='İlanın alıcılara böyle görünecek. Sonraki adımda yayın ücretini ödeyip gönderirsin.';
+  } else {
+    document.getElementById('paystep').remove();
+    document.getElementById('pv-note').textContent='İlanın alıcılara böyle görünecek. Bu ilan kurumsal paketinizin ilan hakkından düşer.';
+  }
   VY_fillIller(document.getElementById('city'));
   document.getElementById('city').options[0].textContent='İl seç';
   var steps=wf.querySelectorAll('.step'), prog=document.querySelectorAll('#prog li');
@@ -122,7 +161,7 @@
     step=n; steps.forEach(function(s,i){s.hidden=i!==n;});
     prog.forEach(function(li,i){li.className=i<n?'done':(i===n?'on':'');});
     document.getElementById('back').hidden=n===0;
-    document.getElementById('next').textContent=n===4?'Yayına gönder':'Devam';
+    document.getElementById('next').textContent=n===LAST?(bir?VY.tl(F.tutar)+' öde ve yayına gönder':'Yayına gönder'):'Devam';
     if(n===4) preview();
     window.scrollTo({top:0,behavior:'smooth'});
   }
@@ -169,8 +208,10 @@
   }
   wf.addEventListener('submit',function(e){
     e.preventDefault();
-    if(step<4){ if(check(step)) show(step+1); return; }
-    var mine=VY.store.get('myListings',[]); mine.unshift(build());
+    if(step<LAST){ if(check(step)) show(step+1); return; }
+    if(!VY.validate(steps[step])) return;
+    var it=build(); if(bir){ it.fee={sure:F.sure,tutar:F.tutar}; document.getElementById('done-h').textContent='Ödemen alındı, ilanın incelemeye alındı'; document.getElementById('again').remove(); }
+    var mine=VY.store.get('myListings',[]); mine.unshift(it);
     try{ VY.store.set('myListings',mine); }catch(err){}
     wf.hidden=true; document.getElementById('prog').hidden=true; document.getElementById('done').hidden=false; window.scrollTo(0,0);
   });

@@ -3,88 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Giriş yap / Üye ol – vadeyleal.com</title>
+<title>Üye Girişi – vadeyleal.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261216c">
-<style>
-.auth{max-width:480px;margin:0 auto}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg label{display:flex;flex-direction:column;gap:4px;border:1px solid var(--cizgi-koyu);border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600;font-size:15px}
-.seg label small{font-weight:400;color:var(--metin-3);font-size:13px}
-.seg input{position:absolute;opacity:0}
-.seg label:has(input:checked){border-color:var(--mavi);background:var(--acik-mavi);color:var(--mavi)}
-.seg label:has(input:focus-visible){outline:2px solid var(--mavi);outline-offset:2px}
-</style>
+<link rel="stylesheet" href="assets/site.css?v=20261216d">
 </head>
-<body data-page="hesap">
+<body data-page="hesap" class="auth-page">
 <header id="site-header"></header>
-<main class="page">
-<div class="auth">
-<div class="card pad">
-<div class="tabs" role="tablist" aria-label="Giriş veya üyelik">
-<button type="button" class="tab" role="tab" id="t-giris" aria-controls="p-giris" aria-selected="true">Giriş yap</button>
-<button type="button" class="tab" role="tab" id="t-uye" aria-controls="p-uye" aria-selected="false">Üye ol</button>
-</div>
+<main class="page auth-shell">
+<div class="auth-box auth-narrow" id="box">
+<h1>Üye Girişi</h1>
+<p class="lead" id="lead">Cep telefonuna gelecek tek kullanımlık kodla giriş yap.</p>
 
-<form id="p-giris" role="tabpanel" aria-labelledby="t-giris" novalidate style="display:flex;flex-direction:column;gap:14px">
-<label class="field">E-posta<input class="input" name="eposta" type="email" autocomplete="email" data-req="email"><span class="err-msg">Geçerli bir e-posta yaz.</span></label>
-<label class="field">Şifre<input class="input" name="sifre" type="password" autocomplete="current-password" data-req><span class="err-msg">Şifreni yaz.</span></label>
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-<label class="check"><input type="checkbox" checked>Beni hatırla</label>
-<a href="#" id="forgot" style="font-size:14px">Şifremi unuttum</a>
-</div>
-<button type="submit" class="btn btn-primary btn-block">Giriş yap</button>
+<form id="ftel" novalidate>
+<div class="field" id="telf"><span class="sr" id="tl">Cep telefonu</span>
+<div class="telrow"><span class="cc" aria-hidden="true"><i></i>+90</span><input class="input" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="5xx xxx xx xx" aria-labelledby="tl"></div>
+<span class="err-msg" id="telerr">Geçerli bir cep telefonu yaz.</span></div>
+<button type="submit" class="btn btn-primary btn-block">Üye Girişi Yap</button>
+<button type="button" class="btn btn-line btn-block" id="tomail">E-posta ile giriş yap</button>
 </form>
 
-<form id="p-uye" role="tabpanel" aria-labelledby="t-uye" novalidate hidden style="display:flex;flex-direction:column;gap:14px">
-<fieldset style="border:0;margin:0;padding:0"><legend class="field" style="margin-bottom:6px">Üyelik tipi</legend>
-<div class="seg">
-<label><input type="radio" name="tip" value="bireysel" checked>Bireysel<small>Ev arıyorum ya da kendi mülkümü satıyorum</small></label>
-<label><input type="radio" name="tip" value="kurumsal">Kurumsal<small>Banka, GYO, inşaat şirketi, emlak işletmesi</small></label>
-</div></fieldset>
-<label class="field" id="firma-f" hidden>Firma adı<input class="input" name="firma" autocomplete="organization"><span class="err-msg">Firma adını yaz.</span></label>
-<label class="field">Ad soyad<input class="input" name="ad" autocomplete="name" data-req><span class="err-msg">Adını ve soyadını yaz.</span></label>
-<label class="field">E-posta<input class="input" name="eposta" type="email" autocomplete="email" data-req="email"><span class="err-msg">Geçerli bir e-posta yaz.</span></label>
-<label class="field">Cep telefonu<input class="input" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" data-req="tel"><span class="err-msg">Geçerli bir telefon numarası yaz.</span></label>
-<label class="field">Şifre<input class="input" name="sifre" type="password" autocomplete="new-password" data-req><span class="hint">En az 8 karakter</span><span class="err-msg">Şifre en az 8 karakter olmalı.</span></label>
-<div class="check-wrap field" style="gap:4px"><label class="check"><input type="checkbox" name="kvkk" data-req><span>Üyelik sözleşmesini ve <a href="sayfa.html?s=kvkk" target="_blank">KVKK aydınlatma metnini</a> okudum, kabul ediyorum.</span></label><span class="err-msg">Devam etmek için onay vermelisin.</span></div>
-<button type="submit" class="btn btn-primary btn-block">Üye ol</button>
+<form id="fmail" novalidate hidden>
+<label class="field">E-posta<input class="input" name="eposta" type="email" autocomplete="email" data-req="email"><span class="err-msg" id="mailerr">Geçerli bir e-posta yaz.</span></label>
+<button type="submit" class="btn btn-primary btn-block">Kod gönder</button>
+<button type="button" class="btn btn-line btn-block" id="totel">Cep telefonuyla giriş yap</button>
 </form>
-<p class="note" style="font-size:13px;color:var(--metin-3);margin:16px 0 0">Prototip: şifreler kaydedilmez, hesap bilgileri sadece bu cihazda tutulur.</p>
-</div>
+
+<div id="otpbox" hidden></div>
+
+<p class="auth-alt">Üye değil misin? Hızlıca <a href="uye-ol.html" id="reglink">Üye Ol</a></p>
+<p class="note" style="font-size:12.5px;margin:10px 0 0">Prototip: kod gönderilmez, hesap bilgileri sadece bu cihazda tutulur.</p>
 </div>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/data.js?v=20261216c"></script>
-<script src="assets/app.js?v=20261216c"></script>
+<script src="assets/data.js?v=20261216d"></script>
+<script src="assets/app.js?v=20261216d"></script>
+<script src="assets/auth.js?v=20261216d"></script>
 <script>
 (function(){
-  var next=VY.qs('next')||'hesabim.html';
-  if(!/^[a-z\-]+\.html(\?[^\s]*)?$/i.test(next)) next='hesabim.html';
-  var tg=document.getElementById('t-giris'), tu=document.getElementById('t-uye'), pg=document.getElementById('p-giris'), pu=document.getElementById('p-uye');
-  function show(u){ tg.setAttribute('aria-selected',!u); tu.setAttribute('aria-selected',u); pg.hidden=u; pu.hidden=!u; }
-  tg.onclick=function(){show(false);}; tu.onclick=function(){show(true);};
-  if(VY.qs('uye')) show(true);
-  var firma=document.getElementById('firma-f');
-  pu.querySelectorAll('[name=tip]').forEach(function(r){r.addEventListener('change',function(){
-    var k=pu.tip.value==='kurumsal'; firma.hidden=!k; var i=firma.querySelector('input'); if(k)i.setAttribute('data-req','');else{i.removeAttribute('data-req');firma.classList.remove('err');}
-  });});
-  function done(u){ VY.store.set('user',u); VY.toast('Hoş geldin, '+u.name.split(' ')[0]); setTimeout(function(){location.href=next;},600); }
-  pg.addEventListener('submit',function(e){
-    e.preventDefault(); if(!VY.validate(pg)) return;
-    var em=pg.eposta.value.trim(), prev=VY.store.get('profile_'+em,null);
-    done(prev||{name:em.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}),email:em,tip:'bireysel'});
+  var ft=document.getElementById('ftel'), fm=document.getElementById('fmail'), ob=document.getElementById('otpbox'), lead=document.getElementById('lead');
+  var reg=document.getElementById('reglink'); if(VY.qs('next')) reg.href='uye-ol.html?next='+encodeURIComponent(VY.qs('next'));
+  function mode(m){ ft.hidden=m!=='tel'; fm.hidden=m!=='mail'; ob.hidden=m!=='otp';
+    lead.textContent=m==='mail'?'E-posta adresine gelecek tek kullanımlık kodla giriş yap.':m==='otp'?'Neredeyse bitti.':'Cep telefonuna gelecek tek kullanımlık kodla giriş yap.'; }
+  document.getElementById('tomail').onclick=function(){mode('mail'); fm.eposta.focus();};
+  document.getElementById('totel').onclick=function(){mode('tel'); ft.tel.focus();};
+  var tf=document.getElementById('telf'), te=document.getElementById('telerr');
+  ft.tel.addEventListener('input',function(){tf.classList.remove('err');});
+  ft.addEventListener('submit',function(e){
+    e.preventDefault(); var t=ft.tel.value;
+    if(!VYA.validTel(t)){ te.textContent='Geçerli bir cep telefonu yaz (5 ile başlayan 10 hane).'; tf.classList.add('err'); ft.tel.focus(); return; }
+    var u=VYA.byTel(t);
+    if(!u){ te.innerHTML='Bu numarayla üyelik bulunamadı. <a href="uye-ol.html?tel='+VYA.digits(t)+'">Üye ol</a>'; tf.classList.add('err'); return; }
+    mode('otp'); VYA.otp(ob,t,function(){VYA.login(u);},function(){mode('tel'); ft.tel.focus();});
   });
-  pu.addEventListener('submit',function(e){
-    e.preventDefault();
-    var ok=VY.validate(pu), pw=pu.sifre;
-    if(pw.value.length<8){pw.closest('.field').classList.add('err'); if(ok)pw.focus(); ok=false;}
-    if(!ok) return;
-    var u={name:pu.ad.value.trim(),email:pu.eposta.value.trim(),tel:pu.tel.value.trim(),tip:pu.tip.value,firma:pu.firma.value.trim()};
-    VY.store.set('profile_'+u.email,u); done(u);
+  fm.addEventListener('submit',function(e){
+    e.preventDefault(); if(!VY.validate(fm)) return;
+    var u=VYA.byMail(fm.eposta.value.trim());
+    if(!u){ document.getElementById('mailerr').innerHTML='Bu e-postayla üyelik bulunamadı. <a href="uye-ol.html">Üye ol</a>'; fm.eposta.closest('.field').classList.add('err'); return; }
+    var em=fm.eposta.value.trim(); mode('otp'); VYA.otp(ob,em,function(){VYA.login(u);},function(){mode('mail'); fm.eposta.focus();});
   });
-  document.getElementById('forgot').addEventListener('click',function(e){e.preventDefault();VY.toast('Gerçek sitede e-postana şifre sıfırlama bağlantısı gönderilecek.');});
+  fm.eposta.addEventListener('input',function(){document.getElementById('mailerr').textContent='Geçerli bir e-posta yaz.';});
 })();
 </script>
 </body>
