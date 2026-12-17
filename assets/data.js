@@ -80,3 +80,11 @@ window.VY_LISTINGS = [
 
 /* bireysel ilan ücreti: tek seferlik, otomatik yenilenmez (örnek tutar) */
 window.VY_FEE = { sure: '1 ay', gun: 30, tutar: 299 };
+
+/* Öne çıkan vadeli projeler (örnek): ilan id'sine bağlı proje bilgileri */
+window.VY_PROJECTS = [
+  { id: 110, name: 'Melikgazi Kule Evleri', units: '3+1, 4+1', m2: '140 – 180 m²', teslim: '2027 · 4. çeyrek', img: 'images/daire-kayseri.jpg' },
+  { id: 103, name: 'Etimesgut Park Evleri', units: '2+1, 3+1', m2: '95 – 130 m²', teslim: '2027 · 3. çeyrek', img: 'images/daire-ankara.jpg' },
+  { id: 112, name: 'Talas Vadi Evleri', units: '1+1, 2+1', m2: '65 – 90 m²', teslim: '2028 · 2. çeyrek', img: 'images/hero-sehir.jpg' },
+  { id: 105, name: 'Bornova Bahçe Konutları', units: '1+1, 2+1', m2: '60 – 90 m²', teslim: '2026 · 4. çeyrek', img: 'images/daire-ankara.jpg' }
+];
