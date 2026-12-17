@@ -88,3 +88,15 @@ window.VY_PROJECTS = [
   { id: 112, name: 'Talas Vadi Evleri', units: '1+1, 2+1', m2: '65 – 90 m²', teslim: '2028 · 2. çeyrek', img: 'images/hero-sehir.jpg' },
   { id: 105, name: 'Bornova Bahçe Konutları', units: '1+1, 2+1', m2: '60 – 90 m²', teslim: '2026 · 4. çeyrek', img: 'images/daire-ankara.jpg' }
 ];
+
+/* Çözüm ortakları (logoları izinle kullanılıyor). name, ilanlardaki sellerName ile eşleşir. */
+window.VY_PARTNERS = [
+  { name: 'Albaraka Türk', type: 'Katılım bankası', logo: 'images/logos/albaraka.png' },
+  { name: 'Emlak Konut GYO', type: 'GYO', logo: 'images/logos/emlak-konut.png' },
+  { name: 'Galip Kılınç İnşaat', type: 'İnşaat şirketi', logo: 'images/logos/galip-kilinc.png' },
+  { name: 'Egeyapı', type: 'İnşaat şirketi', logo: 'images/logos/egeyapi.png' },
+  { name: 'Nestup360', type: 'Emlak ofisi', logo: 'images/logos/nestup360.png' },
+  { name: 'RE/MAX', type: 'Emlak ofisi ağı', logo: 'images/logos/remax.png' },
+  { name: 'Coldwell Banker', type: 'Emlak ofisi ağı', logo: 'images/logos/coldwell-banker.png' },
+  { name: 'Avantaj Gayrimenkul', type: 'Emlak ofisi', logo: 'images/logos/avantaj.png' }
+];
