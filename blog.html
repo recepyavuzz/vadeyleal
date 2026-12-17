@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>vadeyleal Rehber – vadeyleal.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261218c">
+<style>
+.bl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.bc{background:#fff;border:1px solid var(--cizgi);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;color:var(--metin);position:relative}
+.bc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.bc div{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bc h2{font-size:18px;line-height:1.35;margin:0}
+.bc h2 a{color:inherit}.bc h2 a::after{content:"";position:absolute;inset:0}
+.bc p{margin:0;font-size:14.5px;color:var(--metin-2);line-height:1.5;flex:1}
+.bc small{font-size:13px;color:var(--metin-3)}
+.post{max-width:760px;margin:0 auto}
+.post .hero-img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:18px;display:block;margin:16px 0 22px}
+.post h1{font-size:34px;letter-spacing:-.6px;line-height:1.15;margin:0}
+.post .meta{color:var(--metin-3);font-size:14px;margin-top:8px}
+.post h2{font-size:21px;margin:26px 0 8px}
+.post p{font-size:17px;line-height:1.7;color:var(--metin-2);margin:0 0 12px}
+.post .note{margin-top:22px}
+.more{margin-top:36px}
+@media (max-width:760px){.post h1{font-size:26px}.post p{font-size:16px}}
+</style>
+</head>
+<body data-page="">
+<header id="site-header"></header>
+<main class="page" id="main"></main>
+<footer id="site-footer"></footer>
+<script src="assets/data.js?v=20261218c"></script>
+<script src="assets/app.js?v=20261218c"></script>
+<script src="assets/blog.js?v=20261218c"></script>
+<script>
+(function(){
+  var e=VY.esc, m=document.getElementById('main'), y=VY.qs('y'), P=VY_BLOG.filter(function(b){return b.slug===y;})[0];
+  function card(b){ return '<article class="bc"><img src="'+b.img+'" alt="" loading="lazy"><div><small>'+e(b.date)+'</small><h2><a href="blog.html?y='+b.slug+'">'+e(b.title)+'</a></h2><p>'+e(b.ozet)+'</p><span class="lc-link" style="color:var(--mavi);font-weight:600;font-size:14.5px">Devamını oku →</span></div></article>'; }
+  if(P){
+    document.title=P.title+' – vadeyleal Rehber';
+    m.innerHTML='<nav class="crumbs" aria-label="Konum"><a href="index.html">Ana sayfa</a> › <a href="blog.html">Rehber</a> › '+e(P.title)+'</nav><article class="post"><h1>'+e(P.title)+'</h1><div class="meta">vadeyleal Rehber · '+e(P.date)+'</div><img class="hero-img" src="'+P.img+'" alt="">'+
+      P.body.map(function(x){ return x[0]==='h'?'<h2>'+e(x[1])+'</h2>':x[0]==='note'?'<p class="note">'+e(x[1])+'</p>':'<p>'+e(x[1])+'</p>'; }).join('')+
+      '<a class="btn btn-primary" href="ilanlar.html" style="margin-top:10px">Bütçene uyan ilanları gör</a></article>'+
+      '<section class="more"><div class="sec-head"><div><h2>Diğer yazılar</h2></div><a href="blog.html" style="font-weight:600">Tüm yazılar →</a></div><div class="bl-grid">'+VY_BLOG.filter(function(b){return b!==P;}).map(card).join('')+'</div></section>';
+  } else {
+    m.innerHTML='<nav class="crumbs" aria-label="Konum"><a href="index.html">Ana sayfa</a> › Rehber</nav><div class="sec-head"><div><h1>vadeyleal Rehber</h1><p>Vadeli alım, ödeme planları ve güvenli satın alma üzerine yazılar.</p></div></div><div class="bl-grid">'+VY_BLOG.map(card).join('')+'</div>';
+  }
+})();
+</script>
+</body>
+</html>

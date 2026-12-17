@@ -8,7 +8,7 @@
 <meta name="description" content="Bankaların, GYO'ların ve inşaat şirketlerinin vadeli sattığı konut, işyeri ve arsalar tek yerde. Aylık taksite göre ara.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261218b">
+<link rel="stylesheet" href="assets/site.css?v=20261218c">
 <style>
 .hero-sec{padding:16px 24px 0}
 .hero{position:relative;max-width:1392px;margin:0 auto;border-radius:28px;overflow:hidden;background:#1C3A66;color:#fff}
@@ -96,6 +96,23 @@
 .phone.p2{left:calc(50% - 10px);bottom:-70px;transform:rotate(6deg)}
 @media (max-width:1000px){.app{grid-template-columns:1fr auto;padding:34px 32px 0}.phones{display:none}.app-txt{padding-bottom:34px}.app-qr{margin-bottom:34px}}
 @media (max-width:760px){.app{grid-template-columns:1fr;padding:26px 20px 0;border-radius:20px}.app-txt h2{font-size:26px}.app-qr{display:none}.phones{display:flex;height:260px}.phone{width:150px;border-radius:24px;padding:20px 6px 6px}.phone::before{width:48px;height:12px;top:5px}.phone img{border-radius:5px 5px 19px 19px}.notify{flex-wrap:wrap}.notify .btn{flex:1 1 100%}.phone.p1{left:calc(50% - 140px)}.phone.p2{left:calc(50% - 10px)}}
+.band-w{background:#fff;border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi);margin-top:40px}
+.band-w .block{padding-top:44px;padding-bottom:44px}
+.blg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:36px;align-items:center}
+.blg-t{display:flex;flex-direction:column;gap:12px}
+.blg-t h2{font-size:30px;letter-spacing:-.5px;margin:0}
+.blg-t p{margin:0;font-size:16px;line-height:1.55;color:var(--metin-2)}
+.blg-t .btn{align-self:flex-start;margin-top:6px}
+.blg-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bk{position:relative;background:#fff;border:1px solid var(--cizgi);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(10,31,68,.06)}
+.bk img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.bk div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bk h3{font-size:16px;line-height:1.35;margin:0;flex:1}
+.bk h3 a{color:var(--metin)}.bk h3 a::after{content:"";position:absolute;inset:0}
+.bk span{font-size:14px;font-weight:600;color:var(--mavi)}
+.bk:hover{border-color:var(--mavi)}
+@media (max-width:1000px){.blg{grid-template-columns:1fr}}
+@media (max-width:760px){.band-w .block{padding-top:32px;padding-bottom:32px}.blg-t h2{font-size:25px}.blg-c{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 8px}.bk{scroll-snap-align:start}}
 @media (max-width:1000px){.pj-track{grid-auto-columns:calc((100% - 16px)/2.15)}}
 @media (max-width:760px){.pj-track{grid-auto-columns:82%;margin:0 -16px;padding:2px 16px 8px;scroll-padding:0 16px}.pj-arr{display:none}}
 @media (max-width:900px){.sform .btn{grid-column:1/-1}}
@@ -163,6 +180,14 @@
 <div class="phones" aria-hidden="true"><div class="phone p1"><img src="images/app-ana.jpg" alt="" loading="lazy"></div><div class="phone p2"><img src="images/app-ilan.jpg" alt="" loading="lazy"></div></div>
 </div>
 </section>
+<div class="band-w">
+<section class="block">
+<div class="blg">
+<div class="blg-t"><h2>vadeyleal Rehber</h2><p>Vadeli alırken bilmen gerekenler: ödeme planı, vade farkı, sözleşme ve güvenli satın alma üzerine kısa yazılar.</p><a class="btn btn-line" href="blog.html">Tümünü görüntüle →</a></div>
+<div class="blg-c" id="blogk"></div>
+</div>
+</section>
+</div>
 
 <section class="block">
 <div class="card" style="border-radius:20px;padding:36px;display:flex;flex-wrap:wrap;gap:36px">
@@ -175,7 +200,7 @@
 </div>
 </section>
 
-<section class="block" style="padding-bottom:56px">
+<section class="block" style="padding-bottom:56px;padding-top:44px">
 <div class="cta">
 <div style="flex:1 1 440px;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:28px">Banka, GYO ya da inşaat şirketi misiniz?</h2><p style="margin:0;font-size:16px;line-height:1.55;color:#C5D2E8">Kurumsal mağaza, proje sayfası ve bütçesi uyan alıcı başvuruları. Satıştan komisyon alınmaz.</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-primary" href="uye-ol.html?tip=kurumsal">Kurumsal üye ol</a><a class="btn" style="border-color:#5A6E93;color:#fff" href="kurumsal.html">Nasıl çalışır?</a></div>
@@ -183,9 +208,10 @@
 </section>
 
 <footer id="site-footer"></footer>
-<script src="assets/data.js?v=20261218b"></script>
-<script src="assets/iller.js?v=20261218b"></script>
-<script src="assets/app.js?v=20261218b"></script>
+<script src="assets/data.js?v=20261218c"></script>
+<script src="assets/iller.js?v=20261218c"></script>
+<script src="assets/app.js?v=20261218c"></script>
+<script src="assets/blog.js?v=20261218c"></script>
 <script>
 (function(){
   VY_fillIller(document.getElementById('il'));
@@ -241,6 +267,8 @@
     carousel(t,document.getElementById('pt-prev'),document.getElementById('pt-next'),'.pt');
   }
   ortaklar();
+  var bk=document.getElementById('blogk');
+  if(bk&&window.VY_BLOG) bk.innerHTML=VY_BLOG.slice(0,3).map(function(b){ return '<article class="bk"><img src="'+b.img+'" alt="" loading="lazy"><div><h3><a href="blog.html?y='+b.slug+'">'+VY.esc(b.title)+'</a></h3><span>Devamını oku →</span></div></article>'; }).join('');
   var an=document.getElementById('appnotify');
   if(an) an.addEventListener('submit',function(e){ e.preventDefault(); var v=document.getElementById('appmail').value.trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ VY.toast('Geçerli bir e-posta yaz'); document.getElementById('appmail').focus(); return; }
