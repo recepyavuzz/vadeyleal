@@ -10,6 +10,12 @@ window.VY_SELLERS = {
 window.VY_TYPES = { konut: 'Konut', isyeri: 'İşyeri', arsa: 'Arsa' };
 
 window.VY_LISTINGS = [
+  { id: 113, title: 'Havuzlu sitede 2+1 Daire, 110 m²', type: 'konut', city: 'İstanbul', district: 'Çekmeköy', seller: 'emlak', sellerName: 'Nestup360', sellerLogo: 'images/logos/nestup360.png', verified: true,
+    cash: 6900000, down: 2000000, months: 60, monthly: 98000, delivery: 'Hemen teslim', project: false,
+    img: ['images/eltes-bloklar.jpg', 'images/eltes-salon.jpg', 'images/eltes-oda.jpg', 'images/eltes-banyo.jpg', 'images/eltes-giris.jpg', 'images/eltes-havuz.jpg', 'images/eltes-spor.jpg'],
+    m2: 110, rooms: '2+1', floor: 'Ara kat', age: 'İkinci el', heating: 'Radyatörlü',
+    features: ['Site içinde', 'Açık havuz', 'Spor salonu', 'Otopark', 'Güvenlikli giriş', 'Amerikan mutfak'],
+    desc: 'Havuzlu ve spor salonlu, güvenlikli sitede boş, hemen teslim daire. Amerikan mutfaklı geniş salon, laminat zemin. Ödeme planı satıcıyla birlikte belirlenmiştir.' },
   { id: 101, title: '2+1 Daire, 95 m²', type: 'konut', city: 'Kayseri', district: 'Kocasinan', seller: 'katilim', sellerName: 'Albaraka Türk', sellerLogo: 'images/logos/albaraka.png', verified: true,
     cash: 2350000, down: 780000, months: 60, monthly: 32500, delivery: 'Hemen teslim', project: false, img: ['images/daire-kayseri.jpg', 'images/daire-ankara.jpg', 'images/hero-sehir.jpg'],
     m2: 95, rooms: '2+1', floor: '3. kat', age: '8 yıllık', heating: 'Doğalgaz kombi',
