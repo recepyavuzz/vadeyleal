@@ -62,7 +62,7 @@
 .plan th{text-align:left;font-weight:400;color:var(--metin-2);padding:10px 0;border-bottom:1px solid #EEF2F8}
 .plan td{text-align:right;font-weight:600;padding:10px 0;border-bottom:1px solid #EEF2F8}
 .plan tr:last-child th,.plan tr:last-child td{border-bottom:0}
-.plangrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.plangrid{max-width:560px}
 .fit{margin-top:10px;padding:12px 14px;border-radius:12px;font-size:14.5px;display:none}
 .fit.ok{display:block;background:var(--yesil-zemin);color:var(--yesil)}
 .fit.no{display:block;background:var(--kirmizi-zemin);color:var(--kirmizi)}
@@ -292,7 +292,7 @@ img.slogo{width:auto;max-width:120px;padding:5px}
         '<tr><th>Vade</th><td>'+l.months+' ay</td></tr><tr><th>Aylık taksit</th><td style="color:var(--mavi)">'+tl(l.monthly)+'</td></tr>'+
         '<tr><th>Vadeli toplam</th><td>'+tl(c.total)+'</td></tr><tr><th>Vade farkı</th><td style="color:#9A5A0B">'+tl(c.diff)+' ('+VY.pct(c.pct)+')</td></tr></table>'+
         '<p class="note" style="margin:10px 0 0">Ödeme planını satıcı belirler. Sözleşmeden önce tapu, ruhsat ve teminat belgelerini kontrol et.</p></div>'+
-        '<div><label class="field">Bütçeme uyar mı? Aylık ödeyebileceğin tutar<input class="input" id="fitin" inputmode="numeric" data-money placeholder="₺ 40.000"></label><div class="fit" id="fit" role="status"></div></div></div>'+
+        '</div>'+
         '<h3 style="font-size:16px;margin:20px 0 8px">Ödeme takvimi</h3><p class="note" style="margin:0 0 8px">İlk ödeme '+tl(l.down)+' peşinat, sonra '+l.months+' ay eşit taksit.</p>'+
         '<table class="sched"><thead><tr><th>Ay</th><th>Taksit</th><th>Toplam ödenen</th></tr></thead><tbody id="sched"></tbody></table>'+
         (l.months>12?'<button type="button" class="btn btn-line btn-sm" id="more" style="margin-top:12px">Tüm '+l.months+' ayı göster</button>':'')+'</section>'+
@@ -358,12 +358,6 @@ img.slogo{width:auto;max-width:120px;padding:5px}
     function sched(all){ const n=all?l.months:Math.min(l.months,12); let h=''; for(let i=1;i<=n;i++) h+='<tr><td>'+i+'. ay</td><td>'+tl(l.monthly)+'</td><td>'+tl(l.down+i*l.monthly)+'</td></tr>'; document.getElementById('sched').innerHTML=h; }
     sched(false);
     const more=document.getElementById('more'); if(more) more.addEventListener('click',()=>{sched(true);more.remove();});
-    document.getElementById('fitin').addEventListener('input',function(){
-      const v=VY.num(this.value), o=document.getElementById('fit');
-      if(!v){o.className='fit';return;}
-      if(v>=l.monthly){o.className='fit ok';o.textContent='Uyar. Aylık taksit '+tl(l.monthly)+', bütçende '+tl(v-l.monthly)+' pay kalıyor.';}
-      else{o.className='fit no';o.textContent='Aylık '+tl(l.monthly-v)+' eksik kalıyor. Daha uzun vadeli ya da daha düşük taksitli ilanlara bakabilirsin.';}
-    });
 
     // satıcı
     document.getElementById('phone').addEventListener('click',function(){ document.getElementById('phonebox').hidden=false; this.hidden=true; });
