@@ -28,7 +28,7 @@ window.VY_BLOG = [
       ['p', 'Vade farkı = Vadeli toplam − Peşin fiyat. Aynı dairenin peşin fiyatı ₺2.350.000 ise vade farkı ₺380.000, yani peşin fiyatın yaklaşık %16’sıdır.'],
       ['h', 'Nelere dikkat et?'],
       ['p', 'Vade uzadıkça aylık taksit düşer ama vade farkı genelde artar. İki ilanı karşılaştırırken sadece aylık taksite değil, vadeli toplama ve vade farkı yüzdesine de bak. Taksitlerin sabit mi yoksa belirli aralıklarla artan mı olduğunu da satıcıya sor.'],
-      ['p', 'vadeyleal.com’daki her ilanda vadeli toplam ve vade farkı otomatik hesaplanır. İlan sayfasındaki “Bütçeme uyar mı?” ile kendi peşinatını ve aylık bütçeni deneyebilirsin.'],
+      ['p', 'vadeyleal.com’daki her ilanda vadeli toplam ve vade farkı otomatik hesaplanır. Ana sayfadaki aramada aylık bütçeni ve peşinatını yazarak sana uyan ilanları bulabilirsin.'],
       ['note', 'Örnekteki rakamlar açıklama amaçlıdır.']
     ] },
   { slug: 'eids-nedir', title: 'İlanlarda e-Devlet doğrulaması (EİDS) nedir?', date: '18 Aralık 2026', img: 'images/hero-sehir.jpg',
