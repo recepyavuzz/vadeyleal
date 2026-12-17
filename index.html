@@ -8,7 +8,7 @@
 <meta name="description" content="Bankaların, GYO'ların ve inşaat şirketlerinin vadeli sattığı konut, işyeri ve arsalar tek yerde. Aylık taksite göre ara.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261217a">
+<link rel="stylesheet" href="assets/site.css?v=20261218a">
 <style>
 .hero-sec{padding:16px 24px 0}
 .hero{position:relative;max-width:1392px;margin:0 auto;border-radius:28px;overflow:hidden;background:#1C3A66;color:#fff}
@@ -41,6 +41,28 @@
 .steps strong{font-size:16px;font-weight:600}
 .steps li span:last-child{font-size:14px;line-height:1.45;color:var(--metin-2)}
 .cta{background:var(--lacivert);color:#fff;border-radius:20px;padding:36px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.pj-nav{display:flex;align-items:center;gap:14px}
+.pj-arr{width:40px;height:40px;border-radius:50%;border:1px solid var(--cizgi-koyu);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--mavi)}
+.pj-arr:disabled{opacity:.35;cursor:default}
+.pj-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 8px}
+.pj-track::-webkit-scrollbar{display:none}
+.pj{scroll-snap-align:start;background:#fff;border:1px solid var(--cizgi);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.pj-img{position:relative;aspect-ratio:4/3;background:#DCE5F2}
+.pj-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pj-tag{position:absolute;left:12px;top:12px;background:var(--lacivert);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:5px 9px}
+.pj-del{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);color:var(--lacivert);font-size:12.5px;font-weight:600;border-radius:8px;padding:5px 9px}
+.pj .fav{right:12px;top:12px;bottom:auto}
+.pj-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pj-body h3{font-size:19px;font-weight:700;letter-spacing:-.3px;margin:0}
+.pj-sub{font-size:14px;color:var(--metin-2)}
+.pj-by{font-size:13.5px;color:var(--mavi);font-weight:600}
+.pj-pay{margin-top:8px;background:var(--acik-mavi);border-radius:12px;padding:10px 12px}
+.pj-pay b{display:block;font-size:20px;color:var(--mavi);font-weight:800}
+.pj-pay b small{font-size:13px;font-weight:600;color:var(--metin-2)}
+.pj-pay span{font-size:13px;color:var(--metin-2)}
+.pj .btn{margin-top:12px}
+@media (max-width:1000px){.pj-track{grid-auto-columns:calc((100% - 16px)/2.15)}}
+@media (max-width:760px){.pj-track{grid-auto-columns:82%;margin:0 -16px;padding:2px 16px 8px;scroll-padding:0 16px}.pj-arr{display:none}}
 @media (max-width:900px){.sform .btn{grid-column:1/-1}}
 @media (max-width:760px){.hero-sec{padding:12px 12px 0}.hero{border-radius:22px}.hero-in{padding:28px 16px 22px}.hero h1{font-size:36px}.rot{width:200px;height:52px;font-size:29px}.block{padding:32px 16px 8px}.cta{padding:26px}}
 </style>
@@ -81,6 +103,12 @@
 </section>
 
 <section class="block">
+<div class="sec-head"><div><h2>Öne çıkan vadeli projeler</h2><p>Ruhsatlı projelerde aylık taksit ve peşinat baştan belli.</p></div>
+<div class="pj-nav"><a href="ilanlar.html?teslim=proje" style="font-weight:600">Tüm projeler →</a><button type="button" class="pj-arr" id="pj-prev" aria-label="Önceki projeler"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="pj-arr" id="pj-next" aria-label="Sonraki projeler"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+<div class="pj-track" id="projeler" tabindex="0" aria-label="Öne çıkan vadeli projeler"></div>
+</section>
+
+<section class="block">
 <div class="card" style="border-radius:20px;padding:36px;display:flex;flex-wrap:wrap;gap:36px">
 <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:14px">
 <h2 style="font-size:30px;letter-spacing:-.5px">Vadeli satıyorsan, ilanını ver.</h2>
@@ -99,9 +127,9 @@
 </section>
 
 <footer id="site-footer"></footer>
-<script src="assets/data.js?v=20261217a"></script>
-<script src="assets/iller.js?v=20261217a"></script>
-<script src="assets/app.js?v=20261217a"></script>
+<script src="assets/data.js?v=20261218a"></script>
+<script src="assets/iller.js?v=20261218a"></script>
+<script src="assets/app.js?v=20261218a"></script>
 <script>
 (function(){
   VY_fillIller(document.getElementById('il'));
@@ -120,6 +148,24 @@
     document.getElementById('vitrin').innerHTML=l.map(VY.card).join('');
   }
   vitrin();
+  function projeler(){
+    var t=document.getElementById('projeler'); if(!t||!window.VY_PROJECTS) return;
+    t.innerHTML=VY_PROJECTS.map(function(p){
+      var l=VY.byId(p.id); if(!l) return '';
+      var pct=Math.round(l.down/l.cash*100);
+      return '<article class="pj"><div class="pj-img"><img src="'+p.img+'" alt="'+VY.esc(p.name)+'" loading="lazy"><span class="pj-tag">Proje</span><span class="pj-del">Teslim '+VY.esc(p.teslim)+'</span>'+
+        '<button type="button" class="fav" data-fav="'+l.id+'" aria-pressed="'+VY.isFav(l.id)+'" aria-label="'+(VY.isFav(l.id)?'Favorilerden çıkar':'Favorilere ekle')+'">'+VY.ico(VY.I.heart,20)+'</button></div>'+
+        '<div class="pj-body"><h3>'+VY.esc(p.name)+'</h3><div class="pj-sub">'+VY.esc(p.units)+' · '+VY.esc(p.m2)+'</div><div class="pj-sub">'+VY.esc(l.city+' / '+l.district)+'</div><div class="pj-by">'+VY.esc(l.sellerName)+'</div>'+
+        '<div class="pj-pay"><b>'+VY.tl(l.monthly)+' <small>/ ay’dan başlayan</small></b><span>%'+pct+' peşinat · '+l.months+' aya kadar vade</span></div>'+
+        '<a class="btn btn-primary btn-block" href="ilan.html?id='+l.id+'">Ödeme planını gör</a></div></article>';
+    }).join('');
+    var pv=document.getElementById('pj-prev'), nx=document.getElementById('pj-next');
+    function upd(){ pv.disabled=t.scrollLeft<=4; nx.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4; }
+    function go(d){ var c=t.querySelector('.pj'); t.scrollBy({left:d*(c?c.offsetWidth+16:300),behavior:'smooth'}); }
+    pv.onclick=function(){go(-1);}; nx.onclick=function(){go(1);};
+    t.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+  }
+  projeler();
   window.addEventListener('pageshow',function(){ document.querySelectorAll('.sform [disabled]').forEach(function(el){el.disabled=false;}); vitrin(); });
 })();
 </script>
