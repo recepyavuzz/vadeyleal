@@ -231,7 +231,7 @@
       ft.className = 'site-footer';
       ft.innerHTML =
         '<div class="ft"><span style="display:flex;align-items:center;gap:14px"><a href="index.html" class="logo sm" aria-label="Ana sayfa">' + logo(true) + '</a><span>© 2026</span></span>' +
-        '<nav aria-label="Alt menü"><a href="sayfa.html?s=hakkimizda">Hakkımızda</a><a href="kurumsal.html">Satıcılar için</a><a href="sayfa.html?s=dogrulama">Doğrulama kuralları</a><a href="sayfa.html?s=kvkk">KVKK</a><a href="sayfa.html?s=iletisim">İletişim</a></nav></div>' +
+        '<nav aria-label="Alt menü"><a href="sayfa.html?s=hakkimizda">Hakkımızda</a><a href="kurumsal.html">Satıcılar için</a><a href="sayfa.html?s=dogrulama">Doğrulama kuralları</a><a href="blog.html">Rehber</a><a href="sayfa.html?s=kvkk">KVKK</a><a href="sayfa.html?s=iletisim">İletişim</a></nav></div>' +
         '<div class="proto-note">Bu bir prototiptir: ilanlar ve satıcılar örnektir, girilen bilgiler sadece bu cihazda tutulur.</div>';
     }
   }
