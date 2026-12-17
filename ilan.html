@@ -6,7 +6,7 @@
 <title>İlan – vadeyleal.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261216d">
+<link rel="stylesheet" href="assets/site.css?v=20261217a">
 <style>
 .det{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"main side";gap:24px;align-items:start}
 .det-main{grid-area:main;display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -240,8 +240,8 @@ img.slogo{width:auto;max-width:120px;padding:5px}
 </div>
 
 <footer id="site-footer"></footer>
-<script src="assets/data.js?v=20261216d"></script>
-<script src="assets/app.js?v=20261216d"></script>
+<script src="assets/data.js?v=20261217a"></script>
+<script src="assets/app.js?v=20261217a"></script>
 <script>
 {
   const l=VY.byId(VY.qs('id')), m=document.getElementById('main');
@@ -251,7 +251,7 @@ img.slogo{width:auto;max-width:120px;padding:5px}
   function render(l){
     const c=VY.calc(l), e=VY.esc, tl=VY.tl, I=VY.I, ico=VY.ico, fav=VY.isFav(l.id);
     const imgs=(l.img&&l.img.length)?l.img:[];
-    const COORD={'Kocasinan':[38.744,35.482],'Nilüfer':[40.215,28.984],'Etimesgut':[39.957,32.676],'Esenyurt':[41.034,28.677],'Bornova':[38.466,27.219],'Selçuklu':[37.940,32.495],'Döşemealtı':[37.030,30.600],'Çankaya':[39.900,32.860],'İzmit':[40.765,29.940],'Melikgazi':[38.730,35.490],'Osmangazi':[40.190,29.060],'Talas':[38.690,35.550]};
+    const COORD={'Kocasinan':[38.744,35.482],'Nilüfer':[40.215,28.984],'Etimesgut':[39.957,32.676],'Esenyurt':[41.034,28.677],'Bornova':[38.466,27.219],'Selçuklu':[37.940,32.495],'Döşemealtı':[37.030,30.600],'Çankaya':[39.900,32.860],'İzmit':[40.765,29.940],'Melikgazi':[38.730,35.490],'Osmangazi':[40.190,29.060],'Talas':[38.690,35.550],'Çekmeköy':[41.035,29.180]};
     const ll=COORD[l.district];
     const dt=new Date(2026,11,1+(l.id%14)).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
     const sellerSince=2015+(l.id%9);
