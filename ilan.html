@@ -6,7 +6,7 @@
 <title>İlan – vadeyleal.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261218d">
+<link rel="stylesheet" href="assets/site.css?v=20261218g">
 <style>
 .det{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"main side";gap:24px;align-items:start}
 .det-main{grid-area:main;display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -183,6 +183,12 @@ img.slogo{width:auto;max-width:120px;padding:5px}
 .shimg b{display:block;font-size:15px}.shimg small{display:block;font-size:12.5px;color:var(--metin-2);margin-top:2px}
 .shimg .ar{margin-left:auto;color:var(--mavi)}
 .gv-box{max-width:520px}
+.dvprog{background:var(--zemin);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.dvbar{height:10px;border-radius:6px;background:#D9E3F2;overflow:hidden}.dvbar span{display:block;height:100%;background:var(--mavi);border-radius:6px}
+.dvlbl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:14px}.dvlbl span{color:var(--metin-2)}
+.plan th small,.plan td small{font-weight:400;color:var(--metin-3);font-size:12.5px}
+.plan td.dvtxt{font-weight:500;font-size:14px;max-width:320px}
+.dvnote{margin-top:14px;background:#FFF4E0;color:#6B3D05;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45}
 .gv-prev{background:#E9EEF6;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:14px;height:360px;position:relative;overflow:hidden;box-sizing:border-box}
 .gv-prev canvas{max-width:100%;max-height:332px;width:auto;height:auto;border-radius:10px;box-shadow:0 8px 24px rgba(10,31,68,.22);display:block}
 .gv-prev .gv-wait{position:absolute;font-size:13px;color:var(--metin-2)}
@@ -271,10 +277,10 @@ img.slogo{width:auto;max-width:120px;padding:5px}
 </div>
 
 <footer id="site-footer"></footer>
-<script src="assets/data.js?v=20261218d"></script>
-<script src="assets/app.js?v=20261218d"></script>
-<script src="assets/qrcode.js?v=20261218f"></script>
-<script src="assets/sharecard.js?v=20261218f"></script>
+<script src="assets/data.js?v=20261218g"></script>
+<script src="assets/app.js?v=20261218g"></script>
+<script src="assets/qrcode.js?v=20261218g"></script>
+<script src="assets/sharecard.js?v=20261218g"></script>
 <script>
 {
   const l=VY.byId(VY.qs('id')), m=document.getElementById('main');
@@ -298,6 +304,22 @@ img.slogo{width:auto;max-width:120px;padding:5px}
     const OVER='<div class="gtop"><button type="button" class="ov js-back" aria-label="Geri">'+svg(BACK,20)+'</button><span class="sp"></span><button type="button" class="ov" data-fav="'+l.id+'" aria-pressed="'+fav+'" aria-label="'+(fav?'Favorilerden çıkar':'Favorilere ekle')+'">'+ico(I.heart,20)+'</button><button type="button" class="ov js-share" aria-label="Paylaş">'+svg(SHARE,19)+'</button></div>';
     const docs=['e-Devlet ilan doğrulaması'+(l.verified?' yapıldı':' bekleniyor')].concat(l.project?['Yapı ruhsatı','Tamamlama teminatı']:['Tapu kaydı mevcut']);
 
+    const dv=VY.isDevir(l)?VY.devirInfo(l):null;
+    const DEVSEC=dv?'<section class="sec" id="odeme"><h2>Devir ve ödeme bilgileri</h2>'+
+      '<div class="dvprog"><div class="dvbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+dv.toplam+'" aria-valuenow="'+dv.odenen+'" aria-label="Ödenen taksit"><span style="width:'+dv.oran+'%"></span></div>'+
+      '<div class="dvlbl"><b>'+dv.odenen+' / '+dv.toplam+' taksit ödendi</b><span>Kalan '+dv.kalan+' taksit</span></div></div>'+
+      '<table class="plan">'+
+      '<tr><th>Devir bedeli <small>(satıcıya ödenir)</small></th><td>'+tl(dv.bedel)+'</td></tr>'+
+      '<tr><th>Ödeme yapılan kurum</th><td>'+e(dv.kurum)+'</td></tr>'+
+      '<tr><th>Peşinat</th><td>'+e(dv.pesinat)+'</td></tr>'+
+      '<tr><th>Ödenen taksit</th><td>'+dv.odenen+' taksit</td></tr>'+
+      '<tr><th>Kalan taksit</th><td>'+dv.kalan+' taksit</td></tr>'+
+      '<tr><th>Güncel aylık taksit</th><td style="color:var(--mavi)">'+tl(dv.aylik)+(dv.guncel?' <small>('+e(dv.guncel)+')</small>':'')+'</td></tr>'+
+      '<tr><th>Taksit artışı</th><td class="dvtxt">'+e(dv.artis)+'</td></tr>'+
+      '<tr><th>Bugünkü taksitle kalan</th><td>'+tl(dv.kalanBugun)+(dv.artar?' <small>(artışlar hariç)</small>':'')+'</td></tr>'+
+      '<tr><th>Borç durum belgesi</th><td>'+(dv.belge?'Satıcı yükledi':'Satıcıdan iste')+'</td></tr></table>'+
+      (dv.artar?'<div class="dvnote"><b>Bu ilanda uzun vadeli ödeme planı yok.</b> '+e(dv.kurumTip)+' taksitleri dönemsel olarak güncellendiği için ileriye dönük kesin bir plan verilemez. "Bugünkü taksitle kalan" tutarı yalnızca fikir verir.</div>':'')+
+      '<p class="note" style="margin:12px 0 0">Devirden önce güncel borç durumunu ödeme yapılan kurumdan teyit et. Devir, kurumun kurallarına ve onayına göre yapılır; devir bedelini işlem resmileşmeden ödeme.</p></section>':'';
     m.innerHTML=
     '<div class="crumbs"><a href="index.html">Ana sayfa</a> › <a href="ilanlar.html?tip='+l.type+'">'+VY_TYPES[l.type]+'</a> › <a href="ilanlar.html?tip='+l.type+'&il='+encodeURIComponent(l.city)+'">'+e(l.city)+'</a> › '+e(l.district)+' › İlan no '+l.id+'</div>'+
     '<div class="det"><div class="det-main">'+
@@ -308,19 +330,19 @@ img.slogo{width:auto;max-width:120px;padding:5px}
         '<span class="gcount" id="gcount">1/'+imgs.length+'</span><button type="button" class="gbig" id="gbig">Büyük fotoğraf</button>'+OVER+'</div>'+
         (imgs.length>1?'<div class="thumbs" id="thumbs">'+imgs.map((s,i)=>'<button type="button" data-t="'+i+'" aria-label="Fotoğraf '+(i+1)+'"'+(i?'':' aria-current="true"')+'><img src="'+e(s)+'" alt="" loading="lazy"></button>').join('')+'</div>':'')+
       '</div>'+
-      '<div class="tcard"><div class="trow"><div><h1>'+e(l.title)+'</h1><a class="tseller" href="#satici">'+e(l.sellerName)+'</a></div><div class="tprice"><b>'+tl(l.monthly)+' / ay</b><small>Peşin fiyat '+tl(l.cash)+'</small></div></div>'+
+      '<div class="tcard"><div class="trow"><div><h1>'+e(l.title)+'</h1><a class="tseller" href="#satici">'+e(l.sellerName)+'</a></div><div class="tprice"><b>'+tl(l.monthly)+' / ay</b><small>'+(dv?'Devir bedeli '+tl(dv.bedel):'Peşin fiyat '+tl(l.cash))+'</small></div></div>'+
         '<div class="place">'+svg(PIN)+e(l.city+' / '+l.district)+'</div>'+
         '<div class="trow"><div class="qf"><span>'+VY_TYPES[l.type]+'</span>'+(l.rooms&&l.rooms!=='—'?'<span>'+svg(ROOM)+e(l.rooms)+'</span>':'')+'<span>'+svg(AREA)+l.m2.toLocaleString('tr-TR')+' m²</span>'+(l.floor&&l.floor!=='—'?'<span>'+svg(FLOOR)+e(l.floor)+'</span>':'')+'</div>'+
         '<div class="tacts"><button type="button" class="btn btn-line btn-sm" data-fav="'+l.id+'" aria-pressed="'+fav+'" aria-label="'+(fav?'Favorilerden çıkar':'Favorilere ekle')+'">'+ico(I.heart,18)+'Favoriye ekle</button><button type="button" class="btn btn-line btn-sm js-share">Paylaş</button></div></div>'+
       '</div>'+
       '<div class="paybar"><span class="lg" aria-hidden="true"><span>vadeyle</span><span>al</span></span>'+
-        '<div class="paymid"><small>PEŞİNAT '+tl(l.down)+'</small><b>'+tl(l.monthly)+' × '+l.months+' AY <em>TAKSİTLE</em></b></div>'+
+        (dv?'<div class="paymid"><small>DEVİR BEDELİ '+tl(dv.bedel)+'</small><b>'+tl(dv.aylik)+' × KALAN '+dv.kalan+' <em>TAKSİT</em></b></div>':'<div class="paymid"><small>PEŞİNAT '+tl(l.down)+'</small><b>'+tl(l.monthly)+' × '+l.months+' AY <em>TAKSİTLE</em></b></div>')+
         '<button type="button" class="btn btn-primary" data-ask>Detaylı bilgi talep et</button></div>'+
-      '<nav class="jump" aria-label="İlan bölümleri"><a href="#bilgi">İlan bilgileri</a><a href="#odeme">Ödeme planı</a><a href="#aciklama">Açıklama</a><a href="#konum">Konum</a><a href="#ozellik">Özellikler</a><a href="#satici">İlan sahibi</a></nav>'+
+      '<nav class="jump" aria-label="İlan bölümleri"><a href="#bilgi">İlan bilgileri</a><a href="#odeme">'+(dv?'Devir bilgileri':'Ödeme planı')+'</a><a href="#aciklama">Açıklama</a><a href="#konum">Konum</a><a href="#ozellik">Özellikler</a><a href="#satici">İlan sahibi</a></nav>'+
       '<section class="sec" id="bilgi"><h2>İlan bilgileri</h2><div class="kv">'+
-        [['İlan no',l.id],['İlan tarihi',dt],['Mülk tipi',VY_TYPES[l.type]],['Satıcı tipi',VY.sellerName(l.seller)],['Alan',l.m2.toLocaleString('tr-TR')+' m²'],['Oda sayısı',l.rooms],['Bulunduğu kat',l.floor],['Bina yaşı',l.age],['Isınma',l.heating],['Teslim',l.delivery],['Vade',l.months+' ay'],['Doğrulama',l.verified?'Onaylı satıcı':'Doğrulama sürüyor']]
+        [['İlan no',l.id],['İlan tarihi',dt],['Mülk tipi',VY_TYPES[l.type]],['Satıcı tipi',VY.sellerName(l.seller)],['Alan',l.m2.toLocaleString('tr-TR')+' m²'],['Oda sayısı',l.rooms],['Bulunduğu kat',l.floor],['Bina yaşı',l.age],['Isınma',l.heating],['Teslim',l.delivery],(dv?['Kalan taksit',dv.kalan+' / '+dv.toplam]:['Vade',l.months+' ay']),['Doğrulama',l.verified?'Onaylı satıcı':'Doğrulama sürüyor']]
         .map(x=>'<div><span>'+x[0]+'</span><strong>'+e(x[1])+'</strong></div>').join('')+'</div></section>'+
-      '<section class="sec" id="odeme"><h2>Ödeme planı</h2><div class="plangrid"><div><table class="plan">'+
+      (dv?DEVSEC:'<section class="sec" id="odeme"><h2>Ödeme planı</h2><div class="plangrid"><div><table class="plan">'+
         '<tr><th>Peşin fiyat</th><td>'+tl(l.cash)+'</td></tr><tr><th>Peşinat</th><td>'+tl(l.down)+'</td></tr><tr><th>Kalan tutar</th><td>'+tl(c.rest)+'</td></tr>'+
         '<tr><th>Vade</th><td>'+l.months+' ay</td></tr><tr><th>Aylık taksit</th><td style="color:var(--mavi)">'+tl(l.monthly)+'</td></tr>'+
         '<tr><th>Vadeli toplam</th><td>'+tl(c.total)+'</td></tr><tr><th>Vade farkı</th><td style="color:#9A5A0B">'+tl(c.diff)+' ('+VY.pct(c.pct)+')</td></tr></table>'+
@@ -328,7 +350,7 @@ img.slogo{width:auto;max-width:120px;padding:5px}
         '</div>'+
         '<h3 style="font-size:16px;margin:20px 0 8px">Ödeme takvimi</h3><p class="note" style="margin:0 0 8px">İlk ödeme '+tl(l.down)+' peşinat, sonra '+l.months+' ay eşit taksit.</p>'+
         '<table class="sched"><thead><tr><th>Ay</th><th>Taksit</th><th>Toplam ödenen</th></tr></thead><tbody id="sched"></tbody></table>'+
-        (l.months>12?'<button type="button" class="btn btn-line btn-sm" id="more" style="margin-top:12px">Tüm '+l.months+' ayı göster</button>':'')+'</section>'+
+        (l.months>12?'<button type="button" class="btn btn-line btn-sm" id="more" style="margin-top:12px">Tüm '+l.months+' ayı göster</button>':'')+'</section>')+
       '<section class="sec" id="aciklama"><h2>İlan açıklaması</h2><p class="desc">'+e(l.desc)+'</p></section>'+
       '<section class="sec" id="konum"><h2>Konum bilgisi</h2><p class="place" style="margin:-6px 0 12px">'+svg(PIN)+e(l.city+' / '+l.district)+' · Harita ilçe merkezini gösterir, tam adres satıcıdan öğrenilir.</p>'+
         (ll?'<div class="mapbox"><iframe title="'+e(l.district)+' haritası" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox='+(ll[1]-.04)+'%2C'+(ll[0]-.025)+'%2C'+(ll[1]+.04)+'%2C'+(ll[0]+.025)+'&amp;layer=mapnik&amp;marker='+ll[0]+'%2C'+ll[1]+'"></iframe></div>'+
@@ -389,14 +411,14 @@ img.slogo{width:auto;max-width:120px;padding:5px}
 
     // ödeme takvimi
     function sched(all){ const n=all?l.months:Math.min(l.months,12); let h=''; for(let i=1;i<=n;i++) h+='<tr><td>'+i+'. ay</td><td>'+tl(l.monthly)+'</td><td>'+tl(l.down+i*l.monthly)+'</td></tr>'; document.getElementById('sched').innerHTML=h; }
-    sched(false);
+    if(!dv) sched(false);
     const more=document.getElementById('more'); if(more) more.addEventListener('click',()=>{sched(true);more.remove();});
 
     // satıcı
     document.getElementById('phone').addEventListener('click',function(){ document.getElementById('phonebox').hidden=false; this.hidden=true; });
     document.getElementById('wa').addEventListener('click',()=>VY.toast('Gerçek sitede satıcının WhatsApp hattı açılır.'));
     // paylaş: alttan açılan menü
-    const shUrl=location.href, shText=l.title+' – '+tl(l.monthly)+' x '+l.months+' ay taksitle | vadeyleal.com';
+    const shUrl=location.href, shText=dv?l.title+' – Devir bedeli '+tl(dv.bedel)+', '+tl(dv.aylik)+'/ay, kalan '+dv.kalan+' taksit | vadeyleal.com':l.title+' – '+tl(l.monthly)+' x '+l.months+' ay taksitle | vadeyleal.com';
     const enc=encodeURIComponent, SH=[
       ['WhatsApp','#25D366','https://wa.me/?text='+enc(shText+' '+shUrl),'<path fill="#fff" d="M12 3.2a8.7 8.7 0 0 0-7.5 13.2L3.3 20.8l4.5-1.2A8.7 8.7 0 1 0 12 3.2zm4.4 12.3c-.2.5-1.1 1-1.6 1-.4.1-.9.1-1.5-.1-3-1-4.9-4-5-4.2-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/>'],
       ['Telegram','#229ED9','https://t.me/share/url?url='+enc(shUrl)+'&text='+enc(shText),'<path fill="#fff" d="M19.6 5.3 3.9 11.4c-1 .4-1 1 0 1.3l4 1.2 1.5 4.7c.2.5.4.6.8.6.3 0 .5-.1.7-.3l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.7-12.6c.3-1.1-.4-1.6-1.6-1.4zM9.7 13.6l7.6-4.8c.4-.2.7-.1.4.2l-6.2 5.6-.3 2.9-1.5-3.9z"/>'],
@@ -421,6 +443,7 @@ img.slogo{width:auto;max-width:120px;padding:5px}
     // paylaşım görseli
     const gv={format:'story',tpl:'marka'}, gvc=document.getElementById('gvcanvas');
     const gvData={title:l.title,monthly:tl(l.monthly),down:tl(l.down),months:l.months,place:l.city+' / '+l.district,
+      sub:dv?'Devir bedeli '+tl(dv.bedel)+'  ·  kalan '+dv.kalan+' taksit':'',band:dv?'KALAN '+dv.kalan+' TAKSİT':'',
       feats:[l.rooms&&l.rooms!=='-'?l.rooms:null,l.m2?l.m2.toLocaleString('tr-TR')+' m²':null,VY_TYPES[l.type]].filter(Boolean),
       sellerType:VY.sellerName(l.seller),sellerName:l.sellerName||VY.sellerName(l.seller),sellerLogo:l.sellerLogo||'',verified:!!l.verified,
       photos:imgs.slice(0,3),photoCount:imgs.length,url:shUrl};

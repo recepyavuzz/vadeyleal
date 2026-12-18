@@ -6,7 +6,7 @@
 <title>İlan Ver – vadeyleal.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261218d">
+<link rel="stylesheet" href="assets/site.css?v=20261218g">
 <style>
 .wiz{max-width:760px;margin:0 auto}
 .prog{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 22px;padding:0;list-style:none}
@@ -90,6 +90,28 @@
 <label class="field">Finansman şekli<select class="select" name="finance"><option>Satıcıdan doğrudan vadeli</option><option>Katılım bankası finansmanıyla</option><option>Banka finansmanıyla</option></select></label>
 </section>
 
+<template id="tpl-devir">
+<div><h2>Devir ve ödeme bilgileri</h2><p class="note" style="margin:0">Elindeki mülkü devrediyorsun. Alıcı sana devir bedelini öder, kalan taksitleri kuruma ödemeye devam eder.</p></div>
+<div class="grid-2">
+<label class="field">Ödeme yapılan kurum<select class="select" name="kurum"><option value="toki">TOKİ</option><option value="kooperatif">Kooperatif</option><option value="muteahhit">Müteahhit sözleşmesi</option><option value="emlakkonut">Emlak Konut</option><option value="diger">Diğer</option></select></label>
+<label class="field">Kurum / kooperatif adı <span class="hint">(isteğe bağlı)</span><input class="input" name="kurumAdi" maxlength="60" placeholder="Örn. Yıldız Konut Yapı Kooperatifi"></label>
+</div>
+<label class="field">Devir bedeli <span class="hint">(alıcının sana ödeyeceği tutar)</span><input class="input is-key" name="bedel" inputmode="numeric" data-money data-req="num" placeholder="₺"><span class="err-msg">Devir bedelini yaz.</span></label>
+<fieldset style="border:0;margin:0;padding:0"><legend class="field" style="margin-bottom:6px">Peşinat durumu</legend>
+<div class="opts"><label class="opt"><input type="radio" name="pesinat" value="odendi" checked>Ödendi</label><label class="opt"><input type="radio" name="pesinat" value="kismen">Kısmen ödendi</label><label class="opt"><input type="radio" name="pesinat" value="odenmedi">Ödenmedi</label><label class="opt"><input type="radio" name="pesinat" value="yok">Peşinat yok</label></div></fieldset>
+<div class="grid-2">
+<label class="field">Toplam taksit sayısı<input class="input" name="toplam" inputmode="numeric" data-money data-req="num" placeholder="Örn. 240"><span class="err-msg">Sözleşmedeki toplam taksit sayısını yaz.</span></label>
+<label class="field">Ödenen taksit sayısı<input class="input" name="odenen" inputmode="numeric" data-money data-req placeholder="Örn. 38"><span class="err-msg">Kaç taksit ödediğini yaz (hiç yoksa 0).</span></label>
+</div>
+<div class="grid-2">
+<label class="field">Güncel aylık taksit<input class="input is-key" name="aylik" inputmode="numeric" data-money data-req="num" placeholder="₺"><span class="err-msg">Son ödediğin taksit tutarını yaz.</span></label>
+<label class="field">Taksit artışı<select class="select" name="artis"><option value="toki">Ocak ve Temmuz’da endekse göre (TOKİ)</option><option value="yillik">Yılda bir, genel kurul kararıyla</option><option value="sabit">Sabit, artış yok</option><option value="diger">Sözleşmeye göre (açıklamada yazacağım)</option></select></label>
+</div>
+<div class="calc" aria-live="polite"><div><small>Kalan taksit</small><strong id="d-kalan">–</strong></div><div><small>Ödenen</small><strong id="d-oran">–</strong></div><div><small>Bugünkü taksitle kalan</small><strong id="d-borc">–</strong></div></div>
+<div class="warn" id="d-warn"></div>
+<p class="note" style="margin:0;font-size:13.5px">Taksitler dönemsel olarak artabildiği için bireysel ilanlarda uzun vadeli ödeme planı gösterilmez. Alıcıya güncel taksit ve kalan taksit sayısı gösterilir.</p>
+<div class="check-wrap field" style="gap:4px"><label class="check"><input type="checkbox" name="belge"><span>Kurumdan aldığım güncel borç durum belgesi var, alıcı isterse gösterebilirim.</span></label></div>
+</template>
 <section class="step stack" data-step="3" hidden>
 <div><h2>Fotoğraf ve doğrulama</h2><p class="note" style="margin:0">Fotoğraflı ilanlar çok daha fazla başvuru alır.</p></div>
 <div class="drop"><label class="btn btn-line" for="photos">Fotoğraf seç</label><input type="file" id="photos" accept="image/*" multiple class="sr"><p class="note" style="margin:10px 0 0">En fazla 10 fotoğraf. İlk fotoğraf kapak olur.</p><div class="thumbs" id="thumbs"></div></div>
@@ -123,9 +145,9 @@
 </div>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/data.js?v=20261218d"></script>
-<script src="assets/iller.js?v=20261218d"></script>
-<script src="assets/app.js?v=20261218d"></script>
+<script src="assets/data.js?v=20261218g"></script>
+<script src="assets/iller.js?v=20261218g"></script>
+<script src="assets/app.js?v=20261218g"></script>
 <script>
 (function(){
   if(!VY.requireLogin('ilan-ver.html')) return;
@@ -154,6 +176,12 @@
     document.getElementById('paystep').remove();
     document.getElementById('pv-note').textContent='İlanın alıcılara böyle görünecek. Bu ilan kurumsal paketinizin ilan hakkından düşer.';
   }
+  if(bir){
+    var st2=wf.querySelector('[data-step="2"]'); st2.innerHTML=document.getElementById('tpl-devir').innerHTML;
+    var pl=document.querySelectorAll('#prog li')[2]; if(pl) pl.textContent='Devir bilgileri';
+    document.getElementById('ruhsat-f').hidden=true;
+    wf.kurum.addEventListener('change',function(){ wf.artis.value={toki:'toki',kooperatif:'yillik'}[wf.kurum.value]||wf.artis.value; });
+  }
   VY_fillIller(document.getElementById('city'));
   document.getElementById('city').options[0].textContent='İl seç';
   var steps=wf.querySelectorAll('.step'), prog=document.querySelectorAll('#prog li');
@@ -166,6 +194,16 @@
     window.scrollTo({top:0,behavior:'smooth'});
   }
   function vals(){ return {cash:VY.num(wf.cash.value),down:VY.num(wf.down.value),months:VY.num(wf.months.value),monthly:VY.num(wf.monthly.value)}; }
+  function dcalc(){
+    var b=VY.num(wf.bedel.value), t=VY.num(wf.toplam.value), o=VY.num(wf.odenen.value), a=VY.num(wf.aylik.value), w=document.getElementById('d-warn'), k=Math.max(0,t-o);
+    document.getElementById('d-kalan').textContent=t?k+' taksit':'–';
+    document.getElementById('d-oran').textContent=t&&wf.odenen.value!==''?o+' / '+t:'–';
+    document.getElementById('d-borc').textContent=t&&a?VY.tl(k*a):'–';
+    var msg='';
+    if(t&&o>=t) msg='Ödenen taksit, toplam taksitten az olmalı. Borcu bitmiş bir mülk için bu ilan türü uygun değil.';
+    else if(t>360) msg='Toplam taksit 360’tan fazla olamaz.';
+    w.textContent=msg; w.classList.toggle('show',!!msg); return !msg;
+  }
   function calc(){
     var v=vals(), w=document.getElementById('c-warn');
     var rest=v.cash-v.down, total=v.down+v.months*v.monthly, diff=total-v.cash;
@@ -178,7 +216,7 @@
     else if(v.months>240) msg='Vade 240 aydan uzun olamaz.';
     w.textContent=msg; w.classList.toggle('show',!!msg); return !msg;
   }
-  wf.addEventListener('input',function(e){ if(['cash','down','months','monthly'].indexOf(e.target.name)>-1) calc(); });
+  wf.addEventListener('input',function(e){ if(bir){ if(['bedel','toplam','odenen','aylik'].indexOf(e.target.name)>-1) dcalc(); } else if(['cash','down','months','monthly'].indexOf(e.target.name)>-1) calc(); });
   document.getElementById('photos').addEventListener('change',function(){
     var files=[].slice.call(this.files).slice(0,10-photos.length), t=document.getElementById('thumbs');
     files.forEach(function(file){
@@ -192,18 +230,20 @@
     this.value='';
   });
   function build(){
-    var v=vals();
+    var v=bir?(function(){ var b=VY.num(wf.bedel.value), t=VY.num(wf.toplam.value), o=VY.num(wf.odenen.value), a=VY.num(wf.aylik.value);
+      return {cash:b,down:b,months:Math.max(0,t-o),monthly:a,devir:{kurum:wf.kurum.value,kurumAdi:wf.kurumAdi.value.trim(),bedel:b,toplam:t,odenen:o,aylik:a,
+        pesinat:(wf.querySelector('[name=pesinat]:checked')||{}).value,artis:wf.artis.value,guncel:new Date().toLocaleDateString('tr-TR',{month:'long',year:'numeric'}),belge:wf.belge.checked}}; })():vals();
     return {id:Date.now(),title:wf.title.value.trim(),type:wf.type.value,city:wf.city.value,district:wf.district.value.trim(),seller:wf.seller.value,
       sellerName:u.firma||u.name,verified:false,cash:v.cash,down:v.down,months:v.months,monthly:v.monthly,delivery:wf.delivery.value,
       project:wf.delivery.value!=='Hemen teslim',img:photos.slice(0,1),m2:VY.num(wf.m2.value),rooms:wf.rooms.value||'—',desc:wf.desc.value.trim(),
-      finance:wf.finance.value,status:'İncelemede',date:new Date().toISOString()};
+      finance:bir?'Devir':wf.finance.value,devir:v.devir,status:'İncelemede',date:new Date().toISOString()};
   }
   function preview(){ document.getElementById('preview').innerHTML=VY.card(build()).replace(/href="ilan\.html[^"]*"/g,'href="#" onclick="return false"'); }
   function check(n){
     var s=steps[n], ok=VY.validate(s);
     if(n===0){ var c=!!wf.querySelector('[name=seller]:checked'); s.querySelector('.check-wrap').classList.toggle('err',!c); ok=ok&&c; }
-    if(n===2) ok=ok&&calc();
-    if(n===3){ var rf=document.getElementById('ruhsat-f'), need=wf.delivery.value!=='Hemen teslim'&&!wf.ruhsat.value.trim(); rf.classList.toggle('err',need); if(need&&ok)wf.ruhsat.focus(); ok=ok&&!need; }
+    if(n===2) ok=ok&&(bir?dcalc():calc());
+    if(n===3){ var rf=document.getElementById('ruhsat-f'), need=!bir&&wf.delivery.value!=='Hemen teslim'&&!wf.ruhsat.value.trim(); rf.classList.toggle('err',need); if(need&&ok)wf.ruhsat.focus(); ok=ok&&!need; }
     return ok;
   }
   wf.addEventListener('submit',function(e){

@@ -6,7 +6,7 @@
 <title>Hesabım – vadeyleal.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261218d">
+<link rel="stylesheet" href="assets/site.css?v=20261218g">
 <style>
 .prof{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .prof .av{width:56px;height:56px;border-radius:50%;background:var(--acik-mavi);color:var(--mavi);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
@@ -39,8 +39,8 @@
 <header id="site-header"></header>
 <main class="page" id="main"></main>
 <footer id="site-footer"></footer>
-<script src="assets/data.js?v=20261218d"></script>
-<script src="assets/app.js?v=20261218d"></script>
+<script src="assets/data.js?v=20261218g"></script>
+<script src="assets/app.js?v=20261218g"></script>
 <script>
 (function(){
   if(!VY.requireLogin('hesabim.html')) return;
@@ -75,7 +75,7 @@
     if(tab==='ilanlarim'){
       p.innerHTML=mine.length?mine.map(function(l,i){
         return '<div class="row"><div style="display:flex;gap:12px;align-items:center">'+(l.img&&l.img[0]?'<img class="thumb" src="'+l.img[0]+'" alt="">':'<span class="thumb"></span>')+
-          '<div><div class="t">'+e(l.title)+'</div><div class="note">'+e(l.city+', '+l.district)+' · '+VY.tl(l.monthly)+' / ay · '+l.months+' ay</div>'+(l.fee?'<div class="note">Yayın süresi '+e(l.fee.sure)+' · '+VY.tl(l.fee.tutar)+' tek seferlik ödendi</div>':'')+'</div></div>'+
+          '<div><div class="t">'+e(l.title)+'</div><div class="note">'+e(l.city+', '+l.district)+' · '+VY.tl(l.monthly)+' / ay · '+(l.devir?'kalan '+l.months+' taksit':l.months+' ay')+'</div>'+(l.fee?'<div class="note">Yayın süresi '+e(l.fee.sure)+' · '+VY.tl(l.fee.tutar)+' tek seferlik ödendi</div>':'')+'</div></div>'+
           '<div style="display:flex;gap:8px;align-items:center"><span class="status">'+e(l.status)+'</span><button type="button" class="btn btn-line btn-sm" data-del="'+i+'">Sil</button></div></div>';
       }).join(''):'<div class="empty"><h2>Henüz ilanın yok</h2><p>Vadeli satış yapıyorsan ilk ilanını birkaç dakikada verebilirsin.</p><a class="btn btn-primary" href="ilan-ver.html">İlan Ver</a></div>';
     } else if(tab==='basvurular'){
