@@ -1,6 +1,6 @@
 /* vadeyleal Rehber: yazılar (genel bilgilendirme; hukuki danışmanlık değildir) */
 window.VY_BLOG = [
-  { slug: 'projeden-vadeli-ev', title: 'Projeden vadeli ev alırken 6 kritik kontrol', date: '18 Aralık 2026', img: 'images/daire-ankara.jpg',
+  { slug: 'projeden-vadeli-ev', title: 'Projeden vadeli ev alırken 6 kritik kontrol', date: '18 Aralık 2026', img: 'images/ilan-d2.jpg',
     ozet: 'Maketten ya da inşaatı süren bir projeden vadeli konut alırken sözleşmeden önce bakman gerekenler.',
     body: [
       ['p', 'İnşaatı süren bir projeden konut alıp bedelini teslimden önce, peşin ya da taksitle ödüyorsan yaptığın sözleşme bir “ön ödemeli konut satış sözleşmesi”dir. Bu satışlar 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Ön Ödemeli Konut Satışları Hakkında Yönetmelik ile korunur. İmzadan önce şu altı noktayı kontrol et:'],
@@ -18,7 +18,7 @@ window.VY_BLOG = [
       ['p', 'Sözleşmeden sonraki 14 gün içinde gerekçe göstermeden ve cezai şart ödemeden cayabilirsin. Cayma bildirimi satıcıya noter aracılığıyla yapılır.'],
       ['note', 'Bu yazı genel bilgilendirme amaçlıdır, hukuki danışmanlık değildir. Sözleşme imzalamadan önce bir avukata danışmanı öneririz.']
     ] },
-  { slug: 'vade-farki-nasil-hesaplanir', title: 'Vade farkı nasıl hesaplanır?', date: '18 Aralık 2026', img: 'images/daire-kayseri.jpg',
+  { slug: 'vade-farki-nasil-hesaplanir', title: 'Vade farkı nasıl hesaplanır?', date: '18 Aralık 2026', img: 'images/ilan-c7.jpg',
     ozet: 'Peşin fiyat, peşinat ve aylık taksitle bir ilanın gerçekte sana kaça mal olduğunu iki adımda bul.',
     body: [
       ['p', 'Vadeli bir ilanda en çok göze çarpan rakam aylık taksittir. Ama asıl karşılaştırman gereken, toplamda ne ödeyeceğindir.'],
@@ -31,7 +31,7 @@ window.VY_BLOG = [
       ['p', 'vadeyleal.com’daki her ilanda vadeli toplam ve vade farkı otomatik hesaplanır. Ana sayfadaki aramada aylık bütçeni ve peşinatını yazarak sana uyan ilanları bulabilirsin.'],
       ['note', 'Örnekteki rakamlar açıklama amaçlıdır.']
     ] },
-  { slug: 'eids-nedir', title: 'İlanlarda e-Devlet doğrulaması (EİDS) nedir?', date: '18 Aralık 2026', img: 'images/hero-sehir.jpg',
+  { slug: 'eids-nedir', title: 'İlanlarda e-Devlet doğrulaması (EİDS) nedir?', date: '18 Aralık 2026', img: 'images/ilan-a6.jpg',
     ozet: 'Ticaret Bakanlığı’nın Elektronik İlan Doğrulama Sistemi ile ilanı kimlerin verebildiğini ve bunun sana faydasını anlattık.',
     body: [
       ['p', 'EİDS (Elektronik İlan Doğrulama Sistemi), internette yayımlanan taşınmaz ilanlarında ilanı verenin kimliğini ve o taşınmazı pazarlama yetkisini doğrulayan Ticaret Bakanlığı sistemidir. İlan siteleri bu sisteme bağlanarak her ilanı doğrular.'],
