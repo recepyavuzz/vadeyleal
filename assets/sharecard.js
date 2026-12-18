@@ -130,7 +130,7 @@
     var mw = ctx.measureText(d.monthly).width;
     font(ctx, 600, 40 * s); ctx.fillText('/ ay', m + 52 * s + mw, y - cardH + 112 * s);
     font(ctx, 400, 32 * s); ctx.fillStyle = C.acik;
-    ctx.fillText('Peşinat ' + d.down + '  ·  ' + d.months + ' ay vade', m + 40 * s, y - cardH + 164 * s);
+    ctx.fillText(d.sub || ('Peşinat ' + d.down + '  ·  ' + d.months + ' ay vade'), m + 40 * s, y - cardH + 164 * s);
     y -= cardH + 30 * s;
     // özellikler
     if (o.feat && d.feats.length) {
@@ -186,7 +186,7 @@
       // şerit
       var bandY = Math.max(ph - 40 * s, 0);
       if (top - bandY > 140 * s) {
-        font(ctx, 800, 58 * s); var t = d.months + ' AY TAKSİTLE';
+        font(ctx, 800, 58 * s); var t = d.band || (d.months + ' AY TAKSİTLE');
         var bw = ctx.measureText(t).width + 70 * s;
         ctx.fillStyle = '#FFD54A'; rr(ctx, m, bandY, bw, 96 * s, 18 * s); ctx.fill();
         ctx.fillStyle = C.lacivert; ctx.textBaseline = 'middle'; ctx.fillText(t, m + 35 * s, bandY + 50 * s); ctx.textBaseline = 'alphabetic';

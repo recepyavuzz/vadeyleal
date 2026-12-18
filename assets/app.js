@@ -25,6 +25,15 @@
     var diff = total - l.cash;
     return { total: total, diff: diff, pct: l.cash ? diff / l.cash * 100 : 0, rest: l.cash - l.down };
   }
+  function isDevir(l) { return !!(l && l.devir); }
+  function devirInfo(l) {
+    var d = l.devir || {}, D = window.VY_DEVIR || { kurum: {}, artis: {}, pesinat: {} };
+    var kalan = Math.max(0, (d.toplam || 0) - (d.odenen || 0));
+    return { bedel: d.bedel || 0, toplam: d.toplam || 0, odenen: d.odenen || 0, kalan: kalan, aylik: d.aylik || 0,
+      kurum: d.kurumAdi || D.kurum[d.kurum] || '', kurumTip: D.kurum[d.kurum] || '', artis: D.artis[d.artis] || '', artar: d.artis && d.artis !== 'sabit',
+      pesinat: D.pesinat[d.pesinat] || '', guncel: d.guncel || '', belge: !!d.belge,
+      kalanBugun: kalan * (d.aylik || 0), oran: d.toplam ? Math.round((d.odenen || 0) / d.toplam * 100) : 0 };
+  }
   function pct(p) { return '%' + (Math.round(p * 10) / 10).toLocaleString('tr-TR'); }
   function allListings() { return window.VY_LISTINGS || []; }
   function byId(id) { id = Number(id); return allListings().filter(function (l) { return l.id === id; })[0]; }
@@ -91,9 +100,14 @@
       '</div>' +
       '<div class="lc-body">' +
         '<div><a class="lc-title" href="ilan.html?id=' + l.id + '">' + esc(l.title) + '</a><div class="lc-place">' + esc(l.city + ', ' + l.district) + '</div></div>' +
+        (isDevir(l) ? (function (d) {
+          return '<div class="lc-price"><b>' + tl(d.aylik) + '</b><span>/ ay · kalan ' + d.kalan + '</span></div>' +
+            '<div class="lc-facts"><div><small>Devir bedeli</small><strong>' + tl(d.bedel) + '</strong></div><div><small>Ödenen taksit</small><strong>' + d.odenen + ' / ' + d.toplam + '</strong></div></div>' +
+            '<div class="lc-fin">' + esc(d.kurumTip + ' devri · ' + l.delivery) + (d.artar ? ' · Taksit artışlı' : '') + '</div>';
+        })(devirInfo(l)) :
         '<div class="lc-price"><b>' + tl(l.monthly) + '</b><span>/ ay · ' + l.months + ' ay</span></div>' +
         '<div class="lc-facts"><div><small>Peşinat</small><strong>' + tl(l.down) + '</strong></div><div><small>Vadeli toplam</small><strong>' + tl(c.total) + '</strong></div></div>' +
-        '<div class="lc-fin">' + esc(l.delivery) + ' · Vade farkı ' + pct(c.pct) + '</div>' +
+        '<div class="lc-fin">' + esc(l.delivery) + ' · Vade farkı ' + pct(c.pct) + '</div>') +
         '<a class="btn btn-line btn-block" href="ilan.html?id=' + l.id + '">Detaylı incele</a>' +
       '</div></article>';
   }
@@ -236,7 +250,7 @@
     }
   }
 
-  window.VY = { store: store, tl: tl, num: num, esc: esc, qs: qs, calc: calc, pct: pct, all: allListings, byId: byId,
+  window.VY = { store: store, tl: tl, num: num, esc: esc, qs: qs, calc: calc, pct: pct, isDevir: isDevir, devirInfo: devirInfo, all: allListings, byId: byId,
     sellerName: sellerName, card: card, ico: ico, I: I, user: user, requireLogin: requireLogin, favs: favs, isFav: isFav,
     toast: toast, openModal: openModal, closeModal: closeModal, validate: validate };
 

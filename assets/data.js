@@ -57,10 +57,17 @@ window.VY_LISTINGS = [
     features: ['Asansör', 'Güvenlik', 'Toplantı odası'],
     desc: 'İş merkezinde, metroya yürüme mesafesinde ofis.' },
   { id: 109, title: '2+1 Kooperatif hissesi', type: 'konut', city: 'Kocaeli', district: 'İzmit', seller: 'devren', sellerName: 'Recep Y.', verified: true,
-    cash: 1650000, down: 650000, months: 36, monthly: 31000, delivery: 'Teslim 2027', project: true, img: ['images/daire-ankara.jpg', 'images/daire-kayseri.jpg', 'images/hero-sehir.jpg'],
+    cash: 650000, down: 650000, months: 36, monthly: 31000, delivery: 'Teslim 2027', project: true, img: ['images/daire-ankara.jpg', 'images/daire-kayseri.jpg', 'images/hero-sehir.jpg'],
+    devir: { kurum: 'kooperatif', kurumAdi: 'Örnek Konut Yapı Kooperatifi', bedel: 650000, toplam: 60, odenen: 24, aylik: 31000, pesinat: 'odendi', artis: 'yillik', guncel: 'Aralık 2026', belge: true },
     m2: 105, rooms: '2+1', floor: '—', age: 'Yeni (proje)', heating: 'Doğalgaz kombi',
     features: ['Kooperatif hissesi', 'Devir yönetim kuruluna bildirilir'],
-    desc: 'Kooperatif hissesinin devri. Devir işlemi kooperatif yönetim kuruluna bildirimle yapılır; kalan aidat ve ödemeler ilanda belirtilen plana göredir.' },
+    desc: 'Kooperatif hissemi devrediyorum. Peşinat ve 24 taksit ödendi, kalan taksitleri alıcı kooperatife öder. Devir kooperatif yönetim kurulunun onayıyla yapılır.' },
+  { id: 114, title: 'TOKİ 2+1 Daire, 90 m²', type: 'konut', city: 'Kayseri', district: 'Talas', seller: 'devren', sellerName: 'Mehmet K.', verified: true,
+    cash: 420000, down: 420000, months: 202, monthly: 9850, delivery: 'Teslim 2027', project: true, img: ['images/daire-kayseri.jpg', 'images/hero-sehir.jpg'],
+    devir: { kurum: 'toki', kurumAdi: 'TOKİ', bedel: 420000, toplam: 240, odenen: 38, aylik: 9850, pesinat: 'odendi', artis: 'toki', guncel: 'Aralık 2026', belge: true },
+    m2: 90, rooms: '2+1', floor: '3. kat', age: 'Yeni (proje)', heating: 'Doğalgaz kombi',
+    features: ['TOKİ projesi', 'Peşinat ödendi', '38 taksit ödendi'],
+    desc: 'TOKİ hak sahipliğimi devrediyorum. Peşinat ve 38 taksit ödendi. Taksitler TOKİ’nin belirlediği şekilde Ocak ve Temmuz aylarında güncellenir. Devir işlemi TOKİ’nin kurallarına göre yapılır.' },
   { id: 110, title: '4+1 Daire, 180 m²', type: 'konut', city: 'Kayseri', district: 'Melikgazi', seller: 'insaat', sellerName: 'Örnek Yapı A.Ş.', verified: true,
     cash: 4600000, down: 1600000, months: 60, monthly: 61000, delivery: 'Teslim 2027', project: true, img: ['images/daire-kayseri.jpg', 'images/daire-ankara.jpg', 'images/hero-sehir.jpg'],
     m2: 180, rooms: '4+1', floor: '7. kat', age: 'Yeni (proje)', heating: 'Yerden ısıtma',
@@ -77,6 +84,18 @@ window.VY_LISTINGS = [
     features: ['Uzun vade', 'Düşük peşinat', 'Site içinde'],
     desc: 'Nestup360 aracılığıyla, müteahhidin vadeli satışa sunduğu projede 2+1 daire. Ödeme planı satıcı tarafından belirlenmiştir.' }
 ];
+
+/* bireysel devir ilanları: kurum ve taksit artış tipleri */
+window.VY_DEVIR = {
+  kurum: { toki: 'TOKİ', kooperatif: 'Kooperatif', muteahhit: 'Müteahhit sözleşmesi', emlakkonut: 'Emlak Konut', diger: 'Diğer' },
+  artis: {
+    toki: 'Ocak ve Temmuz’da, sözleşmedeki endekse göre (çoğunlukla memur maaş artışı)',
+    yillik: 'Yılda bir, kooperatif genel kurulunun kararıyla',
+    sabit: 'Sabit taksit, artış yok',
+    diger: 'Sözleşmeye göre (açıklamada yazıyor)'
+  },
+  pesinat: { odendi: 'Ödendi', kismen: 'Kısmen ödendi', odenmedi: 'Ödenmedi', yok: 'Peşinat yok' }
+};
 
 /* bireysel ilan ücreti: tek seferlik, otomatik yenilenmez (örnek tutar) */
 window.VY_FEE = { sure: '1 ay', gun: 30, tutar: 299 };
