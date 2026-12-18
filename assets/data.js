@@ -11,6 +11,7 @@ window.VY_TYPES = { konut: 'Konut', isyeri: 'İşyeri', arsa: 'Arsa' };
 
 window.VY_LISTINGS = [
   { id: 113, title: 'Havuzlu sitede 2+1 Daire, 110 m²', type: 'konut', city: 'İstanbul', district: 'Çekmeköy', seller: 'emlak', sellerName: 'Nestup360', sellerLogo: 'images/logos/nestup360.png', verified: true,
+    agent: { name: 'Vahit Yıldırım', photo: 'images/danisman-vahit.jpg', tel: '0 (544) 944 50 58', yetki: '3800779' },
     cash: 6900000, down: 2000000, months: 60, monthly: 98000, delivery: 'Hemen teslim', project: false,
     img: ['images/eltes-bloklar.jpg', 'images/eltes-salon.jpg', 'images/eltes-oda.jpg', 'images/eltes-banyo.jpg', 'images/eltes-giris.jpg', 'images/eltes-havuz.jpg', 'images/eltes-spor.jpg'],
     m2: 110, rooms: '2+1', floor: 'Ara kat', age: 'İkinci el', heating: 'Radyatörlü',
@@ -79,6 +80,7 @@ window.VY_LISTINGS = [
     features: ['Tır girişine uygun', 'Yüksek tavan'],
     desc: 'Sanayi bölgesinde, lojistiğe uygun depo.' },
   { id: 112, title: '2+1 Daire, 90 m²', type: 'konut', city: 'Kayseri', district: 'Talas', seller: 'emlak', sellerName: 'Nestup360', sellerLogo: 'images/logos/nestup360.png', verified: true,
+    agent: { name: 'Vahit Yıldırım', photo: 'images/danisman-vahit.jpg', tel: '0 (544) 944 50 58', yetki: '3800779' },
     cash: 1580000, down: 160000, months: 120, monthly: 16500, delivery: 'Teslim 2028', project: true, img: ['images/ilan-d1.jpg', 'images/ilan-d3.jpg', 'images/ilan-d4.jpg', 'images/ilan-d6.jpg', 'images/ilan-d7.jpg'],
     m2: 90, rooms: '2+1', floor: '—', age: 'Yeni (proje)', heating: 'Doğalgaz kombi',
     features: ['Uzun vade', 'Düşük peşinat', 'Site içinde'],
