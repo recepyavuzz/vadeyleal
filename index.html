@@ -117,13 +117,78 @@
 @media (max-width:760px){.pj-track{grid-auto-columns:82%;margin:0 -16px;padding:2px 16px 8px;scroll-padding:0 16px}.pj-arr{display:none}}
 @media (max-width:900px){.sform .btn{grid-column:1/-1}}
 @media (max-width:760px){.hero-sec{padding:12px 12px 0}.hero{border-radius:22px}.hero-in{padding:28px 16px 22px}.hero h1{font-size:36px}.rot{width:200px;height:52px;font-size:29px}.block{padding:32px 16px 8px}.cta{padding:26px}}
+
+/* Üst banner (deneme) */
+.bn-sec{padding:16px 24px 0}
+.bn{position:relative;max-width:1392px;margin:0 auto;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--cizgi)}
+.bn-track{display:flex;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.bn-s{flex:0 0 100%;display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,38%);min-height:176px;color:var(--lacivert);text-decoration:none}
+.bn-s:hover{color:var(--lacivert)}
+.bn-brand{background:var(--lacivert);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;font-size:14px;color:#fff;text-align:center}
+.bn-logo{width:84px;height:84px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;padding:9px;box-sizing:border-box}
+.bn-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.bn-logo .ini{font-size:28px;font-weight:800;color:var(--mavi)}
+.bn-brand small{font-size:12px;font-weight:600;color:#C5D2E8}
+.bn-txt{padding:18px 28px;display:flex;flex-direction:column;justify-content:center;gap:5px;background:var(--bn-bg,#EEF4FF)}
+.bn-kick{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#C2410C}
+.bn-txt h2{margin:0;font-size:26px;line-height:1.1;font-weight:800;letter-spacing:-.6px}
+.bn-meta{font-size:14px;color:var(--metin-2)}
+.bn-pay{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:2px}
+.bn-pay b{font-size:21px;font-weight:800;color:var(--mavi)}
+.bn-pay b small{font-size:13px;font-weight:600;color:var(--metin-2)}
+.bn-pay span{font-size:13px;color:var(--metin-2)}
+.bn-cta{background:var(--lacivert);color:#fff;font-weight:700;font-size:14px;border-radius:10px;padding:9px 14px;margin-left:auto}
+.bn-img{position:relative;background:#DCE5F2;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);margin-left:-8px}
+.bn-pay .bn-cta{color:#fff;font-size:14px}
+.bn-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bn-arr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(10,31,68,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--lacivert);z-index:2}
+.bn-prev{left:12px}.bn-next{right:12px}
+.bn-dots{position:absolute;right:20px;bottom:14px;display:flex;gap:6px;z-index:2}
+.bn-dots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:rgba(255,255,255,.7);cursor:pointer;box-shadow:0 0 0 1px rgba(10,31,68,.15)}
+.bn-dots button[aria-current=true]{width:24px;background:#fff}
+@media (max-width:900px){.bn-s{grid-template-columns:130px minmax(0,1fr) minmax(0,32%)}.bn-logo{width:70px;height:70px}.bn-txt{padding:16px 20px}.bn-txt h2{font-size:22px}.bn-cta{margin-left:0}}
+@media (max-width:760px){.bn-sec{padding:12px 12px 0}.bn{border-radius:20px}
+.bn-s{grid-template-columns:118px minmax(0,1fr);grid-template-rows:auto;min-height:0}
+.bn-img{grid-row:1;grid-column:1;clip-path:none;margin:0}
+.bn-brand{display:none}
+.bn-txt{grid-row:1;grid-column:2;padding:10px 14px 20px 12px;gap:3px}
+.bn-kick{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bn-txt h2{font-size:17px}.bn-meta{display:none}.bn-pay span{display:none}.bn-pay b{font-size:17px}.bn-pay b small{font-size:11.5px}
+.bn-mlogo{position:absolute;left:6px;top:6px;width:36px;height:36px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;padding:4px;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.bn-mlogo img{max-width:100%;max-height:100%;object-fit:contain}.bn-mlogo .ini{font-size:13px;font-weight:800;color:var(--mavi)}
+.bn-cta{display:none}
+.bn-arr{display:none}.bn-dots{right:12px;bottom:7px}.bn-dots button{width:6px;height:6px}.bn-dots button[aria-current=true]{width:16px}.bn-dots button{background:rgba(10,31,68,.25);box-shadow:none}.bn-dots button[aria-current=true]{background:var(--mavi)}}
+@media (min-width:761px){.bn-mlogo{display:none}}
+@media (prefers-reduced-motion:reduce){.bn-track{transition:none}}
+
+/* Banner varken açık arama alanı */
+.bn{max-width:1152px}
+@media (min-width:901px){.bn-s{grid-template-columns:150px minmax(0,1fr) minmax(0,33%)}.bn-txt{padding:16px 22px}.bn-pay{flex-wrap:nowrap}.bn-pay b{white-space:nowrap}.bn-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.hero.light{background:transparent;color:var(--lacivert);border-radius:0;overflow:visible;max-width:1152px}
+.hero.light>img,.hero.light .hero-shade{display:none}
+.hero.light .hero-in{padding:26px 0 4px;gap:10px}
+.hero.light h1{font-size:34px}
+.hero.light .rot{width:190px;height:48px;font-size:27px;color:#fff}
+.hero.light p.lead{color:var(--metin-2);font-size:15px}
+.hero.light .stab{background:#E2E9F4;color:var(--lacivert)}
+.hero.light .stab[aria-pressed="true"]{background:#fff;box-shadow:0 -1px 0 var(--cizgi),1px 0 0 var(--cizgi),-1px 0 0 var(--cizgi)}
+.hero.light .sform{border:1px solid var(--cizgi);box-shadow:0 8px 24px rgba(10,31,68,.08);border-top-left-radius:0}
+@media (max-width:760px){.hero.light .hero-in{padding:18px 4px 0}.hero.light h1{font-size:27px;gap:6px 8px}.hero.light .rot{width:150px;height:40px;font-size:22px}.hero.light p.lead{font-size:14px}}
 </style>
 </head>
 <body data-page="ana">
 <header id="site-header"></header>
 
+<section class="bn-sec" aria-label="Öne çıkan projeler ve firmalar">
+<div class="bn" id="bn">
+<div class="bn-track" id="bn-track"></div>
+<button type="button" class="bn-arr bn-prev" id="bn-prev" aria-label="Önceki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" class="bn-arr bn-next" id="bn-next" aria-label="Sonraki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<div class="bn-dots" id="bn-dots"></div>
+</div>
+</section>
+
 <section class="hero-sec">
-<div class="hero">
+<div class="hero light">
 <img src="images/hero-sehir.jpg" alt="">
 <div class="hero-shade" aria-hidden="true"></div>
 <div class="hero-in">
@@ -154,11 +219,6 @@
 <p style="margin:12px 0 0;font-size:13px;color:var(--metin-3)">İlanlar ve rakamlar örnektir.</p>
 </section>
 
-<section class="block">
-<div class="sec-head"><div><h2>Öne çıkan vadeli projeler</h2><p>Ruhsatlı projelerde aylık taksit ve peşinat baştan belli.</p></div>
-<div class="pj-nav"><a href="ilanlar.html?teslim=proje" style="font-weight:600">Tüm projeler →</a><button type="button" class="pj-arr" id="pj-prev" aria-label="Önceki projeler"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="pj-arr" id="pj-next" aria-label="Sonraki projeler"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
-<div class="pj-track" id="projeler" tabindex="0" aria-label="Öne çıkan vadeli projeler"></div>
-</section>
 
 <section class="block">
 <div class="sec-head"><div><h2>Çözüm ortaklarımız</h2><p>Vadeli satış yapan bankalar, GYO’lar, inşaat şirketleri ve emlak ofisleri.</p></div>
@@ -237,6 +297,49 @@
     t.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
   }
   projeler();
+
+  (function banner(){
+    var tr=document.getElementById('bn-track'); if(!tr||!window.VY_PROJECTS) return;
+    var bgs=['#EEF4FF','#FFF6E5','#EAF6EF','#F3EEFF','#FDEFEA'];
+    function ini(n){ return n.split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join('').toLocaleUpperCase('tr-TR'); }
+    function logo(src,name){ return src?'<img src="'+src+'" alt="'+VY.esc(name)+' logosu">':'<span class="ini" aria-hidden="true">'+VY.esc(ini(name))+'</span>'; }
+    var S=[];
+    VY_PROJECTS.forEach(function(p){ var l=VY.byId(p.id); if(!l) return;
+      S.push({href:'ilan.html?id='+l.id, img:p.img, alt:p.name, kick:'Öne çıkan proje · '+l.city+' / '+l.district, h:p.name,
+        meta:p.units+' · '+p.m2+' · Teslim '+p.teslim, mon:l.monthly, sub:'%'+Math.round(l.down/l.cash*100)+' peşinat · '+l.months+' aya kadar vade',
+        seller:l.sellerName, logo:l.sellerLogo, type:'Proje sahibi', cta:'Ödeme planını gör'}); });
+    var al=VY.all().filter(function(l){return l.sellerName==='Albaraka Türk';});
+    if(al.length){ var m=Math.min.apply(null,al.map(function(l){return l.monthly;}));
+      S.splice(1,0,{href:'ilanlar.html?firma='+encodeURIComponent('Albaraka Türk'), img:'images/ilan-c2.jpg', alt:'Albaraka Türk vadeli konut', kick:'Katılım bankası', h:'Albaraka Türk’ten vadeli konut, işyeri ve arsa',
+        meta:al.length+' vadeli ilan · Bankanın kendi mülkleri', mon:m, sub:'Satıcıdan doğrudan, aracısız', seller:'Albaraka Türk', logo:'images/logos/albaraka.png', type:'Katılım bankası', cta:'İlanlarını gör'}); }
+    tr.innerHTML=S.map(function(x,i){
+      return '<a class="bn-s" href="'+x.href+'" style="--bn-bg:'+bgs[i%bgs.length]+'" aria-roledescription="slayt" aria-label="'+(i+1)+' / '+S.length+': '+VY.esc(x.h)+'">'+
+        '<div class="bn-brand"><div class="bn-logo">'+logo(x.logo,x.seller)+'</div><div>'+VY.esc(x.seller)+'<br><small>'+VY.esc(x.type)+'</small></div></div>'+
+        '<div class="bn-txt"><span class="bn-kick">'+VY.esc(x.kick)+'</span><h2>'+VY.esc(x.h)+'</h2><div class="bn-meta">'+VY.esc(x.meta+' · '+x.sub)+'</div>'+
+        '<div class="bn-pay"><b>'+VY.tl(x.mon)+' <small>/ ay’dan başlayan</small></b><span class="bn-cta">'+VY.esc(x.cta)+' →</span></div></div>'+
+        '<div class="bn-img"><img src="'+x.img+'" alt="'+VY.esc(x.alt)+'"'+(i?' loading="lazy"':'')+'><span class="bn-mlogo">'+logo(x.logo,x.seller)+'</span></div></a>';
+    }).join('');
+    var dots=document.getElementById('bn-dots'), i=0, n=S.length, timer=null;
+    dots.innerHTML=S.map(function(_,k){return '<button type="button" aria-label="'+(k+1)+'. slayt"></button>';}).join('');
+    var slides=tr.children;
+    function show(k){ i=(k+n)%n; tr.style.transform='translateX(-'+(i*100)+'%)';
+      [].forEach.call(dots.children,function(d,j){d.setAttribute('aria-current',j===i);});
+      [].forEach.call(slides,function(s,j){ if(j===i){s.removeAttribute('aria-hidden');s.removeAttribute('tabindex');} else {s.setAttribute('aria-hidden','true');s.setAttribute('tabindex','-1');} }); }
+    [].forEach.call(dots.children,function(d,j){d.onclick=function(){show(j);restart();};});
+    document.getElementById('bn-prev').onclick=function(){show(i-1);restart();};
+    document.getElementById('bn-next').onclick=function(){show(i+1);restart();};
+    var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+    function start(){ if(rm&&rm.matches) return; timer=setInterval(function(){show(i+1);},5000); }
+    function stop(){ clearInterval(timer); timer=null; }
+    function restart(){ stop(); start(); }
+    var bn=document.getElementById('bn');
+    bn.addEventListener('mouseenter',stop); bn.addEventListener('mouseleave',start);
+    bn.addEventListener('focusin',stop); bn.addEventListener('focusout',start);
+    var x0=null; tr.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    tr.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40){show(i+(dx<0?1:-1));restart();} x0=null; });
+    if(rm&&rm.addEventListener) rm.addEventListener('change',function(){ rm.matches?stop():start(); });
+    show(0); start();
+  })();
   function carousel(t,pv,nx,item){
     function upd(){ pv.disabled=t.scrollLeft<=4; nx.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4; }
     function go(d){ var c=t.querySelector(item); t.scrollBy({left:d*(c?c.offsetWidth+16:300),behavior:'smooth'}); }
