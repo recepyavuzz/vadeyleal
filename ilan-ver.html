@@ -6,7 +6,7 @@
 <title>İlan Ver – vadeyleal.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261218i">
+<link rel="stylesheet" href="assets/site.css?v=20261231a">
 <style>
 .wiz{max-width:760px;margin:0 auto}
 .prog{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 22px;padding:0;list-style:none}
@@ -87,7 +87,7 @@
 </div>
 <div class="calc" aria-live="polite"><div><small>Kalan tutar</small><strong id="c-rest">–</strong></div><div><small>Vadeli toplam</small><strong id="c-total">–</strong></div><div><small>Vade farkı</small><strong id="c-diff">–</strong></div></div>
 <div class="warn" id="c-warn"></div>
-<label class="field">Finansman şekli<select class="select" name="finance"><option>Satıcıdan doğrudan vadeli</option><option>Katılım bankası finansmanıyla</option><option>Banka finansmanıyla</option></select></label>
+<input type="hidden" name="finance" value="Satıcıdan doğrudan vadeli">
 </section>
 
 <template id="tpl-devir">
@@ -145,9 +145,9 @@
 </div>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/data.js?v=20261218i"></script>
-<script src="assets/iller.js?v=20261218i"></script>
-<script src="assets/app.js?v=20261218i"></script>
+<script src="assets/data.js?v=20261231a"></script>
+<script src="assets/iller.js?v=20261231a"></script>
+<script src="assets/app.js?v=20261231a"></script>
 <script>
 (function(){
   if(!VY.requireLogin('ilan-ver.html')) return;
@@ -167,7 +167,7 @@
     return '<label class="opt"><input type="radio" name="seller" value="'+k+'"'+(def?' checked':'')+'>'+VY_SELLERS[k].name+'<small>'+VY_SELLERS[k].desc+'</small></label>';
   }).join('');
   if(bir){
-    document.querySelector('#sopts').insertAdjacentHTML('afterend','<p class="note" style="margin:12px 0 0;font-size:14px">Bireysel üyeler kendi mülkleri için 1 ilan verebilir. Banka, GYO, inşaat şirketi ya da emlak ofisiysen <a href="uye-ol.html?tip=kurumsal">kurumsal üye ol</a>.</p>');
+    document.querySelector('#sopts').insertAdjacentHTML('afterend','<p class="note" style="margin:12px 0 0;font-size:14px">Bireysel üyeler kendi mülkleri için 1 ilan verebilir. GYO, inşaat şirketi ya da emlak ofisiysen <a href="uye-ol.html?tip=kurumsal">kurumsal üye ol</a>.</p>');
     var pg=document.getElementById('prog'); pg.classList.add('six'); pg.insertAdjacentHTML('beforeend','<li>Ödeme</li>');
     document.getElementById('fee-sure').textContent=F.sure+'lık yayın'; document.getElementById('fee-amt').textContent=VY.tl(F.tutar);
     document.getElementById('fee-gun').textContent='İlanın '+F.gun+' gün boyunca yayında kalır.';

@@ -6,7 +6,7 @@
 <title>Hesabım – vadeyleal.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261218i">
+<link rel="stylesheet" href="assets/site.css?v=20261231a">
 <style>
 .prof{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .prof .av{width:56px;height:56px;border-radius:50%;background:var(--acik-mavi);color:var(--mavi);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
@@ -39,8 +39,8 @@
 <header id="site-header"></header>
 <main class="page" id="main"></main>
 <footer id="site-footer"></footer>
-<script src="assets/data.js?v=20261218i"></script>
-<script src="assets/app.js?v=20261218i"></script>
+<script src="assets/data.js?v=20261231a"></script>
+<script src="assets/app.js?v=20261231a"></script>
 <script>
 (function(){
   if(!VY.requireLogin('hesabim.html')) return;
@@ -50,7 +50,7 @@
   var PLANS=[['Başlangıç','₺2.500','/ ay',['10 aktif ilan','Firma mağaza sayfası','Başvuru bildirimleri']],
     ['Profesyonel','₺7.500','/ ay',['40 aktif ilan','Proje sayfaları','Ayda 3 öne çıkarma','Aylık başvuru raporu'],1],
     ['Kurumsal','₺20.000','/ ay',['Sınırsız ilan','Ana sayfa vitrini','Detaylı raporlama','Öncelikli destek']],
-    ['Bankalar','Özel','yıllık sözleşme',['Sınırsız ilan','Toplu ilan aktarımı','Finansman yönlendirme']]];
+    ['Büyük projeler','Özel','yıllık sözleşme',['Sınırsız ilan','Toplu ilan aktarımı','Proje sayfası']]];
   function paketler(){
     return '<div class="cur"><span>Mevcut paketiniz: <b>'+e(u.paket||'Lansman')+'</b>'+((u.paket||'Lansman')==='Lansman'?' · lansman döneminde ücretsiz':'')+'</span>'+(u.talep?'<span class="status">'+e(u.talep)+' paketi talep edildi</span>':'')+'</div>'+
       '<div class="plans">'+PLANS.map(function(p){

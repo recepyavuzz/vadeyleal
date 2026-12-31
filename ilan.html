@@ -6,7 +6,7 @@
 <title>İlan – vadeyleal.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261218i">
+<link rel="stylesheet" href="assets/site.css?v=20261231a">
 <style>
 .det{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"main side";gap:24px;align-items:start}
 .det-main{grid-area:main;display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -283,10 +283,10 @@ a.phone{color:var(--metin);text-decoration:none}
 </div>
 
 <footer id="site-footer"></footer>
-<script src="assets/data.js?v=20261218i"></script>
-<script src="assets/app.js?v=20261218i"></script>
-<script src="assets/qrcode.js?v=20261218i"></script>
-<script src="assets/sharecard.js?v=20261218i"></script>
+<script src="assets/data.js?v=20261231a"></script>
+<script src="assets/app.js?v=20261231a"></script>
+<script src="assets/qrcode.js?v=20261231a"></script>
+<script src="assets/sharecard.js?v=20261231a"></script>
 <script>
 {
   const l=VY.byId(VY.qs('id')), m=document.getElementById('main');
@@ -365,7 +365,7 @@ a.phone{color:var(--metin);text-decoration:none}
       '<section class="sec" id="ozellik"><h2>Özellikler</h2><div class="fcols">'+
         '<div><h3>Mülk özellikleri</h3><ul>'+l.features.map(x=>'<li>'+svg(I.check,15)+e(x)+'</li>').join('')+'</ul></div>'+
         '<div><h3>Belgeler ve doğrulama</h3><ul>'+docs.map(x=>'<li>'+svg(I.check,15)+e(x)+'</li>').join('')+'</ul></div>'+
-        '<div><h3>Satış şekli</h3><ul><li>'+svg(I.check,15)+'Vadeli satış</li><li>'+svg(I.check,15)+e(l.delivery)+'</li><li>'+svg(I.check,15)+(l.seller==='katilim'||l.seller==='banka'?'Banka/satıcı finansmanı':'Satıcıdan doğrudan')+'</li></ul></div>'+
+        '<div><h3>Satış şekli</h3><ul><li>'+svg(I.check,15)+'Vadeli satış</li><li>'+svg(I.check,15)+e(l.delivery)+'</li><li>'+svg(I.check,15)+'Satıcıdan doğrudan'+'</li></ul></div>'+
       '</div></section>'+
     '</div>'+
     '<aside class="det-side" aria-label="Satıcı">'+
