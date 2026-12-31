@@ -169,7 +169,6 @@
     ['İşyeri', 'ilanlar.html?tip=isyeri', 'isyeri'],
     ['Arsa', 'ilanlar.html?tip=arsa', 'arsa'],
     ['Projeler', 'ilanlar.html?teslim=proje', 'proje'],
-    ['Bankalardan', 'ilanlar.html?satici=banka,katilim', 'banka'],
     ['Devren satış', 'ilanlar.html?satici=devren', 'devren']
   ];
   function renderChrome() {
