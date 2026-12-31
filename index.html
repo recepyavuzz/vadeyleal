@@ -181,6 +181,33 @@
 .bn-img .bn-big img,.bn-img .bn-mlogo img{position:static;inset:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}.bn-big .ini{font-size:48px;font-weight:800;color:var(--mavi)}
 .bn-dots{flex-wrap:wrap;max-width:60%;justify-content:flex-end}
 @media (max-width:760px){.bn-big{width:96px;max-width:86%;height:64px;margin:0}.bn-big .ini{font-size:28px}.bn-dots{display:none}.bn-txt{padding-bottom:12px}.bn-mlogo:has(.bn-vy){width:auto;padding:4px 5px}}
+
+/* Hızlı arama (yeni) */
+.qs-sec{padding:16px 24px 0}
+.qs{max-width:1152px;margin:0 auto}
+.qs-form{display:grid;grid-template-columns:auto minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr) auto;align-items:center;background:#fff;border:1px solid var(--cizgi);border-radius:18px;padding:8px;box-shadow:0 8px 24px rgba(10,31,68,.07)}
+.qs-more{display:contents}
+.qs-seg{display:flex;gap:4px;background:#EEF2F8;border-radius:12px;padding:4px;margin-right:6px}
+.qs-seg .stab{min-height:44px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:var(--lacivert);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.qs-seg .stab[aria-pressed="true"]{background:#fff;color:var(--mavi);font-weight:700;box-shadow:0 1px 4px rgba(10,31,68,.15)}
+.qs-f{display:flex;flex-direction:column;gap:2px;padding:6px 14px;border-left:1px solid var(--cizgi);min-width:0;cursor:text}
+.qs-f span{font-size:12.5px;font-weight:600;color:var(--metin-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qs-f input,.qs-f select{border:0;outline:0;background:transparent;font-size:16px;font-weight:500;font-family:inherit;color:var(--lacivert);padding:2px 0;height:30px;width:100%;min-width:0}
+.qs-key input{font-weight:800;font-size:19px;color:var(--mavi)}
+.qs-key input::placeholder{color:#9AACC6;font-weight:700}
+.qs-f:focus-within{background:#F4F8FF;border-radius:10px}
+.qs-go{height:56px;padding:0 24px;margin-left:6px;border-radius:12px;font-size:16px;white-space:nowrap;gap:8px}
+.qs-chips{display:flex;align-items:center;gap:8px;padding:12px 2px 0;overflow-x:auto;scrollbar-width:none}
+.qs-chips::-webkit-scrollbar{display:none}
+.qs-chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--cizgi);color:var(--lacivert);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit}
+.qs-chip:hover{border-color:var(--mavi);color:var(--mavi)}
+@media (max-width:1100px){.qs-form{grid-template-columns:repeat(4,minmax(0,1fr))}.qs-seg{grid-column:1/-1;margin:0 0 6px}.qs-seg .stab{flex:1}.qs-key{border-left:0}.qs-go{grid-column:1/-1;margin:8px 0 0;justify-content:center}}
+@media (max-width:640px){.qs-sec{padding:12px 12px 0}.qs-form{grid-template-columns:1fr 1fr}.qs-f{padding:8px 10px;border-left:0;border-top:1px solid var(--cizgi)}.qs-key,.qs-il{grid-column:1/-1}.qs-key{border-top:0}.qs-more .qs-f+.qs-f{border-left:1px solid var(--cizgi)}.qs-chips{margin:0 -12px;padding:12px 12px 0}}
+
+.qs-title{margin:22px 0 24px;text-align:center;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.6px;color:var(--lacivert)}
+.qs-title span{color:var(--mavi)}
+.qs-title b{font-weight:800;color:#fff;background:var(--mavi);border-radius:10px;padding:0 10px 3px;white-space:nowrap}
+@media (max-width:640px){.qs-title{font-size:21px;margin:16px 0 16px}.qs-title b{border-radius:8px;padding:0 7px 2px}}
 </style>
 </head>
 <body data-page="ana">
@@ -195,28 +222,30 @@
 </div>
 </section>
 
-<section class="hero-sec">
-<div class="hero light">
-<img src="images/hero-sehir.jpg" alt="">
-<div class="hero-shade" aria-hidden="true"></div>
-<div class="hero-in">
-<h1><span class="sr">Hayalindeki evi, arsayı, dükkanı, ofisi vadeyleal!</span><span aria-hidden="true">Hayalindeki</span><span class="rot"><span class="rot-w rot-w1" aria-hidden="true"><span class="ch" style="animation-delay:0.00s">e</span><span class="ch" style="animation-delay:0.04s">v</span><span class="ch" style="animation-delay:0.08s">i</span></span><span class="rot-w rot-w2" aria-hidden="true"><span class="ch" style="animation-delay:2.00s">a</span><span class="ch" style="animation-delay:2.04s">r</span><span class="ch" style="animation-delay:2.08s">s</span><span class="ch" style="animation-delay:2.12s">a</span><span class="ch" style="animation-delay:2.16s">y</span><span class="ch" style="animation-delay:2.20s">ı</span></span><span class="rot-w rot-w3" aria-hidden="true"><span class="ch" style="animation-delay:4.00s">d</span><span class="ch" style="animation-delay:4.04s">ü</span><span class="ch" style="animation-delay:4.08s">k</span><span class="ch" style="animation-delay:4.12s">k</span><span class="ch" style="animation-delay:4.16s">a</span><span class="ch" style="animation-delay:4.20s">n</span><span class="ch" style="animation-delay:4.24s">ı</span></span><span class="rot-w rot-w4" aria-hidden="true"><span class="ch" style="animation-delay:6.00s">o</span><span class="ch" style="animation-delay:6.04s">f</span><span class="ch" style="animation-delay:6.08s">i</span><span class="ch" style="animation-delay:6.12s">s</span><span class="ch" style="animation-delay:6.16s">i</span></span></span><span aria-hidden="true">vadeyleal!</span></h1>
-<p class="lead">GYO'ların, inşaat şirketlerinin ve emlak ofislerinin vadeli sattığı konut, işyeri ve arsalar tek yerde.</p>
-<div class="search">
-<div class="stabs" role="group" aria-label="Mülk tipi">
+<section class="qs-sec" aria-labelledby="qs-h">
+<div class="qs">
+<h1 id="qs-h" class="qs-title">Hayallerine <span>rahatlıkla</span> kavuşmak için <b>vadeyleal!</b></h1>
+<form class="sform qs-form" action="ilanlar.html" method="get">
+<input type="hidden" name="tip" value="konut">
+<div class="qs-seg" role="group" aria-label="Mülk tipi">
 <button type="button" class="stab" data-tip="konut" aria-pressed="true">Konut</button>
 <button type="button" class="stab" data-tip="isyeri" aria-pressed="false">İşyeri</button>
 <button type="button" class="stab" data-tip="arsa" aria-pressed="false">Arsa</button>
 </div>
-<form class="sform" action="ilanlar.html" method="get">
-<input type="hidden" name="tip" value="konut">
-<label class="field">Aylık en fazla taksit<input class="input is-key" name="aylik" inputmode="numeric" placeholder="₺ 40.000" data-money></label>
-<label class="field">Elimdeki peşinat<input class="input" name="pesinat" inputmode="numeric" placeholder="₺ 750.000" data-money></label>
-<label class="field">İl<select class="select" name="il" id="il"></select></label>
-<label class="field">Vade<select class="select" name="vade"><option value="">Hepsi</option><option value="24">24 aya kadar</option><option value="60">60 aya kadar</option><option value="61">60 ay üstü</option></select></label>
-<button type="submit" class="btn btn-primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Ara</button>
-</form>
+<label class="qs-f qs-key"><span>Aylık en fazla taksit</span><input name="aylik" inputmode="numeric" placeholder="₺ 25.000" data-money autocomplete="off"></label>
+<label class="qs-f qs-il"><span>Nerede?</span><select name="il" id="il"></select></label>
+<div class="qs-more" id="qs-more">
+<label class="qs-f"><span>Elimdeki peşinat</span><input name="pesinat" inputmode="numeric" placeholder="₺ 500.000" data-money autocomplete="off"></label>
+<label class="qs-f"><span>Vade</span><select name="vade"><option value="">Hepsi</option><option value="24">24 aya kadar</option><option value="60">60 aya kadar</option><option value="61">60 ay üstü</option></select></label>
 </div>
+<button type="submit" class="btn btn-primary qs-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Ara</button>
+</form>
+<div class="qs-chips">
+<a class="qs-chip" href="ilanlar.html?aylik=15000">Ayda ₺15.000 altı</a>
+<a class="qs-chip" href="ilanlar.html?aylik=25000">Ayda ₺25.000 altı</a>
+<a class="qs-chip" href="ilanlar.html?teslim=hemen">Hemen teslim</a>
+<a class="qs-chip" href="ilanlar.html?teslim=proje">Projeden</a>
+<a class="qs-chip" href="ilanlar.html?satici=devren">TOKİ / kooperatif devri</a>
 </div>
 </div>
 </section>
