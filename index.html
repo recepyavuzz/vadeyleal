@@ -173,6 +173,14 @@
 .hero.light .stab[aria-pressed="true"]{background:#fff;box-shadow:0 -1px 0 var(--cizgi),1px 0 0 var(--cizgi),-1px 0 0 var(--cizgi)}
 .hero.light .sform{border:1px solid var(--cizgi);box-shadow:0 8px 24px rgba(10,31,68,.08);border-top-left-radius:0}
 @media (max-width:760px){.hero.light .hero-in{padding:18px 4px 0}.hero.light h1{font-size:27px;gap:6px 8px}.hero.light .rot{width:150px;height:40px;font-size:22px}.hero.light p.lead{font-size:14px}}
+
+.bn-vy{display:flex;font-weight:800;font-size:14px;line-height:1}.bn-vy b{background:var(--mavi);color:#fff;padding:4px 5px 5px;border-radius:5px 0 0 5px}.bn-vy b+b{background:var(--lacivert);border-radius:0 5px 5px 0;margin-left:1px}
+.bn-mlogo .bn-vy{font-size:9px}.bn-mlogo .bn-vy b{padding:2px 3px 3px}
+.bn-s.nophoto .bn-img{background:#fff;display:flex;align-items:center;justify-content:center}
+.bn-big{display:flex;align-items:center;justify-content:center;width:260px;max-width:58%;height:84px;margin-left:14%}
+.bn-img .bn-big img,.bn-img .bn-mlogo img{position:static;inset:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}.bn-big .ini{font-size:48px;font-weight:800;color:var(--mavi)}
+.bn-dots{flex-wrap:wrap;max-width:60%;justify-content:flex-end}
+@media (max-width:760px){.bn-big{width:96px;max-width:86%;height:64px;margin:0}.bn-big .ini{font-size:28px}.bn-dots{display:none}.bn-txt{padding-bottom:12px}.bn-mlogo:has(.bn-vy){width:auto;padding:4px 5px}}
 </style>
 </head>
 <body data-page="ana">
@@ -303,21 +311,46 @@
     var bgs=['#EEF4FF','#FFF6E5','#EAF6EF','#F3EEFF','#FDEFEA'];
     function ini(n){ return n.split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join('').toLocaleUpperCase('tr-TR'); }
     function logo(src,name){ return src?'<img src="'+src+'" alt="'+VY.esc(name)+' logosu">':'<span class="ini" aria-hidden="true">'+VY.esc(ini(name))+'</span>'; }
-    var S=[];
+    var P=[];
     VY_PROJECTS.forEach(function(p){ var l=VY.byId(p.id); if(!l) return;
-      S.push({href:'ilan.html?id='+l.id, img:p.img, alt:p.name, kick:'Öne çıkan proje · '+l.city+' / '+l.district, h:p.name,
-        meta:p.units+' · '+p.m2+' · Teslim '+p.teslim, mon:l.monthly, sub:'%'+Math.round(l.down/l.cash*100)+' peşinat · '+l.months+' aya kadar vade',
+      P.push({href:'ilan.html?id='+l.id, img:p.img, alt:p.name, kick:'Öne çıkan proje · '+l.city+' / '+l.district, h:p.name,
+        meta:p.units+' · '+p.m2+' · Teslim '+p.teslim+' · %'+Math.round(l.down/l.cash*100)+' peşinat · '+l.months+' aya kadar vade', mon:l.monthly,
         seller:l.sellerName, logo:l.sellerLogo, type:'Proje sahibi', cta:'Ödeme planını gör'}); });
-    var al=VY.all().filter(function(l){return l.sellerName==='Albaraka Türk';});
-    if(al.length){ var m=Math.min.apply(null,al.map(function(l){return l.monthly;}));
-      S.splice(1,0,{href:'ilanlar.html?firma='+encodeURIComponent('Albaraka Türk'), img:'images/ilan-c2.jpg', alt:'Albaraka Türk vadeli konut', kick:'Katılım bankası', h:'Albaraka Türk’ten vadeli konut, işyeri ve arsa',
-        meta:al.length+' vadeli ilan · Bankanın kendi mülkleri', mon:m, sub:'Satıcıdan doğrudan, aracısız', seller:'Albaraka Türk', logo:'images/logos/albaraka.png', type:'Katılım bankası', cta:'İlanlarını gör'}); }
+    var F=[];
+    function firm(name,type,img,kick,h,cta){ var ls=VY.all().filter(function(l){return l.sellerName===name;});
+      var pr=(window.VY_PARTNERS||[]).filter(function(x){return x.name===name;})[0]||{};
+      var lg=pr.logo||(ls[0]&&ls[0].sellerLogo)||'';
+      if(ls.length){ var m=Math.min.apply(null,ls.map(function(l){return l.monthly;}));
+        F.push({href:'ilanlar.html?firma='+encodeURIComponent(name), img:img, alt:name+' vadeli ilanları', kick:kick||type, h:h||(name+'’den vadeli ilanlar'),
+          meta:ls.length+' vadeli ilan · Satıcıdan doğrudan, aracısız', mon:m, seller:name, logo:lg, type:type, cta:cta||'İlanlarını gör'}); }
+      else if(pr.name){ F.push({href:'#ortaklar', img:null, alt:'', kick:'Çözüm ortağımız · '+type, h:name+' vadeyleal’da',
+          meta:'Vadeli ilanları çok yakında burada', mon:null, seller:name, logo:lg, type:type, cta:'Ortaklarımızı gör'}); } }
+    firm('Albaraka Türk','Katılım bankası','images/ilan-c2.jpg','Katılım bankası','Albaraka Türk’ten vadeli konut, işyeri ve arsa');
+    firm('Nestup360','Emlak ofisi','images/ilan-d2.jpg','Emlak ofisi','Nestup360 ile vadeli konut');
+    ['Emlak Konut GYO','Galip Kılınç İnşaat','Egeyapı','RE/MAX','Coldwell Banker','Avantaj Gayrimenkul'].forEach(function(n){ var pr=(VY_PARTNERS||[]).filter(function(x){return x.name===n;})[0]; if(pr) firm(n,pr.type); });
+    var A=[
+      {href:'kurumsal.html', img:'images/hero-sehir.jpg', alt:'Şehir silüeti', kick:'Kurumsal üyelik', h:'Vadeli satış mı yapıyorsunuz?',
+        meta:'Bankalar, GYO’lar, inşaat şirketleri ve emlak ofisleri için', mon:null, seller:'vadeyleal', logo:null, vy:true, type:'Kurumsal', cta:'Kurumsal üye ol'},
+      {href:'ilan-ver.html', img:'images/ilan-a5.jpg', alt:'Konut', kick:'Bireysel devir', h:'TOKİ veya kooperatif hakkını devret',
+        meta:'Ödediğin taksitleri, kalan taksitleri ve devir bedelini yaz, alıcın seni bulsun', mon:null, seller:'vadeyleal', logo:null, vy:true, type:'Bireysel', cta:'Devir ilanı ver'}
+    ];
+    // sırayla karıştır: proje, firma, proje, firma… araya platform reklamları
+    var S=[], pi=0, fi=0, ai=0;
+    while(pi<P.length||fi<F.length||ai<A.length){
+      if(pi<P.length) S.push(P[pi++]);
+      if(fi<F.length) S.push(F[fi++]);
+      if(S.length%4===0&&ai<A.length) S.push(A[ai++]);
+      if(pi>=P.length&&fi>=F.length&&ai<A.length) S.push(A[ai++]);
+    }
+    function brand(x){ return x.vy?'<span class="bn-vy" aria-hidden="true"><b>vadeyle</b><b>al</b></span>':logo(x.logo,x.seller); }
     tr.innerHTML=S.map(function(x,i){
-      return '<a class="bn-s" href="'+x.href+'" style="--bn-bg:'+bgs[i%bgs.length]+'" aria-roledescription="slayt" aria-label="'+(i+1)+' / '+S.length+': '+VY.esc(x.h)+'">'+
-        '<div class="bn-brand"><div class="bn-logo">'+logo(x.logo,x.seller)+'</div><div>'+VY.esc(x.seller)+'<br><small>'+VY.esc(x.type)+'</small></div></div>'+
-        '<div class="bn-txt"><span class="bn-kick">'+VY.esc(x.kick)+'</span><h2>'+VY.esc(x.h)+'</h2><div class="bn-meta">'+VY.esc(x.meta+' · '+x.sub)+'</div>'+
-        '<div class="bn-pay"><b>'+VY.tl(x.mon)+' <small>/ ay’dan başlayan</small></b><span class="bn-cta">'+VY.esc(x.cta)+' →</span></div></div>'+
-        '<div class="bn-img"><img src="'+x.img+'" alt="'+VY.esc(x.alt)+'"'+(i?' loading="lazy"':'')+'><span class="bn-mlogo">'+logo(x.logo,x.seller)+'</span></div></a>';
+      var pay=x.mon?'<b>'+VY.tl(x.mon)+' <small>/ ay’dan başlayan</small></b>':'';
+      var pic=x.img?'<img src="'+x.img+'" alt="'+VY.esc(x.alt)+'"'+(i?' loading="lazy"':'')+'>':'<span class="bn-big">'+logo(x.logo,x.seller)+'</span>';
+      return '<a class="bn-s'+(x.img?'':' nophoto')+'" href="'+x.href+'" style="--bn-bg:'+bgs[i%bgs.length]+'" aria-roledescription="slayt" aria-label="'+(i+1)+' / '+S.length+': '+VY.esc(x.h)+'">'+
+        '<div class="bn-brand"><div class="bn-logo">'+brand(x)+'</div><div>'+VY.esc(x.seller)+'<br><small>'+VY.esc(x.type)+'</small></div></div>'+
+        '<div class="bn-txt"><span class="bn-kick">'+VY.esc(x.kick)+'</span><h2>'+VY.esc(x.h)+'</h2><div class="bn-meta">'+VY.esc(x.meta)+'</div>'+
+        '<div class="bn-pay">'+pay+'<span class="bn-cta">'+VY.esc(x.cta)+' →</span></div></div>'+
+        '<div class="bn-img">'+pic+(x.img?'<span class="bn-mlogo">'+brand(x)+'</span>':'')+'</div></a>';
     }).join('');
     var dots=document.getElementById('bn-dots'), i=0, n=S.length, timer=null;
     dots.innerHTML=S.map(function(_,k){return '<button type="button" aria-label="'+(k+1)+'. slayt"></button>';}).join('');
